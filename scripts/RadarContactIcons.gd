@@ -21,6 +21,8 @@ const ICONS := {
 	"civilian_convoy": preload("res://assets/icons/civilian-a.png"),
 	"friendly_unknown": preload("res://assets/icons/unknown.png"),
 	"gunship": preload("res://assets/icons/gunship.png"),
+	# 1.1.2: two or three Gunships flying together (two smaller Gunships, staggered).
+	"gunship_group": preload("res://assets/icons/gunship-group.png"),
 	"civilian_liner": preload("res://assets/icons/unknown.png"),
 	"interceptor": preload("res://assets/icons/interceptor.png"),
 	"interceptor_squadron": preload("res://assets/icons/interceptor-squadron.png"),
@@ -43,6 +45,8 @@ static func draw_icon(canvas: CanvasItem, kind: String, center: Vector2, icon_sc
 	var diameter := 32.0 * icon_scale
 	if kind in ["carrier", "siege_ship"]:
 		diameter *= 1.5
+	elif kind == "gunship_group":
+		diameter *= 1.35
 	var dimensions := Vector2.ONE * diameter
 	if kind == "aegis":
 		dimensions.y *= float(texture.get_height()) / float(texture.get_width())

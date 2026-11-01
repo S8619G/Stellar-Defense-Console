@@ -12,6 +12,7 @@ A tactical space defense game for Windows (x64 and arm64), Mac (Apple M-series a
 - Damage effects: a nuke hit scrambles the console screen, and losing the ship brings up a red SYSTEMS OFFLINE screen before the score screen. The scramble and the low hull flicker can be switched off in Settings > SYSTEM (SCREEN EFFECTS).
 - A console frame with an alert box, NAV DATA and a hull gauge with percentage. Below 6% hull, the HULL bar flashes red and the screen flickers lightly.
 - Interceptor squadrons, Gunships, a Stealth Interceptor special weapon with nukes or a PULSE BOMB that freezes enemies, Rapid Repair and Jump.
+- Gunships sent to the same target fly side by side, two or three together under one GUNSHIPS x2 or x3 icon.
 - A breach alert: while a Breacher is hacking the ship, the ship fill flashes red and black stripes and NAV DATA shows INTRUSION DETECTION.
 - A FRAME RATE setting (STANDARD at 60 frames a second, or SMOOTH to match the screen).
 - Easy, Normal and Hard difficulty, and optional automatic modes.

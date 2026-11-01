@@ -97,7 +97,7 @@ func _run() -> void:
 	quit(1 if failures else 0)
 
 func _versions_and_names() -> void:
-	check(ProjectSettings.get_setting("application/config/version") == "1.1.1", "Project version is 1.1.1")
+	check(ProjectSettings.get_setting("application/config/version") == "1.1.2", "Project version is 1.1.1")
 	var presets := ConfigFile.new()
 	check(presets.load("res://export_presets.cfg") == OK, "Export presets load")
 	var linux := ""
@@ -117,15 +117,15 @@ func _versions_and_names() -> void:
 		# 1.1.1: the game files have no version in their names (an update keeps the name);
 		# only the Mac download, a packed file, carries the version.
 		if file.ends_with("_Mac.zip"):
-			all_ok = all_ok and file == "Stellar_Defense_Console_1.1.1_Mac.zip"
+			all_ok = all_ok and file == "Stellar_Defense_Console_1.1.2_Mac.zip"
 		else:
 			all_ok = all_ok and file.begins_with("Stellar_Defense_Console_") and not file.contains("1.1")
-	check(all_ok, "Game file names have no version; the Mac download is Stellar_Defense_Console_1.1.1_Mac.zip")
+	check(all_ok, "Game file names have no version; the Mac download is Stellar_Defense_Console_1.1.2_Mac.zip")
 	var versions_ok := true
 	for section in presets.get_sections():
 		for key in presets.get_section_keys(section):
 			if key.ends_with("file_version") or key.ends_with("product_version"):
-				versions_ok = versions_ok and presets.get_value(section, key) == "1.1.1"
+				versions_ok = versions_ok and presets.get_value(section, key) == "1.1.2"
 			elif key == "application/short_version" or key == "application/version":
-				versions_ok = versions_ok and presets.get_value(section, key) == "1.1.1"
+				versions_ok = versions_ok and presets.get_value(section, key) == "1.1.2"
 	check(versions_ok, "Windows and Mac version fields are 1.1.1")

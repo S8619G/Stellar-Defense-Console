@@ -43,6 +43,9 @@ func _run() -> void:
 	c.bonus_low_tier_set = 1
 	c.bonus_medium_tier_set = 99
 	c.bonus_high_tier_set = 99
+	# 1.1.2: this run checks wave order and limits with the earlier Gunship flying, so the
+	# Gunship pair is off here (it has its own checks in test_sdc_112).
+	c.gunship_pair_gap = 0.0
 	c.rng.seed = 120
 	c.reset_battle()
 	var caps_ok := true

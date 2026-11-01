@@ -232,6 +232,12 @@ var last_jump_cost: int = 3000
 @export_range(3.0, 20.0) var gunship_fire_interval: float = 8.0
 @export_range(0.1, 0.9) var gunship_missile_damage: float = 0.5
 @export_range(0.0, 0.95) var gunship_evasion_chance: float = 0.75
+## 1.1.2: Gunships out on the same task fly side by side, up to this far to each side of
+## the shared point (inside the 0.08 hit range, so each still hits a nuke or Breacher).
+## Two fly one to each side; three fly in a row with one in the middle. 0 = off (as 1.1.1).
+@export_range(0.0, 0.08) var gunship_pair_gap: float = 0.07
+## 1.1.2: Gunships closer together than this are drawn as one combined icon (GUNSHIPS x2 or x3).
+@export_range(0.0, 0.6) var gunship_group_join_distance: float = 0.3
 @export_range(2.0, 15.0) var carrier_flak_interval: float = 4.0
 @export_range(0.3, 1.5) var carrier_flak_range: float = 0.85
 
@@ -790,6 +796,21 @@ var evade_outside := 0
 ## Uses a Rapid Repair charge by itself when the hull is at or below this level.
 @export var auto_rapid_repair: bool = false
 @export_range(10.0, 90.0) var auto_repair_hull_percent: float = 50.0
+## 1.1.2 hands-off fatigue (Easy and Normal only, nothing shown on screen): after this
+## much battle time with no player press, the automatic systems weaken gradually.
+@export var fatigue_enabled: bool = true
+@export_range(60.0, 3600.0) var fatigue_start_seconds: float = 600.0
+## Seconds from the start of fatigue to its full strength (a steady, gradual decline).
+@export_range(10.0, 1800.0) var fatigue_ramp_seconds: float = 300.0
+## At full fatigue: how much later the Defense Shield and Firewall react (seconds).
+@export_range(0.0, 30.0) var fatigue_shield_delay: float = 3.0
+@export_range(0.0, 60.0) var fatigue_firewall_delay: float = 12.0
+## At full fatigue: the extra wait between automatic launches (seconds).
+@export_range(0.0, 120.0) var fatigue_launch_delay: float = 30.0
+## At full fatigue: share of the usual Interceptors and Gunships the automatic launches send.
+@export_range(0.0, 1.0) var fatigue_launch_share: float = 0.25
+## Easy holds out longer, so its fatigue delays are this many times longer.
+@export_range(1.0, 5.0) var fatigue_easy_factor: float = 4.0
 
 @export_group("JUMP Flash")
 ## Blue-white wipe across the RADAR scope and a brief screen flash when JUMP engages.
@@ -1135,6 +1156,13 @@ var klaxon_player: AudioStreamPlayer
 ## Difficulty used by the current battle (set from difficulty at each new battle).
 var active_difficulty: int = 1
 var auto_battery_started: bool = false
+## 1.1.2 hands-off fatigue: battle seconds since the last player press, and timers.
+var hands_off_seconds: float = 0.0
+var fatigue_logged: bool = false
+var fatigue_shield_wait_since: float = -1.0
+var fatigue_firewall_wait_since: float = -1.0
+var fatigue_next_launch_time: float = 0.0
+var fatigue_next_gunship_time: float = 0.0
 var auto_battery_since: float = 0.0
 var auto_firewall_started: bool = false
 var auto_firewall_since: float = 0.0
@@ -1507,6 +1535,7 @@ func _process(delta: float) -> void:
 		queue_redraw()
 		return
 	battle_time += delta
+	hands_off_seconds += delta
 	_update_wave()
 	_update_wave_system(delta)
 	_update_battery(delta)
@@ -2071,6 +2100,12 @@ func _set_status(message: String, seconds: float) -> void:
 
 func reset_battle() -> void:
 	active_difficulty = clampi(difficulty, 0, 2)
+	hands_off_seconds = 0.0
+	fatigue_logged = false
+	fatigue_shield_wait_since = -1.0
+	fatigue_firewall_wait_since = -1.0
+	fatigue_next_launch_time = 0.0
+	fatigue_next_gunship_time = 0.0
 	pulse_charges = 0
 	pulse_drained = 0.0
 	pulse_drain_kills = 0
@@ -2738,6 +2773,13 @@ func contact_font_size(kind: String) -> int:
 func _draw_contact(contact: Dictionary, font: Font) -> void:
 	if contact.kind == "interceptor" and squadron_of(contact.id) != -1:
 		return  # drawn once as a squadron
+	# 1.1.2: Gunships close together are drawn once as a combined icon.
+	if contact.kind == "gunship" and not is_tender(contact):
+		var group := gunship_display_group(contact)
+		if group.size() >= 2:
+			if group[0].id == contact.id:
+				_draw_gunship_group(group, font)
+			return
 	var projected := projection(contact.position)
 	var point: Vector2 = projected.point
 	var marker_scale: float = projected.scale * size_for_kind(contact.kind)
@@ -3281,6 +3323,17 @@ func _spawn_gunship() -> String:
 		return ""
 	var id := _new_id("R")
 	var lane := -35.0 if next_id % 2 == 0 else 35.0
+	# 1.1.2: a Gunship launching while others are out takes the side fewer of them used.
+	var left := 0
+	var right := 0
+	for other in contacts:
+		if other.kind == "gunship" and not is_tender(other):
+			if float(other.get("lane", 0.0)) < 0.0:
+				left += 1
+			else:
+				right += 1
+	if left != right and gunship_pair_gap > 0.0:
+		lane = -35.0 if left < right else 35.0
 	var origin := launch_origin(lane)
 	contacts.append({"id": id, "kind": "gunship", "faction": "friendly",
 		"position": origin, "age": 0.0, "phase": "launch", "lane": lane,
@@ -3390,6 +3443,16 @@ func _update_gunships(delta: float) -> void:
 		else:
 			gunship.phase = "patrol"
 			gunship.target_id = ""
+		# 1.1.2: Gunships on the same task fly side by side instead of on one point.
+		var formation := gunship_formation(gunship, removed)
+		if formation.size() >= 2 and gunship_pair_gap > 0.0:
+			if target.is_empty():
+				destination = Vector3(sin(battle_time * 0.1 + float(formation[0].lane)) * 0.25, -0.2, 0.05)
+			elif target.kind in ["nuke", "breacher"]:
+				# A chasing Gunship trails a moving target by half its speed; aiming that far
+				# ahead keeps the side gap inside the hit range on fast nukes.
+				destination += gunship_target_velocity(target) * 0.5
+			destination += gunship_formation_offset(gunship, destination, formation)
 		for bolt in contacts:
 			if bolt.kind == "flak" and bolt.target_id == gunship.id and bolt.position.distance_to(gunship.position) < 0.28:
 				# Small lateral evasive movement, still acceleration limited.
@@ -3418,6 +3481,96 @@ func _update_gunships(delta: float) -> void:
 			_set_status("GUNSHIP DESTROYED NUCLEAR MISSILE", 4.0)
 	for id in removed:
 		_remove_contact(id)
+
+## 1.1.2: the Gunships (not the Repair Tender) flying with this one on the same task:
+## the same target, or all patrolling. Gunships launching or flying back are not counted.
+## Ordered by launch side (left first), then by id, so each keeps its place.
+func gunship_formation(gunship: Dictionary, removed: Array = []) -> Array:
+	var members: Array = []
+	for other in contacts:
+		if other.kind != "gunship" or is_tender(other) or other.id in removed:
+			continue
+		if other.get("phase", "") in ["launch", "return"]:
+			continue
+		if String(other.get("target_id", "")) != String(gunship.get("target_id", "")):
+			continue
+		members.append(other)
+	members.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if float(a.lane) != float(b.lane):
+			return float(a.lane) < float(b.lane)
+		return String(a.id) < String(b.id))
+	return members
+
+## 1.1.2: how fast a nuke or Breacher is moving (per second of battle time).
+func gunship_target_velocity(target: Dictionary) -> Vector3:
+	if target.kind == "nuke":
+		if target.position.distance_to(own_ship_position) <= 0.001:
+			return Vector3.ZERO
+		var slowed := pulse_nuke_speed_factor if target.get("pulse_slowed", false) else 1.0
+		return target.position.direction_to(own_ship_position) * nuclear_speed * nuke_speed_factor() * (1.0 + float(target.get("speed_bonus", 0.0))) * slowed * movement_speed
+	if float(target.get("frozen", 0.0)) > 0.0 or target.get("phase", "") in ["hacking", "draining"]:
+		return Vector3.ZERO
+	return target.get("velocity", Vector3.ZERO)
+
+## 1.1.2: this Gunship's place beside the shared point, across the line from the point
+## to the Aegis: two at -gap and +gap, three at -gap, 0 and +gap.
+func gunship_formation_offset(gunship: Dictionary, centre: Vector3, formation: Array) -> Vector3:
+	var count := formation.size()
+	if count < 2 or gunship_pair_gap <= 0.0:
+		return Vector3.ZERO
+	var index := 0
+	for i in range(count):
+		if formation[i].id == gunship.id:
+			index = i
+	var toward := centre.direction_to(own_ship_position)
+	var side := Vector3(-toward.y, toward.x, 0.0)
+	side = Vector3.RIGHT if side.length() < 0.001 else side.normalized()
+	var gap := minf(gunship_pair_gap, 0.08)
+	return side * lerpf(-gap, gap, float(index) / float(count - 1))
+
+## 1.1.2: the Gunships drawn as one combined icon with this one: every Gunship (not the
+## Repair Tender) within the join distance of it, directly or through another one.
+func gunship_display_group(gunship: Dictionary) -> Array:
+	var group: Array = [gunship]
+	if gunship.kind != "gunship" or is_tender(gunship) or gunship_group_join_distance <= 0.0:
+		return group
+	var ids: Array = [gunship.id]
+	var index := 0
+	while index < group.size():
+		for other in contacts:
+			if other.kind != "gunship" or is_tender(other) or other.id in ids:
+				continue
+			if other.position.distance_to(group[index].position) < gunship_group_join_distance:
+				group.append(other)
+				ids.append(other.id)
+		index += 1
+	group.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a.id) < String(b.id))
+	return group
+
+func _draw_gunship_group(members: Array, font: Font) -> void:
+	var centre := Vector3.ZERO
+	var weakest := 100
+	for gunship in members:
+		centre += gunship.position
+		weakest = mini(weakest, fighter_health_percent(gunship))
+	centre /= members.size()
+	var projected := projection(centre)
+	var point: Vector2 = projected.point
+	var marker_scale: float = projected.scale * size_for_kind("gunship")
+	var color := display_color(members[0])
+	color.a *= 0.88
+	Icons.draw_icon(self, "gunship_group", point, marker_scale, color)
+	if show_labels:
+		var text := "GUNSHIPS x%d" % members.size()
+		if show_full_tags and weakest < 100:
+			text += " %d%%" % weakest
+		var label_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size)
+		# Below the lower ship of the staggered pair.
+		var label_point := point + Vector2(-label_size.x * 0.5, 38.0 * marker_scale)
+		if protect_label_declutter and protect_active():
+			label_point = _protect_place_label(label_point, label_size)
+		if label_point.is_finite():
+			draw_string_outline_and_text(font, label_point, text, label_font_size, label_color(color))
 
 func _fire_flak(base: Dictionary) -> String:
 	if count_kind("flak") >= 8:
@@ -3766,7 +3919,35 @@ func _battery_try_nuke(projectile: Dictionary) -> bool:
 		_set_status("DEFENSE SHIELD: NUKE DESTROYED | SPLASH DAMAGE", 4.0)
 	return true
 
+## 1.1.2 hands-off fatigue: 0 = automatic systems at full strength, 1 = fully weakened.
+## Easy and Normal only; it rises steadily once the hands-off time passes the start.
+func fatigue_level() -> float:
+	if not fatigue_enabled or active_difficulty >= 2:
+		return 0.0
+	return clampf((hands_off_seconds - fatigue_start_seconds) / maxf(1.0, fatigue_ramp_seconds), 0.0, 1.0)
+
+## Any player press (key, mouse button, tap, controller button, or a Settings change)
+## puts every automatic system back to full strength at once.
+func note_player_press() -> void:
+	if fatigue_logged:
+		battle_event.emit("hands-off fatigue reset by a press (after %.0f s hands-off)" % hands_off_seconds)
+	hands_off_seconds = 0.0
+	fatigue_logged = false
+
+## A fatigue delay at the current level (longer on Easy).
+func fatigue_delay(full_delay: float) -> float:
+	return full_delay * fatigue_level() * (fatigue_easy_factor if active_difficulty == 0 else 1.0)
+
+## True once the threat has waited the fatigue delay (no delay without fatigue).
+func _fatigue_waited(since: float, delay: float) -> bool:
+	var wait := fatigue_delay(delay)
+	return wait <= 0.0 or (since >= 0.0 and battle_time - since >= wait)
+
 func _update_automation() -> void:
+	var fatigue := fatigue_level()
+	if fatigue > 0.0 and not fatigue_logged:
+		fatigue_logged = true
+		battle_event.emit("hands-off fatigue starts (%.0f s with no press)" % hands_off_seconds)
 	# 1.2.2: Protect the fleet is manual play; every auto option pauses for the round.
 	# 1.2.7: except Auto Launch Interceptors, which carries through (within the round's
 	# one-Interceptor-per-Attack Drone launch limit).
@@ -3782,7 +3963,13 @@ func _update_automation() -> void:
 	_update_auto_launch()
 	if not firewall_active:
 		auto_firewall_started = false
-	if auto_firewall and not firewall_active and firewall_needed() and can_deploy_firewall():
+	# 1.1.2 hands-off fatigue: the Firewall reacts later.
+	if not firewall_needed() or firewall_active:
+		fatigue_firewall_wait_since = -1.0
+	elif fatigue_firewall_wait_since < 0.0:
+		fatigue_firewall_wait_since = battle_time
+	if auto_firewall and not firewall_active and firewall_needed() and can_deploy_firewall() \
+			and _fatigue_waited(fatigue_firewall_wait_since, fatigue_firewall_delay):
 		set_firewall(true)
 		if firewall_active:
 			auto_firewall_starts += 1
@@ -3796,7 +3983,12 @@ func _update_automation() -> void:
 	var threats := missiles_in_defense_zone(maxf(prox_defense_radius, auto_battery_lead_radius))
 	if auto_battery_for_nukes:
 		threats += nukes_for_battery(maxf(prox_defense_radius, auto_battery_lead_radius))
-	if threats > 0 and not prox_active and can_fire_battery():
+	# 1.1.2 hands-off fatigue: the Defense Shield reacts later.
+	if threats == 0 or prox_active:
+		fatigue_shield_wait_since = -1.0
+	elif fatigue_shield_wait_since < 0.0:
+		fatigue_shield_wait_since = battle_time
+	if threats > 0 and not prox_active and can_fire_battery() and _fatigue_waited(fatigue_shield_wait_since, fatigue_shield_delay):
 		set_prox_defense(true)
 		if prox_active:
 			auto_battery_started = true
@@ -3810,6 +4002,8 @@ func _update_automation() -> void:
 
 ## Auto Rapid Repair: use one charge when the hull is at or below the set level.
 func _update_auto_repair() -> bool:
+	if fatigue_level() > 0.0:
+		return false  # 1.1.2 hands-off fatigue: Auto Rapid Repair stops
 	if not auto_rapid_repair or hull > max_hull * auto_repair_hull_percent / 100.0 or not can_rapid_repair():
 		return false
 	if not request_rapid_repair():
@@ -3820,6 +4014,8 @@ func _update_auto_repair() -> bool:
 
 ## Auto JUMP: jump as soon as the hull is below the set level and JUMP is charged.
 func _update_auto_jump() -> bool:
+	if fatigue_level() > 0.0:
+		return false  # 1.1.2 hands-off fatigue: Auto JUMP stops
 	if not auto_jump or is_defeated() or hull >= max_hull * auto_jump_hull_percent / 100.0 or not can_jump():
 		return false
 	if not request_jump():
@@ -3845,8 +4041,17 @@ func _auto_launch_interceptors() -> void:
 	if is_defeated() or safe_remaining > 0.0:
 		return
 	var fighters := enemy_fighters()
-	if fighters > 0 and interceptors_on_patrol() < clampi(fighters, 2, interceptor_limit()):
+	var wanted := clampi(fighters, 2, interceptor_limit())
+	# 1.1.2 hands-off fatigue: later launches that send fewer Interceptors (not in Protect the fleet).
+	var fatigue := 0.0 if protect_active() else fatigue_level()
+	if fatigue > 0.0:
+		if battle_time < fatigue_next_launch_time:
+			return
+		wanted = maxi(1, roundi(wanted * lerpf(1.0, fatigue_launch_share, fatigue)))
+	if fighters > 0 and interceptors_on_patrol() < wanted:
 		if launch_interceptors() > 0:
+			if fatigue > 0.0:
+				fatigue_next_launch_time = battle_time + fatigue_delay(fatigue_launch_delay)
 			auto_interceptor_launches += 1
 			if protect_active():
 				protect_auto_interceptor_launches += 1
@@ -3860,7 +4065,14 @@ func _update_auto_launch() -> void:
 		var gunships := count_kind("gunship")
 		var nukes := count_kind("nuke")
 		var wanted := mini(gunship_limit(), nukes) if nukes > 0 else (1 if count_kind("carrier") > 0 else 0)
-		if auto_all_gunships_nukes > 0 and nukes >= auto_all_gunships_nukes and gunships < gunship_limit():
+		# 1.1.2 hands-off fatigue: later Gunship launches that send fewer Gunships.
+		var fatigue := fatigue_level()
+		if fatigue > 0.0:
+			wanted = mini(wanted, maxi(1, roundi(wanted * lerpf(1.0, fatigue_launch_share, fatigue))))
+		var held := fatigue > 0.0 and battle_time < fatigue_next_gunship_time
+		if held:
+			pass
+		elif fatigue <= 0.0 and auto_all_gunships_nukes > 0 and nukes >= auto_all_gunships_nukes and gunships < gunship_limit():
 			# 1.1.0: several nukes on screen: every available Gunship launches at once.
 			# The launch cooldown is skipped; the landing pause still applies. 1.0.5: each
 			# Gunship's own landing wait still applies, so ones that just landed stay behind.
@@ -3877,6 +4089,8 @@ func _update_auto_launch() -> void:
 					battle_event.emit("auto launch: all Gunships (%d) for %d nukes" % [sent, nukes])
 		elif gunships < wanted and launch_gunship() > 0:
 			auto_gunship_launches += 1
+			if fatigue > 0.0:
+				fatigue_next_gunship_time = battle_time + fatigue_delay(fatigue_launch_delay)
 
 func auto_firewall_holding() -> bool:
 	return firewall_active and auto_firewall_started and battle_time - auto_firewall_since < auto_min_engage_seconds

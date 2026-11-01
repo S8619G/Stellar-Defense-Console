@@ -33,12 +33,12 @@ const DamageEffects = preload("res://scripts/DamageEffects.gd")
 const UpdateCore = preload("res://scripts/UpdateCore.gd")
 const Updater = preload("res://scripts/Updater.gd")
 const UpdatePopup = preload("res://scripts/UpdatePopup.gd")
-## 1.1.1: what's new in this version (ABOUT tab). Short, plain lines.
+## What's new in this version (ABOUT tab). Short, plain lines.
 const WHATS_NEW: Array[String] = [
-	"Tabbed Settings: GAME, SYSTEM and ABOUT",
-	"Updates from the ABOUT tab, and a quiet check at startup",
-	"Stealth Interceptor fires from farther out",
-	"Second nuke 3 seconds after the first; faster turn home",
+	"The splash screen opens at full size",
+	"Gunships on the same target fly side by side",
+	"Two or three Gunships together show one icon, GUNSHIPS x2 or x3",
+	"Gunships aim a little ahead of moving targets",
 ]
 
 @export_group("Audio Mix")
@@ -514,6 +514,7 @@ func note_activity() -> void:
 func _on_settings_changed(new_settings: Dictionary) -> void:
 	var old_difficulty: int = settings.difficulty
 	settings = GameSettings.clean(new_settings)
+	contacts.note_player_press()  # 1.1.2: any Settings change counts as a press
 	if settings.difficulty != old_difficulty:
 		log_event("difficulty %s (next battle)" % GameSettings.DIFFICULTY_NAMES[settings.difficulty])
 	_apply_settings()
@@ -1047,6 +1048,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey or event is InputEventMouse or event is InputEventJoypadButton or event is InputEventScreenTouch or event is InputEventScreenDrag \
 			or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.3):
 		note_activity()
+	# 1.1.2 hands-off fatigue: a press counts (mouse movement and stick drift do not).
+	if (event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton) \
+			and event.is_pressed() and not event.is_echo():
+		contacts.note_player_press()
 	# 1.1.1: Esc in the update pop-up is LATER, CANCEL or OK (never UPDATE NOW).
 	if is_instance_valid(update_popup) and update_popup.visible:
 		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:

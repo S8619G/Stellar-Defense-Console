@@ -58,18 +58,18 @@ func _run() -> void:
 
 # ------------------------------------------------------------------
 func core_checks() -> void:
-	check(UpdateCore.compare_versions("1.1.2", "1.1.1") == 1 and UpdateCore.compare_versions("1.1.1", "1.1.1") == 0 \
-		and UpdateCore.compare_versions("1.1.0", "1.1.1") == -1, "Version order 1.1.0 < 1.1.1 < 1.1.2")
+	check(UpdateCore.compare_versions("1.1.3", "1.1.2") == 1 and UpdateCore.compare_versions("1.1.2", "1.1.2") == 0 \
+		and UpdateCore.compare_versions("1.1.0", "1.1.2") == -1, "Version order 1.1.0 < 1.1.2 < 1.1.3")
 	check(UpdateCore.compare_versions("1.10.0", "1.9.9") == 1 and UpdateCore.compare_versions("v1.1", "1.1.0") == 0, "Version numbers compared as numbers; v and missing parts handled")
-	check(not UpdateCore.is_newer("banana", "1.1.1") and not UpdateCore.is_newer("", "1.1.1"), "A tag that is not a version is never offered")
+	check(not UpdateCore.is_newer("banana", "1.1.2") and not UpdateCore.is_newer("", "1.1.2"), "A tag that is not a version is never offered")
 	check(UpdateCore.platform_key("Windows", "x86_64") == "Windows_x64" and UpdateCore.platform_key("Windows", "arm64") == "Windows_arm64" \
 		and UpdateCore.platform_key("macOS", "arm64") == "Mac" and UpdateCore.platform_key("Linux", "x86_64") == "Linux", "Build type from system and processor")
 	check(UpdateCore.build_label("Windows_x64") == "WINDOWS X64" and UpdateCore.build_label("Windows_arm64") == "WINDOWS ARM64" \
 		and UpdateCore.build_label("Mac") == "MAC (UNIVERSAL)" and UpdateCore.build_label("Linux") == "LINUX X86_64", "ABOUT build type words")
-	check(UpdateCore.asset_name("1.1.2", "Windows_x64") == "Stellar_Defense_Console_1.1.2_Windows_x64.exe.zip" \
-		and UpdateCore.asset_name("1.1.2", "Windows_arm64") == "Stellar_Defense_Console_1.1.2_Windows_arm64.exe.zip" \
-		and UpdateCore.asset_name("v1.1.2", "Mac") == "Stellar_Defense_Console_1.1.2_Mac.zip" \
-		and UpdateCore.asset_name("1.1.2", "Linux") == "Stellar_Defense_Console_1.1.2_Linux.tar.gz", "Fixed GitHub file names")
+	check(UpdateCore.asset_name("1.1.3", "Windows_x64") == "Stellar_Defense_Console_1.1.3_Windows_x64.exe.zip" \
+		and UpdateCore.asset_name("1.1.3", "Windows_arm64") == "Stellar_Defense_Console_1.1.3_Windows_arm64.exe.zip" \
+		and UpdateCore.asset_name("v1.1.3", "Mac") == "Stellar_Defense_Console_1.1.3_Mac.zip" \
+		and UpdateCore.asset_name("1.1.3", "Linux") == "Stellar_Defense_Console_1.1.3_Linux.tar.gz", "Fixed GitHub file names")
 	# The real 1.1.0 release list (the ARM64 file was renamed on upload).
 	var real := [{"name": "SHA256SUMS.txt"}, {"name": "Stellar.Defense.Console.1.1.0.for.Windows.ARM64.zip"},
 		{"name": "Stellar_Defense_Console_1.1.0_Linux.tar.gz"}, {"name": "Stellar_Defense_Console_1.1.0_Mac.zip"},
@@ -81,10 +81,10 @@ func core_checks() -> void:
 	check(UpdateCore.find_asset([{"name": "SHA256SUMS.txt"}], "1.1.0", "Linux").is_empty(), "No file for this computer: nothing picked")
 	check(UpdateCore.find_sums(real).get("name", "") == "SHA256SUMS.txt", "Checksum list found")
 	var h := "ab".repeat(32)
-	var sums := UpdateCore.parse_sums("%s  Stellar_Defense_Console_1.1.2_Linux.tar.gz\r\n%s *Other.zip\nnot a line\n" % [h, "CD".repeat(32)])
-	check(sums.size() == 2 and sums["Stellar_Defense_Console_1.1.2_Linux.tar.gz"] == h and sums["Other.zip"] == "cd".repeat(32), "Checksum list read (both styles, Windows line ends)")
-	check(UpdateCore.expected_hash(sums, "1.1.2", "Linux", "x") == h and UpdateCore.expected_hash(sums, "1.1.2", "Mac", "Other.zip") == "cd".repeat(32) \
-		and UpdateCore.expected_hash(sums, "1.1.2", "Mac", "Missing.zip") == "", "Expected checksum by fixed or uploaded name; none when unlisted")
+	var sums := UpdateCore.parse_sums("%s  Stellar_Defense_Console_1.1.3_Linux.tar.gz\r\n%s *Other.zip\nnot a line\n" % [h, "CD".repeat(32)])
+	check(sums.size() == 2 and sums["Stellar_Defense_Console_1.1.3_Linux.tar.gz"] == h and sums["Other.zip"] == "cd".repeat(32), "Checksum list read (both styles, Windows line ends)")
+	check(UpdateCore.expected_hash(sums, "1.1.3", "Linux", "x") == h and UpdateCore.expected_hash(sums, "1.1.3", "Mac", "Other.zip") == "cd".repeat(32) \
+		and UpdateCore.expected_hash(sums, "1.1.3", "Mac", "Missing.zip") == "", "Expected checksum by fixed or uploaded name; none when unlisted")
 	var body := "Intro line.\n\n## New in 1.1.0\n\n- **Defend the Aegis.** The top message bar reads DEFEND THE AEGIS. More words here.\n- **Jump cost.** JUMP costs 3,000 points.\n- `Rapid Repair` limit\n- Fourth item\n- Fifth item\n\n## Downloads\n- not this"
 	var news := UpdateCore.whats_new(body)
 	check(news.size() == 4 and news[0] == "Defend the Aegis" and news[2] == "Rapid Repair limit", "WHAT'S NEW lines: New in section, first sentence, no Markdown marks, 4 at most")
@@ -96,13 +96,13 @@ func core_checks() -> void:
 
 func release_checks() -> void:
 	var u := Updater.new()
-	u.running_version = "1.1.1"
+	u.running_version = "1.1.2"
 	u.platform_override = "Windows_arm64"
-	var rel := {"tag_name": "v1.1.2", "html_url": "https://github.com/x/releases/tag/v1.1.2", "published_at": "2026-11-02T10:00:00Z",
-		"body": "## New in 1.1.2\n- **One.** a\n- **Two.** b",
-		"assets": [{"name": "SHA256SUMS.txt", "browser_download_url": "u1"}, {"name": "Stellar.Defense.Console.1.1.2.for.Windows.ARM64.zip", "browser_download_url": "u2", "size": 5}]}
+	var rel := {"tag_name": "v1.1.3", "html_url": "https://github.com/x/releases/tag/v1.1.3", "published_at": "2026-11-02T10:00:00Z",
+		"body": "## New in 1.1.3\n- **One.** a\n- **Two.** b",
+		"assets": [{"name": "SHA256SUMS.txt", "browser_download_url": "u1"}, {"name": "Stellar.Defense.Console.1.1.3.for.Windows.ARM64.zip", "browser_download_url": "u2", "size": 5}]}
 	var r := u.read_release(rel)
-	check(r.ok and r.newer and r.version == "1.1.2" and r.date == "2026-11-02" and r.asset_url == "u2" and r.sums_url == "u1" and r.size == 5 \
+	check(r.ok and r.newer and r.version == "1.1.3" and r.date == "2026-11-02" and r.asset_url == "u2" and r.sums_url == "u1" and r.size == 5 \
 		and not r.has("missing_file") and r.notes.size() == 2, "Release answer read (version, date, file, checksum list, notes)")
 	var d := rel.duplicate(true)
 	d.draft = true
@@ -111,16 +111,16 @@ func release_checks() -> void:
 	d.prerelease = true
 	check(not u.read_release(d).newer, "Pre-releases are never offered")
 	d = rel.duplicate(true)
-	d.tag_name = "v1.1.1"
+	d.tag_name = "v1.1.2"
 	check(not u.read_release(d).newer, "Same version: up to date")
 	d = rel.duplicate(true)
 	d.tag_name = "v1.0.9"
 	check(not u.read_release(d).newer, "Older version on GitHub: not offered")
 	u.platform_override = "Mac"
 	check(bool(u.read_release(rel).get("missing_file", false)), "Newer version without a file for this computer is flagged")
-	check(u.failure_text("no_start", "1.1.2").text.contains("1.1.1 was put back") and u.failure_text("checksum").title == "DOWNLOAD DID NOT CHECK OUT", "Failure messages in plain words")
+	check(u.failure_text("no_start", "1.1.3").text.contains("1.1.2 was put back") and u.failure_text("checksum").title == "DOWNLOAD DID NOT CHECK OUT", "Failure messages in plain words")
 	for reason in ["cancelled", "download", "checksum", "unpack", "swap", "no_start", "mac_translocated", "protected_refused", "protected_no_prompt", "no_backup", "steam", "editor"]:
-		var t: Dictionary = u.failure_text(reason, "1.1.2")
+		var t: Dictionary = u.failure_text(reason, "1.1.3")
 		check(not t.text.contains("!") and not t.title.contains("!") and t.title == t.title.to_upper(), "Message '%s' is plain (no exclamation points, title in capitals)" % reason)
 	u.steam_build = true
 	u.platform_override = "Windows_x64"
@@ -129,7 +129,7 @@ func release_checks() -> void:
 
 # ------------------------------------------------------------------
 func write_cfg(extra: Dictionary) -> void:
-	var cfg := {"files": files_dir, "redirect": true, "latest": latest_json("1.1.2")}
+	var cfg := {"files": files_dir, "redirect": true, "latest": latest_json("1.1.3")}
 	for k in extra:
 		cfg[k] = extra[k]
 	var f := FileAccess.open(cfg_path, FileAccess.WRITE)
@@ -184,9 +184,9 @@ func start_server() -> void:
 	DirAccess.make_dir_recursive_absolute(files_dir)
 	var stage := tmp.path_join("pack")
 	DirAccess.make_dir_recursive_absolute(stage)
-	fake_game(stage.path_join("Stellar_Defense_Console_1.1.2.x86_64"), "GAME-1.1.2")
-	var tar := files_dir.path_join(UpdateCore.asset_name("1.1.2", "Linux"))
-	OS.execute("tar", ["-czf", tar, "-C", stage, "Stellar_Defense_Console_1.1.2.x86_64"])
+	fake_game(stage.path_join("Stellar_Defense_Console_1.1.3.x86_64"), "GAME-1.1.3")
+	var tar := files_dir.path_join(UpdateCore.asset_name("1.1.3", "Linux"))
+	OS.execute("tar", ["-czf", tar, "-C", stage, "Stellar_Defense_Console_1.1.3.x86_64"])
 	var sums := "%s  %s\n" % [sha(tar), tar.get_file()]
 	var f := FileAccess.open(files_dir.path_join("SHA256SUMS.txt"), FileAccess.WRITE)
 	f.store_string(sums)
@@ -204,7 +204,7 @@ func start_server() -> void:
 
 func make_updater(name: String) -> Node:
 	var u := Updater.new()
-	u.running_version = "1.1.1"
+	u.running_version = "1.1.2"
 	u.platform_override = "Linux"
 	u.work_dir = tmp.path_join(name + "/updates")
 	u.backup_dir = tmp.path_join(name + "/backup")
@@ -258,8 +258,8 @@ func console_checks() -> void:
 	check(p.tab_index == 2, "Controller LB: previous tab (wraps to ABOUT)")
 	p.show_tab(2)
 	await frames(1)
-	check(p.about_version.text == "VERSION 1.1.1" and p.about_build.text.begins_with("LINUX X86_64") and p.about_build.text.contains("RELEASED 2026-10-26"), "ABOUT shows version, build type and release date")
-	check(p.news_head.text == "WHAT'S NEW IN 1.1.1" and p.news_lines[0].visible and not p.news_lines[0].text.contains("!"), "ABOUT shows WHAT'S NEW IN 1.1.1")
+	check(p.about_version.text == "VERSION 1.1.2" and p.about_build.text.begins_with("LINUX X86_64") and p.about_build.text.contains("RELEASED " + str(ProjectSettings.get_setting("application/config/release_date", ""))), "ABOUT shows version, build type and release date")
+	check(p.news_head.text == "WHAT'S NEW IN 1.1.2" and p.news_lines[0].visible and not p.news_lines[0].text.contains("!"), "ABOUT shows WHAT'S NEW IN 1.1.2")
 	check(not p.go_back_button.visible, "GO BACK hidden while no earlier version is kept")
 	check(p.startup_button.text == "ON" and console.updater.check_at_startup(), "CHECK AT STARTUP is on at first")
 	p.startup_button.button_pressed = false
@@ -283,13 +283,13 @@ func console_checks() -> void:
 	await frames(2)
 	var pop: Control = console.update_popup
 	check(pop.visible and pop.mode == "found" and pop.update_button.disabled and pop.note.text.contains("Finish or end the battle first"), "Mid-battle: newer version shown, UPDATE NOW greyed out")
-	check(pop.later_button.is_visible_in_tree() and pop.skip_button.is_visible_in_tree() and pop.title.text == "NEW VERSION AVAILABLE" and pop.sub.text.begins_with("1.1.2 for"), "Pop-up shows the new version with LATER and SKIP THIS VERSION")
+	check(pop.later_button.is_visible_in_tree() and pop.skip_button.is_visible_in_tree() and pop.title.text == "NEW VERSION AVAILABLE" and pop.sub.text.begins_with("1.1.3 for"), "Pop-up shows the new version with LATER and SKIP THIS VERSION")
 	console.start_update()
 	check(not console.updating, "UPDATE NOW does nothing mid-battle")
 	pop.back()
 	await frames(1)
 	check(not pop.visible and p.visible, "B / Esc closes the pop-up back to Settings")
-	check(p.about_status.text.contains("Version 1.1.2 is available"), "ABOUT status line after the check")
+	check(p.about_status.text.contains("Version 1.1.3 is available"), "ABOUT status line after the check")
 	# Game Over: UPDATE NOW works.
 	c.hull = 0.0
 	await frames(2)
@@ -355,8 +355,8 @@ func network_checks() -> void:
 		if got.size() > 0:
 			break
 		await wait(0.1)
-	check(got.size() == 1 and got[0].ok and got[0].newer and got[0].version == "1.1.2" and got[0].asset_name == UpdateCore.asset_name("1.1.2", "Linux"), "Check finds 1.1.2 on the stand-in")
-	check(server_log().contains("ua=StellarDefenseConsole/1.1.1"), "The check names the game (User-Agent)")
+	check(got.size() == 1 and got[0].ok and got[0].newer and got[0].version == "1.1.3" and got[0].asset_name == UpdateCore.asset_name("1.1.3", "Linux"), "Check finds 1.1.3 on the stand-in")
+	check(server_log().contains("ua=StellarDefenseConsole/1.1.2"), "The check names the game (User-Agent)")
 	var rel: Dictionary = got[0]
 	# Slow answer: gives up at the time limit.
 	got.clear()
@@ -390,13 +390,13 @@ func install_checks() -> void:
 	# A pretend installed game in a pretend folder.
 	var game_dir := tmp.path_join("game")
 	DirAccess.make_dir_recursive_absolute(game_dir)
-	var target := game_dir.path_join("Stellar_Defense_Console_1.1.1.x86_64")
-	fake_game(target, "GAME-1.1.1")
+	var target := game_dir.path_join("Stellar_Defense_Console_1.1.2.x86_64")
+	fake_game(target, "GAME-1.1.2")
 	var u: Node = make_updater("inst")
 	u.install_target_override = target
 	u.dry_launch = true
 	u.start_confirm_seconds = 3.0
-	var rel: Dictionary = u.read_release(JSON.parse_string(JSON.stringify(latest_json("1.1.2")).replace("{base}", base)))
+	var rel: Dictionary = u.read_release(JSON.parse_string(JSON.stringify(latest_json("1.1.3")).replace("{base}", base)))
 	var failed: Array = []
 	var quit := [0]
 	u.install_failed.connect(func(t: String, _x: String) -> void: failed.append(t))
@@ -406,12 +406,12 @@ func install_checks() -> void:
 	var good_sums := FileAccess.get_file_as_string(sums_path)
 	FileAccess.open(sums_path, FileAccess.WRITE).store_string("%s  %s\n" % ["0".repeat(64), rel.asset_name])
 	var why: String = await u.update_to(rel)
-	check(why == "checksum" and failed.back() == "DOWNLOAD DID NOT CHECK OUT" and marker_of(target) == "GAME-1.1.1", "Wrong checksum: update stops, game unchanged")
+	check(why == "checksum" and failed.back() == "DOWNLOAD DID NOT CHECK OUT" and marker_of(target) == "GAME-1.1.2", "Wrong checksum: update stops, game unchanged")
 	check(DirAccess.get_files_at(game_dir).size() == 1, "Wrong checksum: no extra files left next to the game")
 	FileAccess.open(sums_path, FileAccess.WRITE).store_string(good_sums)
 	# New copy never reports a good start: put back.
 	why = await u.update_to(rel)
-	check(why == "no_start" and failed.back() == "NEW VERSION DID NOT START" and marker_of(target) == "GAME-1.1.1", "New version did not start: old version put back")
+	check(why == "no_start" and failed.back() == "NEW VERSION DID NOT START" and marker_of(target) == "GAME-1.1.2", "New version did not start: old version put back")
 	check(DirAccess.get_files_at(game_dir).size() <= 2 and u.backup_version() == "", "Did not start: no backup kept, game folder clean")
 	for n in DirAccess.get_files_at(game_dir):
 		if n != target.get_file():
@@ -422,23 +422,23 @@ func install_checks() -> void:
 			var pending := ConfigFile.new()
 			if pending.load(u.work_dir.path_join("pending.cfg")) == OK:
 				var token := str(pending.get_value("pending", "token", ""))
-				if token != "" and FileAccess.file_exists(target) and marker_of(target) == "GAME-1.1.2":
+				if token != "" and FileAccess.file_exists(target) and marker_of(target) == "GAME-1.1.3":
 					FileAccess.open(u.work_dir.path_join(token + ".ok"), FileAccess.WRITE).store_string("ok")
 					return
 			await wait(0.1)
 	answer.call()
 	why = await u.update_to(rel)
-	check(why == "" and quit[0] == 1 and marker_of(target) == "GAME-1.1.2", "Good start: new version in place, old copy closes")
-	check(u.backup_version() == "1.1.1" and marker_of(u.backup_dir.path_join(target.get_file())) == "GAME-1.1.1", "The replaced version is kept as the one backup")
+	check(why == "" and quit[0] == 1 and marker_of(target) == "GAME-1.1.3", "Good start: new version in place, old copy closes")
+	check(u.backup_version() == "1.1.2" and marker_of(u.backup_dir.path_join(target.get_file())) == "GAME-1.1.2", "The replaced version is kept as the one backup")
 	# The new copy tidies up.
 	var nu: Node = make_updater("inst")
-	nu.running_version = "1.1.2"
+	nu.running_version = "1.1.3"
 	nu.tidy_pending()
 	await wait(0.5)
 	check(DirAccess.get_files_at(game_dir) == PackedStringArray([target.get_file()]), "New copy removes the replaced file from the game folder")
-	check(nu.status_line().text.begins_with("Updated from 1.1.1 today at"), "ABOUT note: Updated from 1.1.1 today at ...")
+	check(nu.status_line().text.begins_with("Updated from 1.1.2 today at"), "ABOUT note: Updated from 1.1.2 today at ...")
 	check(not FileAccess.file_exists(u.work_dir.path_join("pending.cfg")) and not DirAccess.dir_exists_absolute(u.work_dir.path_join("staged")), "Update work files removed")
-	# GO BACK from 1.1.2 to 1.1.1.
+	# GO BACK from 1.1.3 to 1.1.2.
 	nu.install_target_override = target
 	nu.dry_launch = true
 	nu.start_confirm_seconds = 3.0
@@ -449,18 +449,18 @@ func install_checks() -> void:
 			var pending := ConfigFile.new()
 			if pending.load(nu.work_dir.path_join("pending.cfg")) == OK:
 				var token := str(pending.get_value("pending", "token", ""))
-				if token != "" and marker_of(target) == "GAME-1.1.1":
+				if token != "" and marker_of(target) == "GAME-1.1.2":
 					FileAccess.open(nu.work_dir.path_join(token + ".ok"), FileAccess.WRITE).store_string("ok")
 					return
 			await wait(0.1)
 	answer2.call()
 	why = await nu.go_back()
-	check(why == "" and nquit[0] == 1 and marker_of(target) == "GAME-1.1.1", "GO BACK: 1.1.1 back in place")
-	check(nu.backup_version() == "" and nu.skipped_version() == "1.1.2", "GO BACK: backup used up; 1.1.2 is skipped at startup")
+	check(why == "" and nquit[0] == 1 and marker_of(target) == "GAME-1.1.2", "GO BACK: 1.1.2 back in place")
+	check(nu.backup_version() == "" and nu.skipped_version() == "1.1.3", "GO BACK: backup used up; 1.1.3 is skipped at startup")
 	var back_copy: Node = make_updater("inst")
 	back_copy.tidy_pending()
 	await wait(0.5)
-	check(DirAccess.get_files_at(game_dir) == PackedStringArray([target.get_file()]) and back_copy.status_line().text.begins_with("Went back from 1.1.2"), "After GO BACK: folder clean, ABOUT note Went back from 1.1.2")
+	check(DirAccess.get_files_at(game_dir) == PackedStringArray([target.get_file()]) and back_copy.status_line().text.begins_with("Went back from 1.1.3"), "After GO BACK: folder clean, ABOUT note Went back from 1.1.3")
 	# Protected folder on Linux with no permission prompt available is reported plainly.
 	check(u.failure_text("protected_no_prompt").text.contains("Move the game to a folder you own"), "Protected folder message")
 	u.queue_free()
@@ -498,7 +498,7 @@ func startup_checks() -> void:
 	await frames(2)
 	var pop: Control = k.update_popup
 	check(server_log().length() > before, "Startup: quiet check asked the stand-in")
-	check(pop.visible and pop.mode == "found" and not pop.update_button.disabled and k.startup_hold, "Startup: pop-up offers 1.1.2, UPDATE NOW available, battle still waiting")
+	check(pop.visible and pop.mode == "found" and not pop.update_button.disabled and k.startup_hold, "Startup: pop-up offers 1.1.3, UPDATE NOW available, battle still waiting")
 	check(pop.later_button.text == "LATER" and pop.skip_button.text == "SKIP THIS VERSION" and pop.update_button.text == "UPDATE NOW", "Startup pop-up buttons LATER, SKIP THIS VERSION, UPDATE NOW")
 	k.open_settings()
 	check(not k.settings_open, "Settings does not open over the startup pop-up")
@@ -515,7 +515,7 @@ func startup_checks() -> void:
 	check(pop.visible, "Next start: offered again after LATER")
 	pop.skip_button.pressed.emit()
 	await frames(2)
-	check(k.updater.skipped_version() == "1.1.2" and not k.startup_hold, "SKIP THIS VERSION saved, battle starts")
+	check(k.updater.skipped_version() == "1.1.3" and not k.startup_hold, "SKIP THIS VERSION saved, battle starts")
 	k.queue_free()
 	await frames(2)
 	k = startup_console("start")
@@ -528,16 +528,16 @@ func startup_checks() -> void:
 		if not k.check_now_running:
 			break
 		await wait(0.1)
-	check(k.update_popup.visible and k.update_popup.sub.text.begins_with("1.1.2 for"), "CHECK NOW still offers a skipped version")
+	check(k.update_popup.visible and k.update_popup.sub.text.begins_with("1.1.3 for"), "CHECK NOW still offers a skipped version")
 	k.update_popup.back()
 	k.close_settings()
 	k.queue_free()
 	await frames(2)
 	# A newer version than the skipped one is offered again.
-	write_cfg({"latest": latest_json("1.1.2")})
+	write_cfg({"latest": latest_json("1.1.3")})
 	var cfgf := ConfigFile.new()
 	cfgf.load(tmp.path_join("start/updates/update_state.cfg"))
-	cfgf.set_value("updates", "skipped_version", "1.1.1")
+	cfgf.set_value("updates", "skipped_version", "1.1.2")
 	cfgf.save(tmp.path_join("start/updates/update_state.cfg"))
 	k = startup_console("start")
 	await wait(2.0)
@@ -595,7 +595,7 @@ func stealth_checks() -> void:
 	k.free()
 
 # ------------------------------------------------------------------
-## 1.1.1 fix: the game's own list of trusted certificate authorities, used after the
+## 1.1.2 fix: the game's own list of trusted certificate authorities, used after the
 ## computer's list refuses GitHub's certificate. The network part is
 ## verification/tls_fallback_test.py (real GitHub, authorities hidden from the engine).
 func tls_checks() -> void:
@@ -614,7 +614,7 @@ func tls_checks() -> void:
 	u.queue_free()
 
 # ------------------------------------------------------------------
-# 1.1.1: the game file has no version in its name, so the name is still right after an
+# 1.1.2: the game file has no version in its name, so the name is still right after an
 # update (the updater keeps the running file's name). The downloads keep the version.
 func naming_checks() -> void:
 	var presets := ConfigFile.new()
@@ -625,5 +625,5 @@ func naming_checks() -> void:
 	check(names.get("Windows Desktop", "") == "Stellar_Defense_Console_Windows_x64.exe", "Windows x64 game file: Stellar_Defense_Console_Windows_x64.exe (no version)")
 	check(names.get("Windows Desktop ARM64", "") == "Stellar_Defense_Console_Windows_arm64.exe", "Windows ARM64 game file: Stellar_Defense_Console_Windows_arm64.exe (no version)")
 	check(names.get("Linux x86_64", "") == "Stellar_Defense_Console_Linux.x86_64", "Linux game file: Stellar_Defense_Console_Linux.x86_64 (no version)")
-	check(names.get("macOS", "") == "Stellar_Defense_Console_1.1.1_Mac.zip", "Mac download keeps the version; the app inside is Stellar Defense Console.app")
-	check(UpdateCore.asset_name("1.1.2", "Windows_arm64") == "Stellar_Defense_Console_1.1.2_Windows_arm64.exe.zip", "Download names on GitHub still carry the version")
+	check(names.get("macOS", "") == "Stellar_Defense_Console_1.1.2_Mac.zip", "Mac download keeps the version; the app inside is Stellar Defense Console.app")
+	check(UpdateCore.asset_name("1.1.3", "Windows_arm64") == "Stellar_Defense_Console_1.1.3_Windows_arm64.exe.zip", "Download names on GitHub still carry the version")

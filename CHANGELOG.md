@@ -1,5 +1,28 @@
 # Stellar Defense Console changelog
 
+## 1.1.2
+
+### Splash screen
+
+- The game window opens at its full size straight away, with the splash screen already in place. Before, the window started small and grew after about 2 seconds.
+
+### Gunships fly together
+
+- Two Gunships sent at the same target fly side by side instead of on top of each other, one on each side of the line to the target. Three fly in a row with one in the middle.
+- Gunships launch from the left and right sides in turn.
+- A pair or group of three shows one combined icon labelled GUNSHIPS x2 or GUNSHIPS x3, with the health of the weakest ship in the group.
+- Against a moving target (a nuke or a Breacher) the Gunships aim a little ahead of it.
+
+### Hands-off battles on Easy and Normal
+
+- With automatic modes on and nobody playing, a battle on Easy or Normal now ends after about 15 minutes. Before, it could go on for hours.
+- The game counts battle time since the last press of a key, a mouse button, a screen tap, a controller button or any change in Settings. Mouse movement alone does not count. The count stops while the game is paused, in Settings or on the Game Over screen.
+- After 10 minutes without a press, the automatic systems weaken step by step over about 5 minutes: the Defense Shield and Firewall react later, automatic Interceptor and Gunship launches come later and send fewer craft, and Auto Rapid Repair and Auto JUMP stop.
+- Any press brings every automatic system back to full strength at once.
+- Enemy strength, scoring, manual controls and the Protect the fleet round do not change. Hard does not change.
+- The session log notes when this starts and when a press ends it. Nothing is shown on screen.
+
+
 ## 1.1.1
 
 ### Settings redesign

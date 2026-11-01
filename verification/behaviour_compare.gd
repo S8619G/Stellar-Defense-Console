@@ -46,6 +46,9 @@ func _battle(difficulty: int, seed: int, autos: bool) -> String:
 	elif OS.get_environment("CMP_STEALTH_BACK") == "1":
 		for pair in stealth_back:
 			c.set(pair[0], pair[1])
+	# 1.1.2: CMP_PAIR_BACK=1 turns Gunship pair flying off (no-op on versions without it).
+	if OS.get_environment("CMP_PAIR_BACK") == "1":
+		c.set("gunship_pair_gap", 0.0)
 	c.rng.seed = seed
 	c.reset_battle()
 	var lines := PackedStringArray()
