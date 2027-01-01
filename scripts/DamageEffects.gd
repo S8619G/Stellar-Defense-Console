@@ -341,7 +341,7 @@ func _draw_offline_text() -> void:
 	var font: Font = _title_font
 	var white := Color(1, 1, 1)
 	# Title, fitted to the panel width.
-	var title := "SYSTEMS OFFLINE"
+	var title := tr("SYSTEMS OFFLINE")
 	var title_size := 101
 	while title_size > 40 and font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > w - 120.0:
 		title_size -= 2
@@ -363,8 +363,8 @@ func _draw_offline_text() -> void:
 		if y < LIST_TOP - LIST_STEP or y > bottom:
 			continue
 		var index := i % SYSTEM_NAMES.size()
-		var system_name := SYSTEM_NAMES[index]
-		var state: String = statuses[index] if index < statuses.size() else "OFFLINE"
+		var system_name := tr(SYSTEM_NAMES[index])
+		var state: String = tr(statuses[index] if index < statuses.size() else "OFFLINE")
 		# The top line fades out as it steps up past the line under the title.
 		var alpha := 1.0
 		if y < LIST_TOP:

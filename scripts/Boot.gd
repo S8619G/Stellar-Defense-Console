@@ -1,5 +1,5 @@
 extends Control
-## 1.1.2 (Stephen 2026-10-27, held from 1.1.1): the first scene. It grows the window to its playing size
+## 1.1.2 (2026-10-27, held from 1.1.1): the first scene. It grows the window to its playing size
 ## straight away and shows the splash there while the console loads in the background, so
 ## the splash appears at full size from the start instead of jumping from the starting
 ## window to the large one. The console then continues the same splash (and the quiet

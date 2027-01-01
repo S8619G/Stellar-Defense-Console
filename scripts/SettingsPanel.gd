@@ -1,5 +1,5 @@
 extends Control
-## Gear-icon Settings panel. 1.1.1: three tabs (Stephen 2026-10-25, mockup
+## Gear-icon Settings panel. 1.1.1: three tabs (2026-10-25, mockup
 ## mockups/settings_redesign_1.1.0): GAME (difficulty, the six auto options, score
 ## multiplier), SYSTEM (volumes, SCREEN EFFECTS, FRAME RATE, CONTROLLER, REMEMBER
 ## SETTINGS and DEFAULTS) and ABOUT (the version panel with CHECK NOW, CHECK AT STARTUP and
@@ -22,6 +22,7 @@ signal check_at_startup_changed(on: bool)
 signal go_back_requested
 
 const GameSettings = preload("res://scripts/GameSettings.gd")
+const Language = preload("res://scripts/Language.gd")
 const EDGE := Color("#77324f")
 const TEXT := Color("#ede0e8")
 const MUTED := Color("#b9a8b2")
@@ -55,9 +56,12 @@ var auto_jump_button: Button
 var screen_effects_button: Button
 var auto_repair_button: Button
 ## 1.1.0: FRAME RATE, one button that switches between STANDARD (at most 60 frames a
-## second, the default) and SMOOTH (the screen's refresh rate). Stephen 2026-10-25.
+## second, the default) and SMOOTH (the screen's refresh rate). 2026-10-25.
 var frame_rate_button: Button
 var remember_button: Button
+## 1.2.0: LANGUAGE row (SYSTEM tab, bottom): AUTOMATIC, ENGLISH, ESPAÑOL (mockup approved
+## by 2026-12-31). ENGLISH and ESPAÑOL are always shown in their own language.
+var language_buttons: Array[Button] = []
 var reset_button: Button
 var reset_armed: bool = false
 var reset_armed_serial: int = 0
@@ -194,10 +198,24 @@ func _ready() -> void:
 	controller_button = _button("OPEN", Vector2(656, 480), Vector2(160, 56), false)
 	controller_button.name = "ControllerButton"
 	_tip(controller_button, "Controller buttons: see and change what each button does")
-	_row_text(546, "REMEMBER SETTINGS", "OFF: next start uses NORMAL, autos off", 350)
+	_row_text(546, "REMEMBER SETTINGS", "OFF: next start uses NORMAL, autos off", 430)
 	reset_button = _button("DEFAULTS", Vector2(488, 546), Vector2(160, 56), false)
 	_tip(reset_button, "Put every setting back to its default (press twice to confirm). High scores are not affected.")
 	remember_button = _button("ON", Vector2(656, 546), Vector2(160, 56), true)
+	_label("LANGUAGE", Vector2(44, 616), Vector2(270, 30), 20, TEXT)
+	var language_note := _label("AUTOMATIC follows this computer", Vector2(44, 644), Vector2(270, 24), 13, MUTED)
+	language_note.name = "LanguageNote"
+	var language_group := ButtonGroup.new()
+	var language_names := ["AUTOMATIC", "ENGLISH", "ESPAÑOL"]
+	for index in range(3):
+		var lb := _button(language_names[index], Vector2(320 + index * 168, 612), Vector2(160, 56), true)
+		lb.name = "Language" + ["Auto", "English", "Spanish"][index] + "Button"
+		lb.button_group = language_group
+		if index > 0:
+			lb.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		lb.pressed.connect(_on_language.bind(Language.CHOICES[index]))
+		language_buttons.append(lb)
+	_tip(language_buttons[0], "Use the computer's language: Spanish if it is set to Spanish, English otherwise")
 	# ---- ABOUT ----
 	target = pages[2]
 	_card(Vector2(44, 176), Vector2(772, 262))
@@ -278,7 +296,7 @@ func _center_panel() -> void:
 	if panel:
 		panel.position = ((size - PANEL_SIZE) * 0.5).round()
 
-## Settings always opens on GAME (Stephen 2026-10-25).
+## Settings always opens on GAME (2026-10-25).
 func open(current: Dictionary, battle_difficulty: int) -> void:
 	settings = GameSettings.clean(current)
 	active_difficulty = battle_difficulty
@@ -315,15 +333,15 @@ func _refresh_about() -> void:
 	if about_version == null:
 		return
 	var info := about_info
-	about_version.text = "VERSION %s" % info.get("version", "?")
+	about_version.text = tr("VERSION %s") % info.get("version", "?")
 	var bits := [str(info.get("build", ""))]
 	if str(info.get("date", "")) != "":
-		bits.append("RELEASED %s" % info.date)
+		bits.append(tr("RELEASED %s") % info.date)
 	about_build.text = "   |   ".join(PackedStringArray(bits))
 	var updates := bool(info.get("updates", true))
-	about_status.text = str(info.get("status", ""))
+	about_status.text = tr(str(info.get("status", "")))
 	about_status.add_theme_color_override("font_color", GOOD if bool(info.get("status_good", false)) else MUTED)
-	about_status_note.text = str(info.get("updates_note", "Asks the GitHub releases page for a newer version"))
+	about_status_note.text = tr(str(info.get("updates_note", "Asks the GitHub releases page for a newer version")))
 	check_button.visible = updates
 	check_button.disabled = bool(info.get("checking", false))
 	check_button.text = "CHECKING" if bool(info.get("checking", false)) else "CHECK NOW"
@@ -335,14 +353,15 @@ func _refresh_about() -> void:
 	var back := str(info.get("backup_version", ""))
 	go_back_button.visible = updates and back != ""
 	go_back_note.visible = go_back_button.visible
-	go_back_note.text = "to version %s" % back
+	go_back_note.text = tr("to version %s") % back
 	var lines: Array = info.get("news", [])
-	news_head.text = "WHAT'S NEW IN %s" % info.get("version", "")
+	news_head.text = tr("WHAT'S NEW IN %s") % info.get("version", "")
 	for i in news_lines.size():
 		news_lines[i].visible = i < lines.size()
 		if i < lines.size():
-			news_lines[i].text = "-  " + str(lines[i])
+			news_lines[i].text = "-  " + tr(str(lines[i]))
 	github_button.disabled = not bool(info.get("github", true))
+	fit_button_text()
 
 func refresh() -> void:
 	effects_slider.set_value_no_signal(settings.effects_volume)
@@ -373,8 +392,11 @@ func refresh() -> void:
 	screen_effects_button.text = "ON" if settings.screen_effects else "OFF"
 	frame_rate_button.set_pressed_no_signal(settings.smooth_frame_rate)
 	frame_rate_button.text = "SMOOTH" if settings.smooth_frame_rate else "STANDARD"
+	for index in range(language_buttons.size()):
+		language_buttons[index].set_pressed_no_signal(Language.CHOICES[index] == Language.clean_choice(settings.get("language", "auto")))
 	reset_button.text = "CONFIRM" if reset_armed else "DEFAULTS"
 	quit_button.text = "CONFIRM QUIT" if quit_armed else "QUIT"
+	fit_button_text()
 	var autos := int(settings.auto_battery) + int(settings.auto_firewall) + int(settings.auto_interceptors) + int(settings.auto_gunships) + int(settings.auto_jump) + int(settings.auto_repair)
 	var multiplier := 1.0
 	var level_factor := 1.0
@@ -383,14 +405,14 @@ func refresh() -> void:
 		multiplier = contacts.score_multiplier_for(settings.difficulty, autos)
 		level_factor = contacts.score_multiplier_for(settings.difficulty, 0)
 		penalty = contacts.auto_score_penalty
-	multiplier_label.text = "SCORE MULTIPLIER  x%.2f" % multiplier
-	var detail := "%s x%.2f" % [GameSettings.DIFFICULTY_NAMES[settings.difficulty], level_factor]
+	multiplier_label.text = tr("SCORE MULTIPLIER  x%.2f") % multiplier
+	var detail := tr("%s x%.2f") % [tr(GameSettings.DIFFICULTY_NAMES[settings.difficulty]), level_factor]
 	if autos > 0:
-		detail += "   |   %d AUTO OPTION%s  -%d%%" % [autos, "" if autos == 1 else "S", roundi(penalty * 100.0 * autos)]
+		detail += (tr("   |   1 AUTO OPTION  -%d%%") % roundi(penalty * 100.0 * autos)) if autos == 1 else (tr("   |   %d AUTO OPTIONS  -%d%%") % [autos, roundi(penalty * 100.0 * autos)])
 	multiplier_detail.text = detail
 	var pending: bool = settings.difficulty != active_difficulty
 	note_label.visible = pending
-	note_label.text = "%s STARTS WITH THE NEXT BATTLE" % GameSettings.DIFFICULTY_NAMES[settings.difficulty]
+	note_label.text = tr("%s STARTS WITH THE NEXT BATTLE") % tr(GameSettings.DIFFICULTY_NAMES[settings.difficulty])
 	new_battle_button.visible = pending
 
 ## First press asks for confirmation; a second press within 3 seconds quits.
@@ -438,10 +460,41 @@ func _on_toggle(pressed: bool, key: String) -> void:
 	refresh()
 	changed.emit(settings.duplicate())
 
+func _on_language(choice: String) -> void:
+	settings.language = choice
+	changed.emit(settings.duplicate())
+	refresh()
+
 func _on_difficulty(index: int) -> void:
 	settings.difficulty = index
 	refresh()
 	changed.emit(settings.duplicate())
+
+## 1.2.0: longer Spanish words get a smaller size so they fit their buttons. English
+## text fits at the normal size, so English buttons are unchanged.
+func fit_button_text() -> void:
+	for node in find_children("*", "Button", true, false):
+		var b := node as Button
+		if not b.has_meta("base_font_size"):
+			b.set_meta("base_font_size", b.get_theme_font_size("font_size"))
+			b.set_meta("base_font_override", b.has_theme_font_size_override("font_size"))
+		var base: int = b.get_meta("base_font_size")
+		var font := b.get_theme_font("font")
+		var room := b.size.x - 12.0
+		var shown := tr(b.text) if b.auto_translate_mode != Node.AUTO_TRANSLATE_MODE_DISABLED else b.text
+		var fs := base
+		var widest := 0.0
+		while true:
+			widest = 0.0
+			for line in shown.split("\n"):
+				widest = maxf(widest, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+			if widest <= room or fs <= 12:
+				break
+			fs -= 1
+		if fs == base and not b.get_meta("base_font_override"):
+			b.remove_theme_font_size_override("font_size")
+		else:
+			b.add_theme_font_size_override("font_size", fs)
 
 func _label(text: String, at: Vector2, box: Vector2, font_size: int, color: Color, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var label := Label.new()

@@ -4,6 +4,7 @@ extends RefCounted
 ## with a verified write, the same way as the high scores.
 
 const LegacyNames = preload("res://scripts/LegacyNames.gd")
+const Language = preload("res://scripts/Language.gd")
 
 const SECTION := "settings"
 const DEFAULTS := {
@@ -14,6 +15,9 @@ const DEFAULTS := {
 	"auto_repair": false, "remember_settings": true,
 	"screen_effects": true,
 	"smooth_frame_rate": false,
+	## 1.2.0: "auto" (follow the computer's language), "en" or "es". Never reset by
+	## Remember Settings OFF or DEFAULTS.
+	"language": "auto",
 }
 ## Settings that go back to their defaults on start when Remember Settings is OFF
 ## (volumes and mutes are always kept).
@@ -34,6 +38,8 @@ static func clean(raw: Dictionary, defaults: Dictionary = DEFAULTS) -> Dictionar
 			out[key] = raw[key]
 	if raw.has("difficulty") and typeof(raw.difficulty) in [TYPE_INT, TYPE_FLOAT]:
 		out.difficulty = clampi(int(raw.difficulty), 0, 2)
+	if raw.has("language"):
+		out.language = Language.clean_choice(raw.language)
 	return out
 
 ## Settings used for a new start: with Remember Settings OFF, difficulty and the
@@ -50,6 +56,7 @@ static func startup(saved: Dictionary, defaults: Dictionary = DEFAULTS) -> Dicti
 static func reset_all(current: Dictionary, defaults: Dictionary = DEFAULTS) -> Dictionary:
 	var out := clean({}, defaults)
 	out.remember_settings = clean(current, defaults).remember_settings
+	out.language = clean(current, defaults).language
 	return out
 
 static func load_settings(path: String, defaults: Dictionary = DEFAULTS) -> Dictionary:

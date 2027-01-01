@@ -438,7 +438,7 @@ func _breach_alert() -> void:
 
 
 # ------------------------------------------------------------------
-## 11. NAV DATA word (Stephen, 2026-10-25: HELIUM-3 FIELD). The longest possible
+## 11. NAV DATA word (2026-10-25: HELIUM-3 FIELD). The longest possible
 ## NEAREST line must fit inside the NAV DATA window at 1280x720, 1600x900 and 1920x1080.
 func _nav_words() -> void:
 	check(frame.NAV_BODIES.has("HELIUM-3 FIELD"), "NAV DATA list has HELIUM-3 FIELD")

@@ -229,12 +229,12 @@ func status_text() -> String:
 		if status.get("driver", "") == "failed":
 			return "NO CONTROLLER  |  CONTROLLER SYSTEM DID NOT START"
 		return "NO CONTROLLER FOUND"
-	var parts := PackedStringArray(["CONNECTED: %s" % str(status.name)])
+	var parts := PackedStringArray([tr("CONNECTED: %s") % str(status.name)])
 	parts.append("COMPATIBLE" if status.get("compatible", false) else "NOT IN THE CONTROLLER LIST")
 	if str(status.get("connection", "")) != "":
 		parts.append(str(status.connection))
 	if int(status.get("count", 1)) > 1:
-		parts.append("%d CONTROLLERS" % int(status.count))
+		parts.append(tr("%d CONTROLLERS") % int(status.count))
 	return "  |  ".join(parts)
 
 func _show_status() -> void:
@@ -287,11 +287,11 @@ func test_result(key: String) -> String:
 	if key == "dpad":
 		return "D-PAD / STICK works: it moves the highlight."
 	if key == "menu":
-		return "%s works: it opens Settings." % names.menu
+		return tr("%s works: it opens Settings.") % names.menu
 	var action := ControllerBindings.action_for(bindings, key)
 	if action == "":
-		return "%s works. It has no battle action (use CHANGE to give it one)." % names[key]
-	return "%s works: %s." % [names[key], ControllerBindings.action_name(action)]
+		return tr("%s works. It has no battle action (use CHANGE to give it one).") % names[key]
+	return tr("%s works: %s.") % [names[key], tr(ControllerBindings.action_name(action))]
 
 func is_lit(key: String) -> bool:
 	return lit.has(key)
@@ -359,7 +359,7 @@ func stop_test() -> void:
 		return
 	testing = false
 	lit.clear()
-	notice = "Test finished. %d button press%s seen." % [test_presses, "" if test_presses == 1 else "es"]
+	notice = tr("Test finished. 1 button press seen.") if test_presses == 1 else tr("Test finished. %d button presses seen.") % test_presses
 	refresh()
 
 func _on_test_pressed() -> void:
@@ -401,9 +401,9 @@ func row_specs() -> Array[Dictionary]:
 ## Text in a button row's ACTION column.
 func row_action_text(button: String) -> String:
 	var action := ControllerBindings.action_for(bindings, button)
-	var text := ControllerBindings.action_name(action)
+	var text := tr(ControllerBindings.action_name(action))
 	if action == "jump":
-		text += "  (hold 1 s)"
+		text += tr("  (hold 1 s)")
 	return text
 
 ## Row index of a controller button (-1 if none).
@@ -468,8 +468,27 @@ func refresh() -> void:
 		lines.append("Press CHANGE next to a button, then pick its action from the list. A (Cross) presses the highlighted button in menus; B (Circle) goes back.")
 	lines.append("In battle, the D-pad or left stick shows a highlight; A then presses it.")
 	lines.append("PlayStation names: A = Cross, B = Circle, X = Square, Y = Triangle, RB/LB = R1/L1, RT/LT = R2/L2, MENU = Options.")
+	for i in lines.size():
+		lines[i] = tr(lines[i])
 	hint_label.text = "\n".join(lines)
+	_fit_hint()
 	_apply_lights()
+
+## 1.2.0: the help lines shrink a little when they would reach the divider below them.
+func _fit_hint() -> void:
+	var font := hint_label.get_theme_font("font")
+	var spacing := float(hint_label.get_theme_constant("line_spacing"))
+	var fs := 16
+	while fs > 11 and hint_height(font, fs, spacing) > 88.0:
+		fs -= 1
+	hint_label.add_theme_font_size_override("font_size", fs)
+
+func hint_height(font: Font, fs: int, spacing: float) -> float:
+	var total := 0.0
+	for line in hint_label.text.split("\n"):
+		var h := font.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, PANEL_SIZE.x - 88.0, fs).y
+		total += h + spacing * roundf(h / font.get_height(fs))
+	return total
 
 # ------------------------------------------------------------------
 # 1.0.4 action list (pop-up)
@@ -540,7 +559,7 @@ func open_picker(button: String) -> void:
 func _show_list_step() -> void:
 	picker_step = "list"
 	var name := ControllerBindings.button_name(picking_button, playstation_names)
-	picker_title.text = "CHOOSE AN ACTION FOR %s" % name
+	picker_title.text = tr("CHOOSE AN ACTION FOR %s") % name
 	picker_subtitle.text = "Pick one. B (Circle), Esc or CANCEL closes the list without a change."
 	_clear_picker_items()
 	var current := ControllerBindings.action_for(bindings, picking_button)
@@ -553,8 +572,8 @@ func _show_list_step() -> void:
 			note = "CURRENT"
 			focus_index = i
 		elif not holders.is_empty():
-			note = "ON " + _button_list(holders)
-		var item := _picker_item(ControllerBindings.action_name(action), note, Vector2(32, PICKER_ITEM_TOP + i * PICKER_ITEM_STEP), PICKER_ITEM_HEIGHT, action == current)
+			note = tr("ON ") + _button_list(holders)
+		var item := _picker_item(tr(ControllerBindings.action_name(action)), note, Vector2(32, PICKER_ITEM_TOP + i * PICKER_ITEM_STEP), PICKER_ITEM_HEIGHT, action == current)
 		item.name = "Action_" + action
 		item.pressed.connect(pick.bind(action))
 		picker_items.append(item)
@@ -573,7 +592,7 @@ func pick(action: String) -> void:
 		return
 	var button := picking_button
 	if ControllerBindings.action_for(bindings, button) == action:
-		_finish_picker("%s already does %s. Nothing was changed." % [ControllerBindings.button_name(button, playstation_names), ControllerBindings.action_name(action)])
+		_finish_picker(tr("%s already does %s. Nothing was changed.") % [ControllerBindings.button_name(button, playstation_names), tr(ControllerBindings.action_name(action))])
 		return
 	if ControllerBindings.conflicts(bindings, button, action).is_empty():
 		apply_choice(action, "")
@@ -588,14 +607,14 @@ func _show_choice_step() -> void:
 	var here := ControllerBindings.button_name(picking_button, playstation_names)
 	var there := _button_list(holders)
 	var previous := ControllerBindings.action_for(bindings, picking_button)
-	picker_title.text = "%s IS ALREADY ON %s" % [ControllerBindings.action_name(pending_action), there]
+	picker_title.text = tr("%s IS ALREADY ON %s") % [tr(ControllerBindings.action_name(pending_action)), there]
 	picker_subtitle.text = "What would you like to do?"
 	_clear_picker_items()
 	var several := holders.size() > 1
 	var choices := [
-		["swap", "SWAP THE BUTTONS" if several else "SWAP THE TWO BUTTONS", "%s gets %s." % [there, ControllerBindings.action_name(previous)] if previous != "" else "%s becomes (not set)." % there],
-		["both", "USE BOTH BUTTONS", "%s and %s will both do %s." % [here, there, ControllerBindings.action_name(pending_action)]],
-		["move", "MOVE IT HERE", "%s becomes (not set)." % there],
+		["swap", "SWAP THE BUTTONS" if several else "SWAP THE TWO BUTTONS", tr("%s gets %s.") % [there, tr(ControllerBindings.action_name(previous))] if previous != "" else tr("%s becomes (not set).") % there],
+		["both", "USE BOTH BUTTONS", tr("%s and %s will both do %s.") % [here, there, tr(ControllerBindings.action_name(pending_action))]],
+		["move", "MOVE IT HERE", tr("%s becomes (not set).") % there],
 		["cancel", "CANCEL", "Nothing changes."],
 	]
 	for i in range(choices.size()):
@@ -626,19 +645,19 @@ func apply_choice(action: String, choice: String) -> void:
 		return
 	bindings = changed
 	var parts := PackedStringArray()
-	parts.append("%s is now %s." % [ControllerBindings.button_name(button, playstation_names), ControllerBindings.action_name(action)])
+	parts.append(tr("%s is now %s.") % [ControllerBindings.button_name(button, playstation_names), tr(ControllerBindings.action_name(action))])
 	if not holders.is_empty():
 		var there := _button_list(holders)
 		match choice:
 			"swap":
-				parts.append("%s is now %s." % [there, ControllerBindings.action_name(ControllerBindings.action_for(bindings, holders[0]))])
+				parts.append(tr("%s is now %s.") % [there, tr(ControllerBindings.action_name(ControllerBindings.action_for(bindings, holders[0])))])
 			"both":
-				parts.append("%s does it too." % there)
+				parts.append(tr("%s does it too.") % there)
 			"move":
-				parts.append("%s is now (not set)." % there)
+				parts.append(tr("%s is now (not set).") % there)
 	var previous := ControllerBindings.action_for(before, button)
 	if previous != "" and ControllerBindings.buttons_for(bindings, previous).is_empty():
-		parts.append("%s has no button now (the mouse and highlight still work)." % ControllerBindings.action_name(previous))
+		parts.append(tr("%s has no button now (the mouse and highlight still work).") % tr(ControllerBindings.action_name(previous)))
 	_finish_picker(" ".join(parts))
 	bindings_changed.emit(bindings.duplicate())
 
@@ -839,14 +858,14 @@ func _draw_controller() -> void:
 			_:
 				title = names[key]
 				var action := ControllerBindings.action_for(bindings, key)
-				detail = ControllerBindings.action_name(action, true)
+				detail = tr(ControllerBindings.action_name(action, true))
 				if action == "jump":
-					detail += " (hold 1 s)"
+					detail += tr(" (hold 1 s)")
 				if action == "":
 					detail_color = MUTED
 		var anchor: Vector2 = TAGS[key]
-		var title_w := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
-		var detail_w := font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		var title_w := font.get_string_size(tr(title), HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+		var detail_w := font.get_string_size(tr(detail), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 		var left_side: bool = anchor.x <= 200.0
 		var centred: bool = key in ["menu", "x"]
 		var tx := anchor.x
@@ -868,8 +887,8 @@ func _draw_controller() -> void:
 			if key == "dpad":
 				drawing.draw_circle(DRAWING_AT + POINTS.dpad * DRAWING_SCALE, 13.0, Color(AMBER, 0.35))
 				drawing.draw_circle(DRAWING_AT + POINTS.dpad * DRAWING_SCALE, 7.0, AMBER)
-		drawing.draw_string(font, Vector2(tx, anchor.y + 17), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, AMBER if on else ACCENT)
-		drawing.draw_string(font, Vector2(dx, anchor.y + 37), detail, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, AMBER if on else detail_color)
+		drawing.draw_string(font, Vector2(tx, anchor.y + 17), tr(title), HORIZONTAL_ALIGNMENT_LEFT, -1, 17, AMBER if on else ACCENT)
+		drawing.draw_string(font, Vector2(dx, anchor.y + 37), tr(detail), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, AMBER if on else detail_color)
 		var start := Vector2(anchor.x + 6.0, anchor.y + 12.0) if left_side else Vector2(anchor.x - 6.0, anchor.y + 12.0)
 		if key == "menu":
 			start = Vector2(anchor.x, anchor.y + 44.0)
@@ -886,7 +905,7 @@ func _draw_controller() -> void:
 func _fit(text: String, font_size: int, room: float) -> int:
 	var font := ThemeDB.fallback_font
 	var fs := font_size
-	while fs > 12 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+	while fs > 12 and font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
 		fs -= 1
 	return fs
 

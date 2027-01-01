@@ -16,9 +16,10 @@ A tactical space defense game for Windows (x64 and arm64), Mac (Apple M-series a
 - A breach alert: while a Breacher is hacking the ship, the ship fill flashes red and black stripes and NAV DATA shows INTRUSION DETECTION.
 - A FRAME RATE setting (STANDARD at 60 frames a second, or SMOOTH to match the screen).
 - Easy, Normal and Hard difficulty, and optional automatic modes.
+- English and Spanish (Latin American). The game follows the computer's language, and LANGUAGE in Settings > SYSTEM changes it. The Spanish text has not been checked by a native speaker yet.
 - High scores with per-battle stats; settings saved on the computer.
 - Game controller support with remappable buttons.
-- Settings in three tabs: GAME (difficulty and automatic modes), SYSTEM (sound, screen, controller) and ABOUT (version, updates and what is new).
+- Settings in three tabs: GAME (difficulty and automatic modes), SYSTEM (sound, screen, controller, language) and ABOUT (version, updates and what is new).
 - In-game updates from this page: the game checks for a newer version at startup and can download, check and swap it in place, keeping the previous version for GO BACK.
 
 ![SYSTEMS OFFLINE screen with the score screen in front](docs/screenshots/systems_offline.png)

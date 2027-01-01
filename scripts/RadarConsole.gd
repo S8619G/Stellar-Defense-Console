@@ -21,6 +21,7 @@ func hack_text_height() -> float:
 
 const HighScores = preload("res://scripts/HighScores.gd")
 const GameSettings = preload("res://scripts/GameSettings.gd")
+const Language = preload("res://scripts/Language.gd")
 const SettingsPanel = preload("res://scripts/SettingsPanel.gd")
 ## 1.0.7: test start screen for the Convoy Test build only.
 const ConvoyTestPicker = preload("res://scripts/ConvoyTestPicker.gd")
@@ -35,10 +36,9 @@ const Updater = preload("res://scripts/Updater.gd")
 const UpdatePopup = preload("res://scripts/UpdatePopup.gd")
 ## What's new in this version (ABOUT tab). Short, plain lines.
 const WHATS_NEW: Array[String] = [
-	"The splash screen opens at full size",
-	"Gunships on the same target fly side by side",
-	"Two or three Gunships together show one icon, GUNSHIPS x2 or x3",
-	"Gunships aim a little ahead of moving targets",
+	"Spanish language (Latin American)",
+	"The game follows the computer's language",
+	"Change it in Settings, SYSTEM, LANGUAGE",
 ]
 
 @export_group("Audio Mix")
@@ -439,6 +439,7 @@ func _on_node_added(node: Node) -> void:
 		node.bus = GameSettings.EFFECTS_BUS
 
 func _apply_settings() -> void:
+	_apply_language()
 	GameSettings.apply_audio(settings)
 	contacts.difficulty = settings.difficulty
 	contacts.auto_defense_battery = settings.auto_battery
@@ -450,6 +451,26 @@ func _apply_settings() -> void:
 	if damage_effects:
 		damage_effects.set_screen_effects(settings.screen_effects)
 	_apply_frame_rate()
+
+## 1.2.0: LANGUAGE setting (AUTOMATIC, ENGLISH, ESPAÑOL). Labels and buttons switch by
+## themselves; drawn text and panels are redrawn here.
+var language_applied := ""
+func _apply_language() -> void:
+	var lang := Language.apply(str(settings.get("language", "auto")))
+	if lang == language_applied:
+		return
+	var first := language_applied == ""
+	language_applied = lang
+	log_event("language %s (setting %s, computer %s)" % [lang, settings.get("language", "auto"), Language.system_locale()])
+	_place_best_label()
+	if first:
+		return
+	for node in find_children("*", "CanvasItem", true, false):
+		(node as CanvasItem).queue_redraw()
+	if settings_panel:
+		if settings_panel.visible:
+			settings_panel.refresh()
+		settings_panel._refresh_about()
 
 # ------------------------------------------------------------------
 # 1.1.0: FRAME RATE setting and idle screens
@@ -743,7 +764,7 @@ func _center_title() -> void:
 	# Center RADAR over the TACTICAL DEFENSE CONSOLE line beneath it.
 	var sub: Label = $Subtitle
 	var title: Label = $TopChrome
-	var width := sub.get_theme_font("font").get_string_size(sub.text, HORIZONTAL_ALIGNMENT_LEFT, -1, sub.get_theme_font_size("font_size")).x
+	var width := sub.get_theme_font("font").get_string_size(tr(sub.text), HORIZONTAL_ALIGNMENT_LEFT, -1, sub.get_theme_font_size("font_size")).x
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.anchor_left = sub.anchor_left
 	title.anchor_right = sub.anchor_left
@@ -755,10 +776,10 @@ func _center_title() -> void:
 ## how many the next press sends (up to 2 Interceptors, 1 Gunship), not the whole hangar.
 static func launch_state_text(in_hangar: int, ready: int, ready_in: float) -> String:
 	if in_hangar <= 0:
-		return "ALL DEPLOYED"
+		return Language.t("ALL DEPLOYED")
 	if ready > 0:
-		return "%d READY" % ready
-	return "READY IN %ds" % maxi(1, ceili(ready_in))
+		return Language.t("%d READY") % ready
+	return Language.t("READY IN %ds") % maxi(1, ceili(ready_in))
 
 func _process(delta: float) -> void:
 	_update_idle_screen()
@@ -772,27 +793,27 @@ func _process(delta: float) -> void:
 	var interceptors_ready: int = contacts.interceptors_ready()
 	launch_button.disabled = interceptors_ready <= 0 or contacts.is_defeated() or contacts.safe_remaining > 0.0
 	var interceptor_tag := "AUTO " if contacts.auto_launch_interceptors else ""
-	launch_button.text = "LAUNCH INTERCEPTORS\n%s%s" % [interceptor_tag, launch_state_text(interceptors_home, contacts.interceptors_next_launch(), contacts.interceptor_ready_in())]
-	_tip(launch_button, "Each press launches up to %d Interceptors. Ready in the hangar: %d | Out: %d / %d" % [contacts.interceptors_per_launch, interceptors_ready, contacts.count_interceptors(), contacts.interceptor_limit()])
+	launch_button.text = tr("LAUNCH INTERCEPTORS\n%s%s") % [interceptor_tag, launch_state_text(interceptors_home, contacts.interceptors_next_launch(), contacts.interceptor_ready_in())]
+	_tip(launch_button, tr("Each press launches up to %d Interceptors. Ready in the hangar: %d | Out: %d / %d") % [contacts.interceptors_per_launch, interceptors_ready, contacts.count_interceptors(), contacts.interceptor_limit()])
 	jump_button.disabled = not contacts.can_jump()
 	var jump_tag := "AUTO " if contacts.auto_jump else ""
 	if contacts.jump_offline:
-		jump_button.text = "JUMP\n%sOFFLINE" % jump_tag
+		jump_button.text = tr("JUMP\n%sOFFLINE") % jump_tag
 	else:
-		jump_button.text = ("JUMP\n%s-%d POINTS" % [jump_tag, contacts.jump_cost_now()]) if contacts.jump_recharge_remaining <= 0.0 else "JUMP\n%sCHARGING %ds" % [jump_tag, ceili(contacts.jump_recharge_remaining)]
+		jump_button.text = (tr("JUMP\n%s-%d POINTS") % [jump_tag, contacts.jump_cost_now()]) if contacts.jump_recharge_remaining <= 0.0 else tr("JUMP\n%sCHARGING %ds") % [jump_tag, ceili(contacts.jump_recharge_remaining)]
 	if contacts.protect_active():
 		jump_button.text = "JUMP\nHELD | PROTECT THE CONVOY"
-	_tip(jump_button, "Escape for %d points: %d or %d%% of the score, whichever is bigger (score cannot go below zero). Free between waves. Damage and remaining defense reserve are retained." % [contacts.jump_cost_now(), contacts.jump_score_cost, roundi(contacts.jump_score_percent)])
+	_tip(jump_button, tr("Escape for %d points: %d or %d%% of the score, whichever is bigger (score cannot go below zero). Free between waves. Damage and remaining defense reserve are retained.") % [contacts.jump_cost_now(), contacts.jump_score_cost, roundi(contacts.jump_score_percent)])
 	prox_button.disabled = not contacts.can_fire_battery()
 	prox_button.set_pressed_no_signal(contacts.prox_active)
 	var charge := int(contacts.battery_percent())
 	var auto_tag := "AUTO " if contacts.battery_auto_on() else ""
 	if contacts.prox_active:
-		prox_button.text = "DEFENSE SHIELD\n%sFIRING %d%%" % [auto_tag, charge]
+		prox_button.text = tr("DEFENSE SHIELD\n%sFIRING %d%%") % [auto_tag, charge]
 	elif charge >= 100:
-		prox_button.text = "DEFENSE SHIELD\n%sREADY 100%%" % auto_tag
+		prox_button.text = tr("DEFENSE SHIELD\n%sREADY 100%%") % auto_tag
 	else:
-		prox_button.text = "DEFENSE SHIELD\n%sRECHARGING %d%%" % [auto_tag, charge]
+		prox_button.text = tr("DEFENSE SHIELD\n%sRECHARGING %d%%") % [auto_tag, charge]
 	if contacts.protect_active():
 		prox_button.text = "DEFENSE SHIELD\nOFF | INTERCEPTORS ONLY"
 	_tip(prox_button, "Toggle firing on/off. Charge drains quickly while firing and recharges slowly when stopped. Standard missiles only; cannot hurt Breachers or nukes.")
@@ -801,34 +822,34 @@ func _process(delta: float) -> void:
 	var shield := int(contacts.firewall_percent())
 	var wall_tag := "AUTO " if contacts.auto_firewall else ""
 	if contacts.firewall_active:
-		firewall_button.text = "FIREWALL\n%sACTIVE %d%%" % [wall_tag, shield]
+		firewall_button.text = tr("FIREWALL\n%sACTIVE %d%%") % [wall_tag, shield]
 	elif shield < 100:
-		firewall_button.text = "FIREWALL\n%sRECHARGING %d%%" % [wall_tag, shield]
+		firewall_button.text = tr("FIREWALL\n%sRECHARGING %d%%") % [wall_tag, shield]
 	elif contacts.firewall_needed():
-		firewall_button.text = "FIREWALL\n%sREADY 100%%" % wall_tag
+		firewall_button.text = tr("FIREWALL\n%sREADY 100%%") % wall_tag
 	else:
-		firewall_button.text = "FIREWALL\n%sSTANDBY" % wall_tag
-	_tip(firewall_button, "Slows a Breacher hack while deployed. Usable once a Breacher starts hacking; used up in %d seconds, recharges in %d." % [int(contacts.firewall_seconds), int(contacts.firewall_recharge_seconds)])
+		firewall_button.text = tr("FIREWALL\n%sSTANDBY") % wall_tag
+	_tip(firewall_button, tr("Slows a Breacher hack while deployed. Usable once a Breacher starts hacking; used up in %d seconds, recharges in %d.") % [int(contacts.firewall_seconds), int(contacts.firewall_recharge_seconds)])
 	_update_emp_split(shield)
 	var gunships_ready: int = contacts.gunships_ready()
 	gunship_button.disabled = contacts.is_defeated() or contacts.safe_remaining > 0.0 or gunships_ready <= 0
 	var gunship_tag := "AUTO " if contacts.auto_launch_gunships else ""
-	gunship_button.text = "LAUNCH GUNSHIP\n%s%s" % [gunship_tag, launch_state_text(contacts.gunships_in_hangar(), contacts.gunships_next_launch(), contacts.gunship_ready_in())]
+	gunship_button.text = tr("LAUNCH GUNSHIP\n%s%s") % [gunship_tag, launch_state_text(contacts.gunships_in_hangar(), contacts.gunships_next_launch(), contacts.gunship_ready_in())]
 	if contacts.protect_active():
 		gunship_button.text = "LAUNCH GUNSHIP\nOFF | INTERCEPTORS ONLY"
 	_tip(gunship_button, "Launch one Gunship. Prioritizes nukes, then Breachers, then attacks Enemy Carriers with light missiles.")
 	repair_button.disabled = not contacts.can_rapid_repair()
 	var repair_tag := "AUTO " if contacts.auto_rapid_repair else ""
 	if contacts.rapid_repair_remaining > 0.0:
-		repair_button.text = "RAPID REPAIR\n%sREPAIRING %.1fs" % [repair_tag, contacts.rapid_repair_remaining]
+		repair_button.text = tr("RAPID REPAIR\n%sREPAIRING %.1fs") % [repair_tag, contacts.rapid_repair_remaining]
 	elif contacts.repair_charges <= 0:
-		repair_button.text = "RAPID REPAIR\n%sNO CHARGES" % repair_tag
+		repair_button.text = tr("RAPID REPAIR\n%sNO CHARGES") % repair_tag
 	else:
-		repair_button.text = "RAPID REPAIR\n%s+%d%% / %d CHARGE%s" % [repair_tag, int(contacts.rapid_repair_percent), contacts.repair_charges, "" if contacts.repair_charges == 1 else "S"]
-	_tip(repair_button, "Restore up to %d%% of maximum hull over %.1f seconds per charge. Bonus charges at %d, %d and %d earned points, then every %d more; JUMP penalties do not reduce progress. At most %d charges are held; at the limit, earning starts again when %d is left." % [int(contacts.rapid_repair_percent), contacts.rapid_repair_seconds, contacts.repair_bonus_threshold(1), contacts.repair_bonus_threshold(2), contacts.repair_bonus_threshold(3), contacts.later_bonus_step, contacts.repair_limit(), contacts.repair_resume_charges])
+		repair_button.text = tr("RAPID REPAIR\n%s+%d%% / %d CHARGE%s") % [repair_tag, int(contacts.rapid_repair_percent), contacts.repair_charges, "" if contacts.repair_charges == 1 else "S"]
+	_tip(repair_button, tr("Restore up to %d%% of maximum hull over %.1f seconds per charge. Bonus charges at %d, %d and %d earned points, then every %d more; JUMP penalties do not reduce progress. At most %d charges are held; at the limit, earning starts again when %d is left.") % [int(contacts.rapid_repair_percent), contacts.rapid_repair_seconds, contacts.repair_bonus_threshold(1), contacts.repair_bonus_threshold(2), contacts.repair_bonus_threshold(3), contacts.later_bonus_step, contacts.repair_limit(), contacts.repair_resume_charges])
 	score_label.text = str(int(shown_score))
 	best_label.visible = show_best_score
-	best_label.text = "BEST %d" % best_score()
+	best_label.text = tr("BEST %d") % best_score()
 	# Warm flash for nuke explosions, blue-white for an JUMP jump (whichever is stronger).
 	var warm: float = contacts.screen_flash_alpha()
 	var jump: float = contacts.jump_screen_alpha()
@@ -858,9 +879,9 @@ func _process(delta: float) -> void:
 		$HackAlert.modulate = Color(1.0, 0.25, 0.3) if hack_blink else Color(1.0, 0.78, 0.25)
 	else:
 		$HackAlert.modulate = Color(1.0, 0.78, 0.25)
-	battle_status.text = contacts.status_message
+	battle_status.text = tr(contacts.status_message)
 	if contacts.safe_remaining > 0.0 and not contacts.is_defeated():
-		battle_status.text += "   |   SAFE %ds" % ceili(contacts.safe_remaining)
+		battle_status.text += tr("   |   SAFE %ds") % ceili(contacts.safe_remaining)
 	var defeated: bool = contacts.is_defeated()
 	if defeated and not was_defeated:
 		begin_game_over()
@@ -878,13 +899,13 @@ func _process(delta: float) -> void:
 	damage_effects.set_low_hull_warning(frame != null and frame.low_hull_warning_active())
 	# 1.0.8: the score screen comes in front 2 s after the red screen shows.
 	game_over_panel.visible = defeated and damage_effects.score_screen_ready()
-	$CenterContainer/Dome/GameOverPanel/FinalScore.text = "FINAL SCORE  %d" % contacts.score
+	$CenterContainer/Dome/GameOverPanel/FinalScore.text = tr("FINAL SCORE  %d") % contacts.score
 	if defeated:
 		_refresh_high_score_panel()
 	var nukes: int = contacts.count_kind("nuke")
 	nuclear_alert.visible = nukes > 0 and not contacts.is_defeated()
 	battle_status.visible = not nuclear_alert.visible
-	nuclear_alert.text = "NUCLEAR MISSILE INBOUND (%d) | GUNSHIP OR JUMP" % nukes
+	nuclear_alert.text = tr("NUCLEAR MISSILE INBOUND (%d) | GUNSHIP OR JUMP") % nukes
 	nuclear_alert.modulate = Color(1.0, 0.8, 0.2) if int(contacts.battle_time * 4.0) % 2 == 0 else Color(1.0, 0.15, 0.2)
 	_fit_status_label(battle_status, status_base_size)
 	_fit_status_label(nuclear_alert, nuclear_base_size)
@@ -903,7 +924,7 @@ func status_font_size(label: Label, text: String, base_size: int) -> int:
 	var font := label.get_theme_font("font")
 	var room := status_text_room(label)
 	var fs := base_size
-	while fs > 12 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+	while fs > 12 and font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
 		fs -= 1
 	return fs
 
@@ -1177,7 +1198,7 @@ func _apply_score_screen_outline() -> void:
 ## 1.08: the text for one entry's stats; entries saved before 1.08 have none.
 func score_stats_text(entry: Dictionary) -> String:
 	var names := {"E": "EASY", "N": "NORMAL", "H": "HARD"}
-	var head := "%s  %d  |  WAVE %d  |  %s" % [entry.get("initials", "---"), int(entry.get("score", 0)), int(entry.get("wave", 1)), names.get(entry.get("difficulty", "N"), "NORMAL")]
+	var head := tr("%s  %d  |  WAVE %d  |  %s") % [entry.get("initials", "---"), int(entry.get("score", 0)), int(entry.get("wave", 1)), tr(names.get(entry.get("difficulty", "N"), "NORMAL"))]
 	var stats: Dictionary = entry.get("stats", {})
 	if stats.is_empty():
 		return head + "\nNO BATTLE STATS (SAVED BEFORE 1.08)"
@@ -1185,8 +1206,8 @@ func score_stats_text(entry: Dictionary) -> String:
 	for kind in HighScores.STAT_KINDS:
 		total += int(stats.get(kind, 0))
 	if stats.has("sets"):
-		head += "\nWAVES CLEARED %d   SETS COMPLETED %d" % [int(stats.get("waves_cleared", 0)), int(stats.get("sets", 0))]
-	return head + "\nENEMIES DESTROYED  %d\nATTACK DRONES %d   BREACHERS %d\nMISSILES %d   NUKES %d\nENEMY CARRIERS %d   SIEGE SHIPS %d" % [
+		head += tr("\nWAVES CLEARED %d   SETS COMPLETED %d") % [int(stats.get("waves_cleared", 0)), int(stats.get("sets", 0))]
+	return head + tr("\nENEMIES DESTROYED  %d\nATTACK DRONES %d   BREACHERS %d\nMISSILES %d   NUKES %d\nENEMY CARRIERS %d   SIEGE SHIPS %d") % [
 		total, int(stats.get("drone", 0)), int(stats.get("breacher", 0)), int(stats.get("missile", 0)),
 		int(stats.get("nuke", 0)), int(stats.get("carrier", 0)), int(stats.get("siege_ship", 0))]
 
@@ -1235,19 +1256,25 @@ func _build_best_label() -> void:
 	best_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	best_label.anchor_left = 1.0
 	best_label.anchor_right = 1.0
-	var caption: Label = $ScoreCaption
-	var caption_width := caption.get_theme_font("font").get_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, caption.get_theme_font_size("font_size")).x
-	# From just right of the gear icon (1920-wide layout) to just left of "SCORE".
-	best_label.offset_left = gear_rect.end.x + 8.0 - 1920.0
-	best_label.offset_right = caption.offset_right - caption_width - 18.0
-	best_label.offset_top = caption.offset_top
-	best_label.offset_bottom = caption.offset_bottom
+	_place_best_label()
 	best_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	best_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	best_label.add_theme_font_size_override("font_size", best_score_font_size)
 	best_label.add_theme_color_override("font_color", best_score_color)
 	add_child(best_label)
 	move_child(best_label, $ScoreCaption.get_index())
+
+## 1.2.0: placed again when the language changes, since "SCORE" and "PUNTOS" differ in width.
+func _place_best_label() -> void:
+	if best_label == null:
+		return
+	var caption: Label = $ScoreCaption
+	var caption_width := caption.get_theme_font("font").get_string_size(tr(caption.text), HORIZONTAL_ALIGNMENT_LEFT, -1, caption.get_theme_font_size("font_size")).x
+	# From just right of the gear icon (1920-wide layout) to just left of "SCORE".
+	best_label.offset_left = gear_rect.end.x + 8.0 - 1920.0
+	best_label.offset_right = caption.offset_right - caption_width - 18.0
+	best_label.offset_top = caption.offset_top
+	best_label.offset_bottom = caption.offset_bottom
 
 ## Best saved score, or the current score once it is higher.
 func best_score() -> int:
@@ -1328,17 +1355,17 @@ func _refresh_high_score_panel() -> void:
 	if entry_active:
 		prompt.text = "NEW HIGH SCORE  |  ENTER YOUR INITIALS"
 	elif highlight_row >= 0:
-		prompt.text = "SAVED  |  RANK %d" % (highlight_row + 1)
+		prompt.text = tr("SAVED  |  RANK %d") % (highlight_row + 1)
 	elif not str(board.get("note", "")).is_empty():
 		prompt.text = board.note
 	else:
-		prompt.text = "SCORE DID NOT REACH THE TOP %d" % high_score_slots
+		prompt.text = tr("SCORE DID NOT REACH THE TOP %d") % high_score_slots
 	for slot in range(3):
 		var letter: Label = panel.get_node("Entry/Letter%d" % slot)
 		letter.text = HighScores.LETTERS[posmod(entry_letters[slot], 26)]
 		var active := slot == entry_slot
 		letter.add_theme_color_override("font_color", Color(1.0, 0.89, 0.55) if active and blink else (Color(1.0, 0.89, 0.55, 0.75) if active else Color(0.93, 0.88, 0.91)))
-	panel.get_node("BoardTitle").text = "TOP %d HIGH SCORES" % high_score_slots
+	panel.get_node("BoardTitle").text = tr("TOP %d HIGH SCORES") % high_score_slots
 	for index in range(score_rows.size()):
 		var row: Array = score_rows[index]
 		var has_entry: bool = index < board.scores.size()
@@ -1490,8 +1517,8 @@ func _update_emp_split(shield: int) -> void:
 		emp_split_button.position = Vector2(half + 3.0, 0.0)
 		emp_split_button.size = Vector2(full.x - half - 3.0, full.y)
 		var charges: int = contacts.emp_charges
-		emp_split_button.text = "EMP\n%d CHARGE%s" % [charges, "" if charges == 1 else "S"]
-		firewall_button.text = "FIREWALL\n%d%%" % shield
+		emp_split_button.text = tr("EMP\n%d CHARGE%s") % [charges, "" if charges == 1 else "S"]
+		firewall_button.text = tr("FIREWALL\n%d%%") % shield
 	if split != firewall_split:
 		firewall_split = split
 		emp_split_button.visible = split
@@ -1531,7 +1558,7 @@ func _on_launch_gunship_pressed() -> void:
 # ------------------------------------------------------------------
 func readout_text() -> String:
 	var k: Dictionary = contacts.battle_stats()
-	return "ATTACK DRONES DESTROYED  %d\nBREACHERS DESTROYED  %d\nMISSILES DESTROYED  %d\nNUKES DESTROYED  %d\nENEMY CARRIERS DESTROYED  %d\nSIEGE SHIPS DESTROYED  %d\nINTERCEPTORS LOST  %d\nGUNSHIPS LOST  %d\nSTEALTH INTERCEPTORS LOST  %d" % [
+	return tr("ATTACK DRONES DESTROYED  %d\nBREACHERS DESTROYED  %d\nMISSILES DESTROYED  %d\nNUKES DESTROYED  %d\nENEMY CARRIERS DESTROYED  %d\nSIEGE SHIPS DESTROYED  %d\nINTERCEPTORS LOST  %d\nGUNSHIPS LOST  %d\nSTEALTH INTERCEPTORS LOST  %d") % [
 		k.drone, k.breacher, k.missile, k.nuke, k.carrier, k.siege_ship,
 		contacts.interceptors_lost, contacts.gunships_lost, contacts.stealth_lost]
 
@@ -1554,20 +1581,20 @@ func _update_battle_readout() -> void:
 	battle_readout.text = readout_text()
 	if not is_instance_valid(emp_readout):
 		return
-	emp_readout.text = "EMP CHARGES  %d" % contacts.emp_charges
+	emp_readout.text = tr("EMP CHARGES  %d") % contacts.emp_charges
 	emp_readout.add_theme_color_override("font_color", contacts.emp_color)
 	emp_readout.position = Vector2(0.0, battle_readout.get_line_height() * battle_readout.get_line_count()
 		+ battle_readout.get_theme_constant("line_spacing") * battle_readout.get_line_count())
 	if is_instance_valid(pulse_readout):
 		# Normal and Hard only (no PULSE BOMB on Easy).
 		pulse_readout.visible = contacts.active_difficulty >= 1 and contacts.pulse_bomb_enabled and contacts.stealth_interceptor_enabled
-		pulse_readout.text = "PULSE BOMB  %d" % contacts.pulse_charges
+		pulse_readout.text = tr("PULSE BOMB  %d") % contacts.pulse_charges
 		pulse_readout.add_theme_color_override("font_color", contacts.emp_color)
 		pulse_readout.position = emp_readout.position + Vector2(0.0, emp_readout.get_line_height() + battle_readout.get_theme_constant("line_spacing"))
 
 # ------------------------------------------------------------------
 # 1.1.1: updates, the ABOUT tab and the startup check (BACKLOG "Settings redesign";
-# decisions asked one at a time, Stephen 2026-10-26)
+# decisions asked one at a time, 2026-10-26)
 # ------------------------------------------------------------------
 func _build_updates() -> void:
 	updater = Updater.new()
@@ -1672,7 +1699,7 @@ func refresh_about() -> void:
 		settings_panel.set_about(about_info())
 
 ## UPDATE NOW and GO BACK work only between battles: while the first battle is held at
-## startup, or on the Game Over screen (Stephen 2026-10-26).
+## startup, or on the Game Over screen (2026-10-26).
 func between_battles() -> bool:
 	return startup_hold or contacts.is_defeated()
 
@@ -1819,7 +1846,7 @@ func _on_check_done(result: Dictionary) -> void:
 		update_popup.show_message("COULD NOT CHECK FOR UPDATES", "The GitHub releases page could not be reached. Check the internet connection and press CHECK NOW again.")
 	elif bool(result.get("newer", false)):
 		if bool(result.get("missing_file", false)):
-			update_popup.show_message("UPDATE FILE NOT READY", "Version %s is on the GitHub releases page, but the file for this computer is not there yet. Try again later." % result.version)
+			update_popup.show_message("UPDATE FILE NOT READY", tr("Version %s is on the GitHub releases page, but the file for this computer is not there yet. Try again later.") % result.version)
 		else:
 			pending_release = result
 			update_popup.show_found(result, _running_version(), UpdateCore.build_label(updater.platform()), between_battles())
@@ -1833,7 +1860,7 @@ func _check_words(result: Dictionary) -> String:
 	if not bool(result.get("ok", false)):
 		words = "failed (%s)" % result.get("error", "")
 	elif bool(result.get("newer", false)):
-		words = "version %s available" % result.version
+		words = tr("version %s available") % result.version
 	else:
 		words = "up to date"
 	if updater.use_bundled_roots:
@@ -1906,7 +1933,7 @@ func start_go_back() -> void:
 	updating = true
 	log_event("go back to %s" % version)
 	update_popup.show_working(version, {}, _running_version(), UpdateCore.build_label(updater.platform()))
-	update_popup.title.text = "GOING BACK TO %s" % version
+	update_popup.title.text = tr("GOING BACK TO %s") % version
 	update_popup.set_stage("STARTING", version)
 	var why: String = await updater.go_back()
 	updating = false

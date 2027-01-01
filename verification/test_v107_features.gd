@@ -90,13 +90,13 @@ func _run() -> void:
 	clean()
 
 	# --- Full build 1.07 ---
-	check(ProjectSettings.get_setting("application/config/version") == "1.1.2", "Project version is 1.08")
-	check(not console.test_build and console.version_text() == "STELLAR DEFENSE CONSOLE 1.1.2", "Version text reads STELLAR DEFENSE CONSOLE 1.1.2")
+	check(ProjectSettings.get_setting("application/config/version") == "1.2.0", "Project version is 1.08")
+	check(not console.test_build and console.version_text() == "STELLAR DEFENSE CONSOLE 1.2.0", "Version text reads STELLAR DEFENSE CONSOLE 1.2.0")
 	var presets := ConfigFile.new()
 	presets.load("res://export_presets.cfg")
 	check(String(presets.get_value("preset.0", "export_path", "")).ends_with("Stellar_Defense_Console_Windows_x64.exe")
-		and String(presets.get_value("preset.1", "export_path", "")).ends_with("Stellar_Defense_Console_1.1.2_Mac.zip")
-		and presets.get_value("preset.1.options", "application/version", "") == "1.1.2", "Export presets name 1.08 files")
+		and String(presets.get_value("preset.1", "export_path", "")).ends_with("Stellar_Defense_Console_1.2.0_Mac.zip")
+		and presets.get_value("preset.1.options", "application/version", "") == "1.2.0", "Export presets name 1.08 files")
 
 	# --- 1. Enemy missiles pulse, never vanish ---
 	var b := base()
@@ -287,7 +287,7 @@ func _run() -> void:
 	check(c.contact_tag(rd) == "ATTACK DRONE " + rd.id and c.contact_tag(vp).contains(vp.id), "Show Full Tags brings back IDs for testing")
 	c.show_full_tags = false
 	var draw_src := contacts_src.substr(contacts_src.find("func _draw_interceptor_squadrons("), 1600)
-	check(draw_src.contains("\"INTERCEPTORS x%d\" % members.size()"), "Squadron tag reads INTERCEPTORS x2, INTERCEPTORS x3")
+	check(draw_src.contains("tr(\"INTERCEPTORS x%d\") % members.size()"), "Squadron tag reads INTERCEPTORS x2, INTERCEPTORS x3")
 
 	# --- 5. Squadrons split to engage and rejoin ---
 	clean()

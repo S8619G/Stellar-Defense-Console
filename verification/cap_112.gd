@@ -1,5 +1,5 @@
 extends SceneTree
-## 1.1.2 captures for Stephen: Gunships flying as a pair (and a group of three), driven by
+## 1.1.2 captures: Gunships flying as a pair (and a group of three), driven by
 ## the real game code. CAP_DIR = output folder, CAP_SCENE = nuke | carrier | three | about
 ## (about: the ABOUT tab with the 1.1.2 What's new lines, window CAP_W x CAP_H, saved as about.png).
 ## Frames are saved every 1/30 s of battle time as f0000.png, f0001.png, ...

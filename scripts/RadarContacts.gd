@@ -936,7 +936,7 @@ var evade_outside := 0
 @export var squadrons_split_to_engage: bool = true
 ## Interceptors allowed on one tough target (Breacher, Siege Ship) before the rest look elsewhere.
 @export_range(1, 6) var max_interceptors_per_tough_target: int = 2
-## 1.1.0 (Stephen 2026-10-24): while no Gunship is out (a returning Gunship does not
+## 1.1.0 (2026-10-24): while no Gunship is out (a returning Gunship does not
 ## count), a Breacher hacking or draining the ship is a priority target for Interceptors,
 ## ahead of Attack Drones and missiles (and of frozen drones after a PULSE BOMB). Up to
 ## Max Interceptors Per Tough Target go after each one. Off = the 1.0.9 rule.
@@ -1041,7 +1041,7 @@ var evade_outside := 0
 ## (1.1.1: 0.60, was 0.35, so it fires before it reaches the carriers and their drones).
 @export_range(0.1, 0.8) var stealth_fire_range: float = 0.60
 ## 1.1.1: how much faster it turns on the way home once its weapons are away
-## (1.0 = the normal Interceptor turn; top speed unchanged). Stephen 2026-10-25.
+## (1.0 = the normal Interceptor turn; top speed unchanged). 2026-10-25.
 @export_range(1.0, 6.0) var stealth_home_turn: float = 3.0
 @export_range(0.1, 1.5) var stealth_nuke_speed: float = 0.5
 ## Rearm time after it lands safely, and the rebuild time after it is destroyed
@@ -1068,16 +1068,16 @@ var evade_outside := 0
 ## 1.1.0: the Stealth Interceptor can carry one PULSE BOMB instead of its 2 nukes, while a
 ## charge earned by score is held (off = the 1.0.9 Stealth Interceptor).
 @export var pulse_bomb_enabled: bool = true
-## Stephen 2026-10-25: one PULSE BOMB charge per score level (earned points), Normal
+## 2026-10-25: one PULSE BOMB charge per score level (earned points), Normal
 ## every 40,000 and Hard every 50,000 (never on Easy). At most 1 held; a charge earned
 ## while one is held is lost. While a charge is held, the next Stealth launch carries it.
 @export_range(1000, 500000, 1000) var pulse_bomb_normal_points: int = 40000
 @export_range(1000, 500000, 1000) var pulse_bomb_hard_points: int = 50000
 @export_range(1, 3) var pulse_bomb_max_charges: int = 1
-## Stephen 2026-10-25: frozen enemies also lose this share of their CURRENT strength
+## 2026-10-25: frozen enemies also lose this share of their CURRENT strength
 ## each second (Attack Drones and Breachers too). It never destroys a ship by itself.
 @export_range(0.0, 0.5) var pulse_drain_per_second: float = 0.05
-## Stephen 2026-10-25: frozen Attack Drones instead lose this share of their FULL
+## 2026-10-25: frozen Attack Drones instead lose this share of their FULL
 ## strength each second, and the drain can destroy them (normal points). At 10% a
 ## drone left alone is destroyed at the end of the 10-second freeze; one already hit
 ## goes sooner. Breachers keep the drain above and are never destroyed by it.
@@ -1085,7 +1085,7 @@ var evade_outside := 0
 var pulse_drain_kills: int = 0
 ## Frozen enemies take this many times the normal damage.
 @export_range(1.0, 4.0) var pulse_frozen_damage_factor: float = 2.0
-## Stephen 2026-10-25: Interceptors fly 1.5 times faster while
+## 2026-10-25: Interceptors fly 1.5 times faster while
 ## chasing a frozen target, and each one goes after a different frozen drone (they
 ## double up only when there are more Interceptors than frozen drones). Frozen
 ## drones stay ahead of incoming missiles (missiles first = off).
@@ -1093,19 +1093,19 @@ var pulse_drain_kills: int = 0
 @export var pulse_chase_spread: bool = true
 @export var pulse_chase_missiles_first: bool = false
 @export_range(1.0, 30.0) var pulse_freeze_seconds: float = 10.0
-## Area size, in scope units (Stephen 2026-10-25: the large area, 0.60).
+## Area size, in scope units (2026-10-25: the large area, 0.60).
 @export_range(0.1, 1.0) var pulse_radius: float = 0.60
 ## Aim: 0 = nearest Enemy Carrier, 1 = the spot that catches the most large ships
-## (Stephen 2026-10-25: the most large ships).
+## (2026-10-25: the most large ships).
 @export_range(0, 1) var pulse_aim: int = 1
 ## Seconds the bomb sits armed (blinking) before it goes off.
 @export_range(0.0, 4.0) var pulse_fuse_seconds: float = 1.0
 @export var pulse_color := Color(0.62, 0.9, 1.0)
-## Stephen 2026-10-25: a nuclear missile inside the area when the bomb goes off is not
+## 2026-10-25: a nuclear missile inside the area when the bomb goes off is not
 ## frozen but flies at this share of its normal speed until it hits or is destroyed
 ## (0.6 = 40% slower; 1 = not slowed). It shimmers ice-blue like frozen enemies.
 @export_range(0.1, 1.0) var pulse_nuke_speed_factor: float = 0.6
-## Stephen 2026-10-25: Interceptors go after a hacking or draining Breacher before
+## 2026-10-25: Interceptors go after a hacking or draining Breacher before
 ## frozen Attack Drones (with the Hacking Breachers First rule on).
 
 var pulse_charges: int = 0
@@ -1888,7 +1888,7 @@ func display_color(contact: Dictionary) -> Color:
 		# 1.2.5: a Attack Drone jumping in fades up from dim while it holds.
 		color.a = lerpf(1.0, 0.3, clampf(float(contact.hold) / protect_jump_in_hold, 0.0, 1.0))
 	elif contact.kind == "stealth_interceptor" and contact.get("phase", "") == "return":
-		# 1.1.0 (Stephen 2026-10-25): heading home after either weapon it keeps its
+		# 1.1.0 (2026-10-25): heading home after either weapon it keeps its
 		# normal green (only the blink), so it never looks like a frozen enemy.
 		color.a = 0.55 + 0.45 * (0.5 + 0.5 * cos(TAU * returning_flash_hz * battle_time))
 	elif is_returning(contact):
@@ -1976,7 +1976,7 @@ func apply_damage(amount: float, missile_impact: bool = true) -> void:
 	repair_delay_remaining = repair_delay_seconds
 	repair_elapsed = 0.0
 	ship_damaged.emit(amount, hull)
-	_set_status(("MISSILE HIT" if missile_impact else "COMPUTER HACK: HULL DRAIN") + " | HULL %d / %d" % [ceili(hull), ceili(max_hull)], 3.0)
+	_set_status(("MISSILE HIT" if missile_impact else "COMPUTER HACK: HULL DRAIN") + tr(" | HULL %d / %d") % [ceili(hull), ceili(max_hull)], 3.0)
 	if is_defeated():
 		pending.clear()
 		arrival_player.stop()
@@ -2086,7 +2086,7 @@ func request_jump() -> bool:
 	spawn_countdown = 0.8
 	wave_countdown = 0.0
 	jumps_used += 1
-	_set_status("JUMP COMPLETE | -%d POINTS | DAMAGE RETAINED" % last_jump_cost, safe_remaining)
+	_set_status(tr("JUMP COMPLETE | -%d POINTS | DAMAGE RETAINED") % last_jump_cost, safe_remaining)
 	if wave_system_active():
 		_wave_after_jump(rest_jump)
 	if jump_flash_enabled:
@@ -2713,13 +2713,13 @@ const PROJECTILE_KINDS := ["missile", "own_missile", "gunship_missile", "nuke", 
 func contact_tag(contact: Dictionary) -> String:
 	var text: String = contact.id
 	if contact.get("faction", "") == "civilian":
-		text = "SUPPORT %d%%" % ceili(100.0 * clampf(float(contact.get("hull", 1.0)), 0.0, 1.0))
+		text = tr("SUPPORT %d%%") % ceili(100.0 * clampf(float(contact.get("hull", 1.0)), 0.0, 1.0))
 	elif contact.kind == "unknown":
 		text = "IDENTIFYING"
 	elif contact.kind == "carrier":
-		text = "ENEMY CARRIER %d%%" % ceili(100.0 * contact.hits_remaining / contact.max_hits)
+		text = tr("ENEMY CARRIER %d%%") % ceili(100.0 * contact.hits_remaining / contact.max_hits)
 	elif contact.kind == "siege_ship":
-		text = "SIEGE SHIP %d%%" % ceili(100.0 * contact.hits_remaining / contact.max_hits)
+		text = tr("SIEGE SHIP %d%%") % ceili(100.0 * contact.hits_remaining / contact.max_hits)
 	elif contact.kind == "nuke":
 		text = "NUCLEAR"
 		if contact.has("nuke_hits") and contact.nuke_hits < contact.nuke_max_hits:
@@ -2729,7 +2729,7 @@ func contact_tag(contact: Dictionary) -> String:
 	elif contact.kind == "breacher":
 		text = "BREACHER"
 		if contact.phase == "hacking":
-			text = "HACKING %ds" % ceili(contact.hack_remaining)
+			text = tr("HACKING %ds") % ceili(contact.hack_remaining)
 		elif contact.phase == "draining":
 			text = "HULL DRAIN"
 		elif contact.phase == "emp":
@@ -2754,7 +2754,7 @@ func contact_tag(contact: Dictionary) -> String:
 func public_craft_name(contact: Dictionary) -> String:
 	if is_tender(contact):
 		if protect_tender_hull and float(contact.get("hull", 1.0)) < 0.995:
-			return "REPAIR TENDER %d%%" % ceili(100.0 * clampf(float(contact.hull), 0.0, 1.0))
+			return tr("REPAIR TENDER %d%%") % ceili(100.0 * clampf(float(contact.hull), 0.0, 1.0))
 		return "REPAIR TENDER"
 	return {"interceptor": "INTERCEPTOR", "drone": "ATTACK DRONE",
 		"gunship": "GUNSHIP"}.get(contact.kind, "CONTACT")
@@ -2763,10 +2763,10 @@ func contact_font_size(kind: String) -> int:
 	var result := label_font_size + (2 if kind in ["carrier", "siege_ship", "unknown"] else 0)
 	if kind in ["carrier", "siege_ship", "unknown"]:
 		# Fit the longer original names in the unchanged capital-label footprint.
-		var text := "SIEGE SHIP 100%" if kind == "siege_ship" else "ENEMY CARRIER 100%"
+		var text := (tr("SIEGE SHIP %d%%") if kind == "siege_ship" else tr("ENEMY CARRIER %d%%")) % 100
 		var legacy_key := LegacyNames.footprint_text(kind)
 		var room := ThemeDB.fallback_font.get_string_size(legacy_key + " 100%", HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size + 2).x
-		while result > 14 and ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, result).x > room:
+		while result > 14 and ThemeDB.fallback_font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, result).x > room:
 			result -= 1
 	return result
 
@@ -2817,7 +2817,7 @@ func _draw_contact(contact: Dictionary, font: Font) -> void:
 		var text: String = contact_tag(contact)
 		if text.is_empty():
 			return
-		var label_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+		var label_size := font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
 		var label_point := point + Vector2(-label_size.x * 0.5, 29.0 * marker_scale)
 		if String(contact.kind).begins_with("civilian_"):
 			label_point = point + Vector2(-label_size.x * 0.5, 22.0 * marker_scale)
@@ -2847,8 +2847,8 @@ func draw_string_outline_and_text(font: Font, at: Vector2, text: String, font_si
 	if label_outline_size > 0:
 		var edge := label_outline_color
 		edge.a *= color.a
-		draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, label_outline_size, edge)
-	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+		draw_string_outline(font, at, tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, label_outline_size, edge)
+	draw_string(font, at, tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 func hull_percent() -> int:
 	if is_defeated():
@@ -3117,7 +3117,7 @@ func _ship_hit_nuke(target: Dictionary) -> void:
 	ship_nuke_hits += 1
 	impacts.append({"position": target.position, "age": 0.0})
 	if target.nuke_hits > 0:
-		_set_status("SHIP MISSILE HIT NUCLEAR MISSILE | %d MORE TO DESTROY" % target.nuke_hits, 2.0)
+		_set_status(tr("SHIP MISSILE HIT NUCLEAR MISSILE | %d MORE TO DESTROY") % target.nuke_hits, 2.0)
 		return
 	_award_destroyed(target)
 	nuclear_intercepts += 1
@@ -3222,7 +3222,7 @@ func _end_battery_burst() -> void:
 		prox_burst_remaining = 0.0
 		_set_status("DEFENSE SHIELD EMPTY | RECHARGING", 2.0)
 	else:
-		_set_status("DEFENSE SHIELD STOPPED | RECHARGING FROM %d%%" % int(battery_percent()), 2.0)
+		_set_status(tr("DEFENSE SHIELD STOPPED | RECHARGING FROM %d%%") % int(battery_percent()), 2.0)
 
 func count_returning(kind: String) -> int:
 	var count := 0
@@ -3472,7 +3472,7 @@ func _update_gunships(delta: float) -> void:
 			gunship.nuke_fire_remaining = maxf(0.1, gunship_nuke_hit_interval)
 			impacts.append({"position": target.position, "age": 0.0})
 			if target.nuke_hits > 0:
-				_set_status("GUNSHIP HIT NUCLEAR MISSILE | %d MORE TO DESTROY" % target.nuke_hits, 2.0)
+				_set_status(tr("GUNSHIP HIT NUCLEAR MISSILE | %d MORE TO DESTROY") % target.nuke_hits, 2.0)
 				continue
 			removed.append(target.id)
 			_award_destroyed(target)
@@ -3561,10 +3561,10 @@ func _draw_gunship_group(members: Array, font: Font) -> void:
 	color.a *= 0.88
 	Icons.draw_icon(self, "gunship_group", point, marker_scale, color)
 	if show_labels:
-		var text := "GUNSHIPS x%d" % members.size()
+		var text := tr("GUNSHIPS x%d") % members.size()
 		if show_full_tags and weakest < 100:
 			text += " %d%%" % weakest
-		var label_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size)
+		var label_size := font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size)
 		# Below the lower ship of the staggered pair.
 		var label_point := point + Vector2(-label_size.x * 0.5, 38.0 * marker_scale)
 		if protect_label_declutter and protect_active():
@@ -3787,7 +3787,7 @@ func choose_missile_bonus(pick: String, timed_out: bool = false) -> void:
 	if switched:
 		missile_bonus_switches += 1
 	missile_bonus_pick = pick
-	var line := "%s MISSILE BONUS ACTIVE" % pick
+	var line := tr("%s MISSILE BONUS ACTIVE") % tr(pick)
 	_set_status(line, 4.0)
 	battle_event.emit("missile bonus %s | %s" % [pick, "kept (no pick in time)" if timed_out else ("switched" if switched else "kept")])
 
@@ -4009,7 +4009,7 @@ func _update_auto_repair() -> bool:
 	if not request_rapid_repair():
 		return false
 	auto_repairs += 1
-	_set_status("AUTO RAPID REPAIR | HULL AT %d%% | %d CHARGE%s LEFT" % [roundi(100.0 * hull / maxf(1.0, max_hull)), repair_charges, "" if repair_charges == 1 else "S"], 3.0)
+	_set_status(tr("AUTO RAPID REPAIR | HULL AT %d%% | %d CHARGE%s LEFT") % [roundi(100.0 * hull / maxf(1.0, max_hull)), repair_charges, "" if repair_charges == 1 else "S"], 3.0)
 	return true
 
 ## Auto JUMP: jump as soon as the hull is below the set level and JUMP is charged.
@@ -4021,7 +4021,7 @@ func _update_auto_jump() -> bool:
 	if not request_jump():
 		return false
 	auto_jumps += 1
-	_set_status("AUTO JUMP | HULL BELOW %d%% | -%d POINTS" % [roundi(auto_jump_hull_percent), last_jump_cost], safe_remaining)
+	_set_status(tr("AUTO JUMP | HULL BELOW %d%% | -%d POINTS") % [roundi(auto_jump_hull_percent), last_jump_cost], safe_remaining)
 	return true
 
 func enemy_fighters() -> int:
@@ -4376,12 +4376,12 @@ func _draw_interceptor_squadrons(font: Font) -> void:
 		var color := display_color(members[0])
 		Icons.draw_icon(self, "interceptor_squadron", point, marker_scale, color)
 		if show_labels:
-			var text := "INTERCEPTORS x%d" % members.size()
+			var text := tr("INTERCEPTORS x%d") % members.size()
 			if show_full_tags:
-				text = "INTERCEPTOR SQUADRON x%d" % members.size()
+				text = tr("INTERCEPTOR SQUADRON x%d") % members.size()
 			if show_full_tags and weakest < 100:
 				text += " %d%%" % weakest
-			var label_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size)
+			var label_size := font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size)
 			var label_point := point + Vector2(-label_size.x * 0.5, 29.0 * marker_scale)
 			# 1.2.9: Protect the fleet labels move clear of each other.
 			if protect_label_declutter and protect_active():
@@ -4487,15 +4487,15 @@ func hacking_warning() -> String:
 	var active := active_hackers()
 	if active > 0:
 		lines.append("COMPUTERS BREACHED")
-		lines.append("HULL DRAIN %.1f%% / SEC" % (hack_drain_percent_per_second * hack_speed() * active))
+		lines.append(tr("HULL DRAIN %.1f%% / SEC") % (hack_drain_percent_per_second * hack_speed() * active))
 	var hacking := hacking_count()
 	if hacking > 0:
 		if active == 0:
-			lines.append("BREACHER%s HACKING SHIP" % ("S" if hacking > 1 else ""))
+			lines.append(tr("BREACHER%s HACKING SHIP") % ("S" if hacking > 1 else ""))
 			lines.append("FIREWALL UP | HACK SLOWED" if firewall_active else "PENETRATING DEFENSES")
-			lines.append("BREACH IN %.1f s" % hack_breach_seconds())
+			lines.append(tr("BREACH IN %.1f s") % hack_breach_seconds())
 		else:
-			lines.append("NEXT BREACH IN %.1f s" % hack_breach_seconds())
+			lines.append(tr("NEXT BREACH IN %.1f s") % hack_breach_seconds())
 	if firewall_active and active > 0:
 		lines.append("FIREWALL UP | DRAIN SLOWED")
 	lines.append("SHIP MISSILES / INTERCEPTORS / GUNSHIPS")
@@ -4527,7 +4527,7 @@ func request_rapid_repair() -> bool:
 	_check_repair_resume()
 	rapid_repair_remaining = maxf(0.1, rapid_repair_seconds)
 	rapid_repair_rate = max_hull * clampf(rapid_repair_percent, 0.0, 100.0) / 100.0 / rapid_repair_remaining
-	_set_status("RAPID REPAIR ENGAGED | %d CHARGE%s LEFT" % [repair_charges, "" if repair_charges == 1 else "S"], rapid_repair_remaining)
+	_set_status(tr("RAPID REPAIR ENGAGED | %d CHARGE%s LEFT") % [repair_charges, "" if repair_charges == 1 else "S"], rapid_repair_remaining)
 	if repair_sound_enabled and is_instance_valid(repair_sound_player):
 		repair_sound_player.volume_db = repair_sound_volume_db
 		repair_sound_player.play()
@@ -4560,7 +4560,7 @@ func _check_emp_award() -> void:
 	emp_charges = mini(maxi(1, emp_max_charges), emp_charges + entitled - emp_awards_earned)
 	emp_awards_earned = entitled
 	if emp_charges > before and status_remaining <= 0.0:
-		_set_status("EMP CHARGE READY | %d HELD" % emp_charges, 3.0)
+		_set_status(tr("EMP CHARGE READY | %d HELD") % emp_charges, 3.0)
 
 ## Breachers currently hacking or draining the ship's computers.
 func emp_targets() -> Array:
@@ -4615,7 +4615,7 @@ func request_emp() -> bool:
 	if is_instance_valid(emp_player):
 		emp_player.volume_db = emp_zap_volume_db
 		emp_player.play()
-	_set_status("EMP DISCHARGED | %d BREACHER%s OVERLOADED, RETURNING FOR REPAIRS" % [targets.size(), "" if targets.size() == 1 else "S"], 4.0)
+	_set_status(tr("EMP DISCHARGED | %d BREACHER%s OVERLOADED, RETURNING FOR REPAIRS") % [targets.size(), "" if targets.size() == 1 else "S"], 4.0)
 	return true
 
 func _update_emp_heavy(heavy: Dictionary, delta: float) -> void:
@@ -4685,7 +4685,7 @@ func _update_wave() -> void:
 	if now == wave:
 		return
 	wave = now
-	_set_status("WAVE %d | ENEMY ACTIVITY INCREASING" % wave, 4.0)
+	_set_status(tr("WAVE %d | ENEMY ACTIVITY INCREASING") % wave, 4.0)
 	wave_changed.emit(wave)
 
 func carrier_cap() -> int:
@@ -4830,9 +4830,9 @@ func _give_repair_charges(bonus: int) -> void:
 		repair_earning_paused = true
 		battle_event.emit("rapid repair limit reached (%d) | earning paused until %d left" % [limit, repair_resume_charges])
 	if added > 0:
-		var line := "BONUS RAPID REPAIR +%d | %d CHARGE%s" % [added, repair_charges, "" if repair_charges == 1 else "S"]
+		var line := tr("BONUS RAPID REPAIR +%d | %d CHARGE%s") % [added, repair_charges, "" if repair_charges == 1 else "S"]
 		if repair_earning_paused:
-			line += " | EARNING AT %d CHARGE%s" % [repair_resume_charges, "" if repair_resume_charges == 1 else "S"]
+			line += tr(" | EARNING AT %d CHARGE%s") % [repair_resume_charges, "" if repair_resume_charges == 1 else "S"]
 		_set_status(line, 4.0)
 
 ## 1.1.0: when a charge is used and the player is down to Repair Resume Charges, earning
@@ -4899,7 +4899,7 @@ func spawn_siege_ship() -> String:
 	siege_spawns += 1
 	siege_alert_pending = true
 	_announce_contact(id, "siege_ship", "hostile")
-	_set_status("SIEGE SHIP CROSSING %s | MISSILE BARRAGES | INTERCEPTORS, GUNSHIPS, SHIP MISSILES" % ("LEFT TO RIGHT" if from_left else "RIGHT TO LEFT"), 5.0)
+	_set_status(tr("SIEGE SHIP CROSSING %s | MISSILE BARRAGES | INTERCEPTORS, GUNSHIPS, SHIP MISSILES") % (tr("LEFT TO RIGHT") if from_left else tr("RIGHT TO LEFT")), 5.0)
 	siege_arrived.emit(id)
 	_update_siege_alert()
 	return id
@@ -4933,7 +4933,7 @@ func _update_siege(ship: Dictionary, delta: float) -> void:
 		ship.barrage_index = 0
 		ship.barrage_gap = 0.0
 		siege_barrages += 1
-		_set_status("MISSILE BARRAGE x%d | SIEGE SHIP | FIRE DEFENSE SHIELD" % ship.barrage_left, 3.0)
+		_set_status(tr("MISSILE BARRAGE x%d | SIEGE SHIP | FIRE DEFENSE SHIELD") % ship.barrage_left, 3.0)
 	if ship.barrage_left <= 0:
 		return
 	ship.barrage_gap -= delta
@@ -4984,7 +4984,7 @@ func _hit_siege(ship: Dictionary, damage: float, source: String) -> void:
 	siege_cooldown_remaining = siege_cooldown_now()
 	siege_check_remaining = maxf(5.0, siege_check_seconds)
 	siege_alert_pending = false
-	_set_status("SIEGE SHIP DESTROYED | +%d POINTS" % siege_points, 4.0)
+	_set_status(tr("SIEGE SHIP DESTROYED | +%d POINTS") % siege_points, 4.0)
 	siege_destroyed.emit(id)
 
 func _update_siege_alert() -> void:
@@ -5159,7 +5159,7 @@ func _end_firewall() -> void:
 		firewall_charge = 0.0
 		_set_status("FIREWALL SPENT | RECHARGING", 2.0)
 	else:
-		_set_status("FIREWALL DOWN | RECHARGING FROM %d%%" % int(firewall_percent()), 2.0)
+		_set_status(tr("FIREWALL DOWN | RECHARGING FROM %d%%") % int(firewall_percent()), 2.0)
 
 func _update_firewall(delta: float) -> void:
 	var full := maxf(0.1, firewall_seconds)
@@ -5193,9 +5193,9 @@ func _damage_fighter(fighter: Dictionary, source: String) -> void:
 	var craft := "GUNSHIP" if fighter.kind == "gunship" else "INTERCEPTOR"
 	if fighter.health <= 0:
 		fighter_losses_by["flak" if source == "ENEMY CARRIER FIRE" else "drone"] += 1
-		_lose_fighter(fighter, "%s LOST TO %s" % [craft, source])
+		_lose_fighter(fighter, tr("%s LOST TO %s") % [tr(craft), tr(source)])
 	else:
-		_set_status("%s HIT BY %s | %d%% LEFT" % [craft, source, fighter_health_percent(fighter)], 2.5)
+		_set_status(tr("%s HIT BY %s | %d%% LEFT") % [tr(craft), tr(source), fighter_health_percent(fighter)], 2.5)
 
 func fighter_health_percent(fighter: Dictionary) -> int:
 	return ceili(100.0 * float(fighter.get("health", 1)) / maxf(1.0, float(fighter.get("max_health", 1))))
@@ -5214,7 +5214,7 @@ func _lose_fighter(fighter: Dictionary, message: String) -> void:
 	var taken := mini(score, maxi(0, penalty))
 	score -= taken
 	fighter_points_lost += taken
-	_set_status("%s | -%d POINTS" % [message, maxi(0, penalty)], 3.0)
+	_set_status(tr("%s | -%d POINTS") % [tr(message), maxi(0, penalty)], 3.0)
 
 
 # ------------------------------------------------------------------
@@ -5326,7 +5326,7 @@ func _fire_stealth_nuke(ship: Dictionary, target: Dictionary) -> void:
 	ship.revealed = true
 	ship.shot_timer = maxf(1.0, stealth_shot_seconds)
 	stealth_nukes_fired += 1
-	_set_status("STEALTH INTERCEPTOR NUKE AWAY | %s TARGETED" % ("SIEGE SHIP" if target.kind == "siege_ship" else "ENEMY CARRIER"), 2.5)
+	_set_status(tr("STEALTH INTERCEPTOR NUKE AWAY | %s TARGETED") % (tr("SIEGE SHIP") if target.kind == "siege_ship" else tr("ENEMY CARRIER")), 2.5)
 	stealth_event.emit("Stealth Interceptor fired a nuke at %s | %d left" % [target.id, ship.nukes_left])
 	if ship.nukes_left <= 0:
 		ship.phase = "return"
@@ -5795,12 +5795,12 @@ func inbound_message() -> String:
 	if wave_next_phase == "sweep":
 		return "BONUS SWEEP INBOUND | ATTACK DRONES CROSSING | NO MISSILES"
 	var number := wave + 1
-	var text := "WAVE %d INBOUND | %s" % [number, wave_name(number)]
+	var text := tr("WAVE %d INBOUND | %s") % [number, tr(wave_name(number))]
 	if not upcoming_trait.is_empty():
-		text += " | " + upcoming_trait
+		text += " | " + tr(upcoming_trait)
 	var position := ((number - 1) % maxi(1, wave_set_size)) + 1
 	if position == 1 and not newest_set_modifier().is_empty():
-		text += " | NEW ENEMY TACTIC: %s | SCORE x%.2f" % [newest_set_modifier(), set_score_multiplier()]
+		text += tr(" | NEW ENEMY TACTIC: %s | SCORE x%.2f") % [tr(newest_set_modifier()), set_score_multiplier()]
 	return text
 
 func _clear_wave() -> void:
@@ -5829,7 +5829,7 @@ func _clear_wave() -> void:
 		wave_next_phase = "sweep"
 	upcoming_trait = "" if wave_next_phase != "assault" else _draw_trait(wave + 1)
 	_begin_rest()
-	var line := "WAVE %d CLEARED | +%d" % [wave, last_wave_bonus]
+	var line := tr("WAVE %d CLEARED | +%d") % [wave, last_wave_bonus]
 	if not last_bonus_label.is_empty():
 		line += " | SYSTEMS BONUS: " + last_bonus_label
 	_set_status(line, maxf(2.0, wave_rest_remaining - inbound_seconds))
@@ -5893,7 +5893,7 @@ func _start_wave(number: int) -> void:
 	wave_trait = upcoming_trait
 	upcoming_trait = ""
 	wave_countdown = 0.0
-	var line := "WAVE %d | %s | %d ENEMY CARRIERS" % [wave, wave_name(), wave_force_quota()]
+	var line := tr("WAVE %d | %s | %d ENEMY CARRIERS") % [wave, tr(wave_name()), wave_force_quota()]
 	if is_major_wave() and major_siege and siege_enabled:
 		line += " + SIEGE SHIP"
 	if not wave_trait.is_empty():
@@ -6009,7 +6009,7 @@ func _wave_after_jump(rest_jump: bool) -> void:
 		_add_points(points_for(jump_rest_jump_points))
 		wave_rest_remaining = 0.0
 		wave_inbound_announced = true
-		_set_status("JUMP DURING REST | NO COST | +%d | %s" % [points_for(jump_rest_jump_points), inbound_message()], safe_remaining + 3.0)
+		_set_status(tr("JUMP DURING REST | NO COST | +%d | %s") % [points_for(jump_rest_jump_points), tr(inbound_message())], safe_remaining + 3.0)
 		battle_event.emit("JUMP jump during rest | no cost | next wave early")
 		return
 	if wave_phase == "sweep":
@@ -6024,7 +6024,7 @@ func _wave_after_jump(rest_jump: bool) -> void:
 		wave_assault_time = 0.0
 		wave_siege_spawned = false
 		battle_event.emit("wave %d escaped by JUMP | the wave starts again" % wave)
-		_set_status("JUMP COMPLETE | -%d POINTS | WAVE %d STARTS AGAIN" % [last_jump_cost, wave], safe_remaining)
+		_set_status(tr("JUMP COMPLETE | -%d POINTS | WAVE %d STARTS AGAIN") % [last_jump_cost, wave], safe_remaining)
 
 func _start_sweep() -> void:
 	wave_phase = "sweep"
@@ -6087,12 +6087,12 @@ func _end_sweep() -> void:
 	for index in range(contacts.size() - 1, -1, -1):
 		if contacts[index].get("phase", "") == "sweep":
 			contacts.remove_at(index)
-	last_sweep_result = "%d OF %d%s" % [sweep_destroyed, sweep_spawned, ("  PERFECT +%d" % bonus) if perfect else ""]
+	last_sweep_result = tr("%d OF %d%s") % [sweep_destroyed, sweep_spawned, (tr("  PERFECT +%d") % bonus) if perfect else ""]
 	wave_next_phase = "assault"
 	rest_after_sweep = true
 	upcoming_trait = _draw_trait(wave + 1)
 	_begin_rest()
-	_set_status("BONUS SWEEP COMPLETE | %s" % last_sweep_result, maxf(2.0, wave_rest_remaining - inbound_seconds))
+	_set_status(tr("BONUS SWEEP COMPLETE | %s") % last_sweep_result, maxf(2.0, wave_rest_remaining - inbound_seconds))
 	battle_event.emit("bonus sweep complete | %d of %d destroyed | perfect %s | bonus %d" % [sweep_destroyed, sweep_spawned, str(perfect), bonus])
 	# 1.0.6: a missile bonus pick held during the sweep is offered now.
 	_offer_waiting_missile_bonus()
@@ -6289,7 +6289,7 @@ func _start_protect() -> void:
 		var hi := maxf(protect_breacher_delay_min, protect_breacher_delay_max)
 		for index in range(protect_breachers_total):
 			protect_breacher_times.append(protect_rng.randf_range(lo, hi) + index * 8.0)
-	_set_status("PROTECT THE CONVOY | %d SUPPORT SHIPS | %d ATTACK DRONES | INTERCEPTORS ONLY" % [protect_civilians_total, protect_drones_total], 5.0)
+	_set_status(tr("PROTECT THE CONVOY | %d SUPPORT SHIPS | %d ATTACK DRONES | INTERCEPTORS ONLY") % [protect_civilians_total, protect_drones_total], 5.0)
 	battle_event.emit("protect the fleet start | %d civilian ships (%s) | %d Attack Drones | kill time %ds" % [
 		protect_civilians_total, ", ".join(protect_civilian_kinds), protect_drones_total, int(civilian_kill_seconds())])
 
@@ -6514,7 +6514,7 @@ func _damage_civilian(ship: Dictionary, amount: float) -> void:
 	_explode(ship.position, "own_craft")
 	protect_boom_size = ""
 	_remove_contact(ship.id)
-	_set_status("SUPPORT SHIP LOST | %d OF %d LEFT" % [civilians_left(), protect_civilians_total], 3.0)
+	_set_status(tr("SUPPORT SHIP LOST | %d OF %d LEFT") % [civilians_left(), protect_civilians_total], 3.0)
 	battle_event.emit("civilian ship lost (%s) | %d of %d left" % [ship.kind, civilians_left(), protect_civilians_total])
 
 func _end_protect(reason: String, jumped: bool = false) -> void:
@@ -6577,7 +6577,7 @@ func _end_protect(reason: String, jumped: bool = false) -> void:
 	if total_loss:
 		_set_status("ALL INTERCEPTORS LOST | SUPPORT FLEET LOST | NO CONVOY BONUS", maxf(2.0, wave_rest_remaining - inbound_seconds))
 	else:
-		_set_status("PROTECT THE CONVOY COMPLETE | %d OF %d SAVED | +%d" % [protect_saved, protect_civilians_total, last_protect_bonus], maxf(2.0, wave_rest_remaining - inbound_seconds))
+		_set_status(tr("PROTECT THE CONVOY COMPLETE | %d OF %d SAVED | +%d") % [protect_saved, protect_civilians_total, last_protect_bonus], maxf(2.0, wave_rest_remaining - inbound_seconds))
 	battle_event.emit("protect the fleet complete (%s) | saved %d of %d | hull %d%% | Attack Drones destroyed %d of %d, jumped away %d | Interceptors launched %d | bonus %d" % [
 		reason, protect_saved, protect_civilians_total, protect_hull_kept, protect_drones_destroyed, protect_drones_spawned,
 		protect_drones_escaped, protect_interceptors_launched, last_protect_bonus])
@@ -7000,7 +7000,7 @@ func _protect_reserve_labels(font: Font) -> void:
 			continue
 		var projected := projection(ship.position)
 		var text := contact_tag(ship)
-		var label_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size)
+		var label_size := font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size)
 		var marker_scale: float = projected.scale * size_for_kind(ship.kind)
 		var label_point: Vector2 = projected.point + Vector2(-label_size.x * 0.5, 22.0 * marker_scale)
 		var rect := _protect_label_rect(label_point, label_size)
@@ -7040,7 +7040,7 @@ func protect_result_title() -> String:
 	match protect_outcome():
 		"saved": return "SUPPORT FLEET SAVED"
 		"lost": return "SUPPORT FLEET LOST"
-	return "%d OF %d SHIPS SAVED" % [protect_saved, protect_civilians_total]
+	return tr("%d OF %d SHIPS SAVED") % [protect_saved, protect_civilians_total]
 
 ## True while the bonus and border are in the bright half of the flash (always after the flash time).
 func protect_result_flash_on() -> bool:
@@ -7073,14 +7073,14 @@ func wave_phase_line() -> String:
 		return ""
 	match wave_phase:
 		"rest":
-			return "SET %d  |  REST %ds" % [wave_set_number(), ceili(wave_rest_remaining)]
+			return tr("SET %d  |  REST %ds") % [wave_set_number(), ceili(wave_rest_remaining)]
 		"sweep":
-			return "BONUS SWEEP  |  %d LEFT" % (sweep_drones - sweep_spawned + sweep_left())
+			return tr("BONUS SWEEP  |  %d LEFT") % (sweep_drones - sweep_spawned + sweep_left())
 		"protect":
 			if not protect_timer_end:
-				return "ATTACK DRONES LEFT %d  |  INTERCEPTORS %d" % [protect_drones_left(), protect_interceptors_left()]
-			return "ATTACK DRONES LEFT %d  |  %ds" % [protect_drones_left(), ceili(protect_time_left())]
-	return "SET %d  |  ENEMY CARRIERS LEFT %d" % [wave_set_number(), wave_force_left()]
+				return tr("ATTACK DRONES LEFT %d  |  INTERCEPTORS %d") % [protect_drones_left(), protect_interceptors_left()]
+			return tr("ATTACK DRONES LEFT %d  |  %ds") % [protect_drones_left(), ceili(protect_time_left())]
+	return tr("SET %d  |  ENEMY CARRIERS LEFT %d") % [wave_set_number(), wave_force_left()]
 
 func wave_detail_line() -> String:
 	if not wave_system_active():
@@ -7093,14 +7093,14 @@ func wave_detail_line() -> String:
 	elif wave_phase == "rest":
 		parts.append("NEXT  " + next_round_name())
 	elif wave_phase == "protect":
-		parts.append("SUPPORT SHIPS %d / %d" % [civilians_left(), protect_civilians_total])
+		parts.append(tr("SUPPORT SHIPS %d / %d") % [civilians_left(), protect_civilians_total])
 	return "  |  ".join(parts)
 
 ## 1.2.7: the set score multiplier on its own line under the wave detail line.
 func wave_score_line() -> String:
 	if not wave_system_active() or set_score_multiplier() <= 1.0:
 		return ""
-	return "SCORE MULTIPLIER  x%.2f" % set_score_multiplier()
+	return tr("SCORE MULTIPLIER  x%.2f") % set_score_multiplier()
 
 ## Tally lines shown in the lower scope during the rest.
 func rest_tally_lines() -> Array[String]:
@@ -7111,35 +7111,35 @@ func rest_tally_lines() -> Array[String]:
 		# 1.2.7: result title, details, the bonus on its own large line, then its label.
 		lines.append(protect_result_title())
 		if protect_end_reason == "INTERCEPTORS LOST":
-			lines.append("SUPPORT FLEET LOST  |  ATTACK DRONES DOWN %d OF %d" % [protect_drones_destroyed, protect_drones_spawned])
+			lines.append(tr("SUPPORT FLEET LOST  |  ATTACK DRONES DOWN %d OF %d") % [protect_drones_destroyed, protect_drones_spawned])
 		else:
-			lines.append("SUPPORT HULL %d%%  |  ATTACK DRONES DOWN %d OF %d" % [protect_hull_kept, protect_drones_destroyed, protect_drones_spawned])
+			lines.append(tr("SUPPORT HULL %d%%  |  ATTACK DRONES DOWN %d OF %d") % [protect_hull_kept, protect_drones_destroyed, protect_drones_spawned])
 		if last_protect_bonus > 0:
 			lines.append("+%d" % last_protect_bonus)
-			lines.append("CONVOY BONUS%s" % ("  |  FULL CONVOY" if protect_outcome() == "saved" and protect_end_reason != "JUMP" else ""))
+			lines.append(tr("CONVOY BONUS%s") % (tr("  |  FULL CONVOY") if protect_outcome() == "saved" and protect_end_reason != "JUMP" else ""))
 		elif protect_kill_points > 0:
 			# 1.0.7.2: no bonus, but the kill points earned in the round are kept; say so.
-			lines.append("ENEMY KILLS +%d  |  NO CONVOY BONUS" % protect_kill_points)
+			lines.append(tr("ENEMY KILLS +%d  |  NO CONVOY BONUS") % protect_kill_points)
 		else:
 			lines.append("NO CONVOY BONUS")
 	elif rest_after_sweep:
-		lines.append("BONUS SWEEP  %s" % last_sweep_result)
+		lines.append(tr("BONUS SWEEP  %s") % last_sweep_result)
 		if not last_bonus_label.is_empty():
 			lines.append("SYSTEMS BONUS  " + last_bonus_label)
 	else:
-		lines.append("WAVE %d CLEARED  +%d" % [last_cleared_wave, last_wave_bonus])
+		lines.append(tr("WAVE %d CLEARED  +%d") % [last_cleared_wave, last_wave_bonus])
 		if not last_bonus_label.is_empty():
 			lines.append("SYSTEMS BONUS  " + last_bonus_label)
 		elif systems_bonus_enabled and show_no_systems_bonus:
 			lines.append("NO SYSTEMS BONUS")
 	if wave_next_phase in ["sweep", "protect"]:
-		lines.append("SET %d COMPLETE  |  SCORE x%.2f" % [sets_completed, set_score_multiplier()])
-		lines.append("NEXT  %s  IN %d" % [next_round_name(), ceili(wave_rest_remaining)])
+		lines.append(tr("SET %d COMPLETE  |  SCORE x%.2f") % [sets_completed, set_score_multiplier()])
+		lines.append(tr("NEXT  %s  IN %d") % [tr(next_round_name()), ceili(wave_rest_remaining)])
 	else:
-		var next_line := "NEXT  WAVE %d %s" % [wave + 1, wave_name(wave + 1)]
+		var next_line := tr("NEXT  WAVE %d %s") % [wave + 1, tr(wave_name(wave + 1))]
 		if not upcoming_trait.is_empty():
 			next_line += "  |  " + upcoming_trait
-		lines.append(next_line + "  IN %d" % ceili(wave_rest_remaining))
+		lines.append(next_line + tr("  IN %d") % ceili(wave_rest_remaining))
 	return lines
 
 ## 1.2.0: a quiet tally panel in the lower scope during the rest between waves.
@@ -7163,8 +7163,8 @@ func _draw_rest_tally(font: Font) -> void:
 	for index in range(lines.size()):
 		var font_size := 21 if index == 0 else 17
 		var color := Color("#ede0e8") if index == 0 else (Color("#ffe28b") if index == lines.size() - 1 else Color("#b9a8b2"))
-		var text_width := font.get_string_size(lines[index], HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-		draw_string(font, Vector2(size.x * 0.5 - text_width * 0.5, top + 28.0 + step * index), lines[index], HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+		var text_width := font.get_string_size(tr(lines[index]), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		draw_string(font, Vector2(size.x * 0.5 - text_width * 0.5, top + 28.0 + step * index), tr(lines[index]), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 ## 1.2.7: the Protect the fleet result panel. A green (saved, partial) or red (lost) title,
 ## one detail line, the bonus large in yellow, its label, then the usual NEXT line.
@@ -7204,10 +7204,10 @@ func _draw_protect_result(font: Font, lines: Array[String]) -> void:
 			color = Color(color, 0.35)
 		var fs: int = rows[i][1]
 		var text: String = rows[i][0]
-		while fs > 10 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 24.0:
+		while fs > 10 and font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 24.0:
 			fs -= 1
-		var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		draw_string(font, Vector2(size.x * 0.5 - tw * 0.5, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, color)
+		var tw := font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(font, Vector2(size.x * 0.5 - tw * 0.5, y), tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, color)
 
 ## 1.0.9: rows of the shared round box, each [text, font size, colour, line height].
 ## The convoy result keeps its own rows (green or red title, large yellow bonus); the
@@ -7246,12 +7246,12 @@ func _draw_score_box(font: Font, lines: Array[String]) -> void:
 			color = Color(color, 0.35)
 		var fs: int = rows[i][1]
 		var text: String = rows[i][0]
-		while fs > 10 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 24.0:
+		while fs > 10 and font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.x - 24.0:
 			fs -= 1
-		var pos := Vector2(size.x * 0.5 - font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x * 0.5, y)
+		var pos := Vector2(size.x * 0.5 - font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x * 0.5, y)
 		if score_box_text_outline > 0:
-			draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, score_box_text_outline, Color(0.0, 0.0, 0.0, 0.85))
-		draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, color)
+			draw_string_outline(font, pos, tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, score_box_text_outline, Color(0.0, 0.0, 0.0, 0.85))
+		draw_string(font, pos, tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, color)
 
 ## 1.2.7: threats inbound to the ship for the alert box, most dangerous first. Each entry is
 ## [count, label, colour]; a line is listed only while its count is above 0. Attack Drones, the
@@ -7264,11 +7264,11 @@ func inbound_threats() -> Array:
 	var missiles := count_kind("missile")
 	var heavies := maxi(0, count_kind("breacher") - emp_heavies_present())
 	if nukes > 0:
-		rows.append([nukes, "NUKE INBOUND" if nukes == 1 else "NUKES INBOUND", Color(1.0, 0.25, 0.3)])
+		rows.append([nukes, tr("NUKE INBOUND") if nukes == 1 else tr("NUKES INBOUND"), Color(1.0, 0.25, 0.3)])
 	if missiles > 0:
-		rows.append([missiles, "MISSILE INBOUND" if missiles == 1 else "MISSILES INBOUND", Color(1.0, 0.78, 0.25)])
+		rows.append([missiles, tr("MISSILE INBOUND") if missiles == 1 else tr("MISSILES INBOUND"), Color(1.0, 0.78, 0.25)])
 	if heavies > 0:
-		rows.append([heavies, "BREACHER INBOUND" if heavies == 1 else "BREACHERS INBOUND", Color(1.0, 0.78, 0.25)])
+		rows.append([heavies, tr("BREACHER INBOUND") if heavies == 1 else tr("BREACHERS INBOUND"), Color(1.0, 0.78, 0.25)])
 	return rows
 
 # ------------------------------------------------------------------
@@ -7752,14 +7752,14 @@ func _detonate_pulse(spot: Vector3) -> void:
 	if is_instance_valid(emp_player):
 		emp_player.volume_db = emp_zap_volume_db
 		emp_player.play()
-	var line := "PULSE BOMB | %d LARGE SHIP%s AND %d FIGHTER%s FROZEN FOR %d S" % [large, "" if large == 1 else "S", fighters, "" if fighters == 1 else "S", int(pulse_freeze_seconds)]
+	var line := tr("PULSE BOMB | %s AND %s FROZEN FOR %d S") % [tr("1 LARGE SHIP") if large == 1 else tr("%d LARGE SHIPS") % large, tr("1 FIGHTER") if fighters == 1 else tr("%d FIGHTERS") % fighters, int(pulse_freeze_seconds)]
 	if home > 0:
-		line += " | %d BREACHER%s SENT HOME" % [home, "" if home == 1 else "S"]
+		line += tr(" | %d BREACHER%s SENT HOME") % [home, "" if home == 1 else "S"]
 	_set_status(line, 4.0)
 	stealth_event.emit(line)
 
 func _draw_pulse(_font: Font) -> void:
-	# Stephen 2026-10-25: no area ring; a short white flash where the bomb goes off.
+	# 2026-10-25: no area ring; a short white flash where the bomb goes off.
 	for field in pulse_fields:
 		var life := clampf(float(field.age) / 0.45, 0.0, 1.0)
 		var point: Vector2 = projection(field.position).point

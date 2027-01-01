@@ -6,6 +6,7 @@ extends RefCounted
 ## GitHub file names are fixed (BACKLOG, Settings redesign): the updater finds its file
 ## by them. Older or hand-renamed uploads are also matched by their words (for example
 ## "Stellar.Defense.Console.1.1.0.for.Windows.ARM64.zip").
+const Language = preload("res://scripts/Language.gd")
 const PREFIX := "Stellar_Defense_Console_"
 const SUMS_NAME := "SHA256SUMS.txt"
 
@@ -198,5 +199,5 @@ static func when_text(unix_utc: int, now_utc: int = -1) -> String:
 		hour = 12
 	var clock := "%d:%02d %s" % [hour, int(d.minute), "PM" if int(d.hour) >= 12 else "AM"]
 	if d.year == today.year and d.month == today.month and d.day == today.day:
-		return "today at " + clock
-	return "on %04d-%02d-%02d at %s" % [int(d.year), int(d.month), int(d.day), clock]
+		return Language.t("today at ") + clock
+	return Language.t("on %04d-%02d-%02d at %s") % [int(d.year), int(d.month), int(d.day), clock]

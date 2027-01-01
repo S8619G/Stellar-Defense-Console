@@ -254,49 +254,49 @@ func _draw() -> void:
 	elif charge <= 0.0:
 		state = "EMPTY  RECHARGING"
 	elif charge < 100.0:
-		state = "RECHARGING" if battle.can_fire_battery() else "RECHARGING  WAIT %d%%" % int(battle.battery_restart_percent)
-	_text("%d%% CHARGE" % int(charge), left+Vector2(0,46), 30, TEXT)
+		state = "RECHARGING" if battle.can_fire_battery() else tr("RECHARGING  WAIT %d%%") % int(battle.battery_restart_percent)
+	_text(tr("%d%% CHARGE") % int(charge), left+Vector2(0,46), 30, TEXT)
 	_text(state, left+Vector2(0,80), 19, Color("#ffe28b"))
 	draw_rect(Rect2(left+Vector2(0,100),Vector2(280,7)), Color("#352832"))
 	var fraction := clampf(battle.prox_burst_remaining / maxf(0.1,battle.prox_burst_seconds),0.0,1.0)
 	draw_rect(Rect2(left+Vector2(0,100),Vector2(280*fraction,7)), Color("#b4a267"))
 	_text("RAPID REPAIR", left+Vector2(0,198), 19, MUTED)
-	var repair_state := "%d CHARGE%s" % [battle.repair_charges, "" if battle.repair_charges == 1 else "S"]
+	var repair_state := tr("%d CHARGE%s") % [battle.repair_charges, "" if battle.repair_charges == 1 else "S"]
 	if battle.rapid_repair_remaining > 0.0:
-		repair_state = "REPAIRING  %.1fs" % battle.rapid_repair_remaining
+		repair_state = tr("REPAIRING  %.1fs") % battle.rapid_repair_remaining
 	elif battle.repair_charges <= 0:
 		repair_state = "NO CHARGES"
 	_text(repair_state, left+Vector2(0,240), 26, TEXT)
-	_text("+%d%% HULL PER CHARGE" % int(battle.rapid_repair_percent), left+Vector2(0,274), 18, MUTED)
+	_text(tr("+%d%% HULL PER CHARGE") % int(battle.rapid_repair_percent), left+Vector2(0,274), 18, MUTED)
 	if battle.repair_earning_paused:
 		# 1.1.0: at the Rapid Repair limit no charges are earned until 1 is left.
-		_text("EARNING AT %d CHARGE%s" % [battle.repair_resume_charges, "" if battle.repair_resume_charges == 1 else "S"], left+Vector2(0,306), 18, MUTED)
+		_text(tr("EARNING AT %d CHARGE%s") % [battle.repair_resume_charges, "" if battle.repair_resume_charges == 1 else "S"], left+Vector2(0,306), 18, MUTED)
 	else:
 		var next_bonus: int = battle.points_to_next_bonus()
-		_text("NEXT BONUS IN  %d PTS" % next_bonus, left+Vector2(0,306), 18, MUTED)
+		_text(tr("NEXT BONUS IN  %d PTS") % next_bonus, left+Vector2(0,306), 18, MUTED)
 	var side := Vector2(size.x-372,208)
 	var multiplier: float = battle.score_multiplier()
-	_text("TARGET VALUES" if is_equal_approx(multiplier, 1.0) else "TARGET VALUES  x%.2f" % multiplier, side, 19, MUTED)
-	_text("ATTACK DRONE", side+Vector2(0,46), 20, TEXT)
+	_text("TARGET VALUES" if is_equal_approx(multiplier, 1.0) else tr("TARGET VALUES  x%.2f") % multiplier, side, 19, MUTED)
+	_text_fit("ATTACK DRONE", side+Vector2(0,46), 20, TEXT, 210.0)
 	_text(str(battle.points_for(battle.fighter_points)), side+Vector2(220,46), 20, TEXT)
-	_text("BREACHER", side+Vector2(0,86), 20, TEXT)
+	_text_fit("BREACHER", side+Vector2(0,86), 20, TEXT, 210.0)
 	_text(str(battle.points_for(battle.breacher_points)), side+Vector2(220,86), 20, TEXT)
-	_text("NUCLEAR", side+Vector2(0,126), 20, TEXT)
+	_text_fit("NUCLEAR", side+Vector2(0,126), 20, TEXT, 210.0)
 	_text(str(battle.points_for(battle.nuclear_points)), side+Vector2(220,126), 20, TEXT)
-	_text("ENEMY CARRIER", side+Vector2(0,166), 20, TEXT)
+	_text_fit("ENEMY CARRIER", side+Vector2(0,166), 20, TEXT, 210.0)
 	_text(str(battle.points_for(battle.carrier_points)), side+Vector2(220,166), 20, TEXT)
-	_text("SIEGE SHIP", side+Vector2(0,206), 20, TEXT)
+	_text_fit("SIEGE SHIP", side+Vector2(0,206), 20, TEXT, 210.0)
 	_text(str(battle.points_for(battle.siege_points)), side+Vector2(220,206), 20, TEXT)
 	# 1.05: points for each missile the Defense Shield destroys.
-	_text("MISSILE", side+Vector2(0,246), 20, TEXT)
+	_text_fit("MISSILE", side+Vector2(0,246), 20, TEXT, 210.0)
 	_text(str(battle.points_for(battle.battery_kill_points)), side+Vector2(220,246), 20, TEXT)
 	var low := 40.0  # everything below the new MISSILE row moves down one row
 	draw_line(side+Vector2(0,234+low),side+Vector2(280,234+low),EDGE,1.0)
 	_text("JUMP COST",side+Vector2(0,274+low),19,MUTED)
-	_text("-%d POINTS" % battle.jump_cost_now(),side+Vector2(0,316+low),26,TEXT)
+	_text(tr("-%d POINTS") % battle.jump_cost_now(),side+Vector2(0,316+low),26,TEXT)
 	draw_line(side+Vector2(0,344+low),side+Vector2(280,344+low),EDGE,1.0)
-	_text("THREAT WAVE  |  %s" % ["EASY", "NORMAL", "HARD"][clampi(battle.active_difficulty, 0, 2)],side+Vector2(0,384+low),19,MUTED)
-	_text("WAVE %d" % battle.wave,side+Vector2(0,428+low),30,TEXT)
+	_text(tr("THREAT WAVE  |  %s") % [tr("EASY"), tr("NORMAL"), tr("HARD")][clampi(battle.active_difficulty, 0, 2)],side+Vector2(0,384+low),19,MUTED)
+	_text(tr("WAVE %d") % battle.wave,side+Vector2(0,428+low),30,TEXT)
 	if battle.wave_system_active():
 		# 1.2.0: phase and set, then wave name, trait and set multiplier.
 		# 1.2.7: the score multiplier has its own line; every line is fitted to the panel width.
@@ -305,14 +305,14 @@ func _draw() -> void:
 		_text_fit(battle.wave_score_line(),side+Vector2(0,508+low),16,Color("#ffe28b"))
 	elif battle.waves_enabled:
 		var left_seconds := ceili(battle.seconds_to_next_wave())
-		_text("NEXT WAVE IN  %d:%02d" % [int(left_seconds / 60.0), left_seconds % 60],side+Vector2(0,462+low),18,MUTED)
+		_text(tr("NEXT WAVE IN  %d:%02d") % [int(left_seconds / 60.0), left_seconds % 60],side+Vector2(0,462+low),18,MUTED)
 	var res: Dictionary = battle.siege_ship()
 	if not res.is_empty():
 		var hostile := Color(1.0, 0.36, 0.42)
 		# 1.2.7: 22 px lower, under the new score multiplier line.
 		_text("SIEGE SHIP",side+Vector2(0,538+low),19,hostile)
-		_text("STRENGTH  %d%%" % ceili(100.0 * res.hits_remaining / res.max_hits),side+Vector2(0,572+low),20,TEXT)
-		var barrage := "FIRING BARRAGE" if res.barrage_left > 0 else "NEXT BARRAGE  %ds" % ceili(res.barrage_timer)
+		_text(tr("STRENGTH  %d%%") % ceili(100.0 * res.hits_remaining / res.max_hits),side+Vector2(0,572+low),20,TEXT)
+		var barrage := "FIRING BARRAGE" if res.barrage_left > 0 else tr("NEXT BARRAGE  %ds") % ceili(res.barrage_timer)
 		_text(barrage,side+Vector2(0,602+low),18,Color("#ffe28b"))
 	_draw_bonus_lines()
 	if get_parent().development_build:
@@ -326,7 +326,7 @@ func bonus_line_positions() -> Array[Vector2]:
 	var spots: Array[Vector2] = []
 	var names: Array[String] = battle.active_bonus_names()
 	for index in range(names.size()):
-		var width := ThemeDB.fallback_font.get_string_size(names[index], HORIZONTAL_ALIGNMENT_LEFT, -1, BONUS_FONT_SIZE).x
+		var width := ThemeDB.fallback_font.get_string_size(tr(names[index]), HORIZONTAL_ALIGNMENT_LEFT, -1, BONUS_FONT_SIZE).x
 		spots.append(Vector2(size.x - 82.0 - width, BONUS_TOP + index * BONUS_LINE_STEP))
 	return spots
 
@@ -570,7 +570,7 @@ func _panel_step(index: int) -> int:
 	return posmod(tick * 73 + index * 151 + (tick * tick) % 11, 2 * amount + 1) - amount
 
 func _text(value: String, position: Vector2, font_size: int, color: Color) -> void:
-	draw_string(ThemeDB.fallback_font, position, value, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+	draw_string(ThemeDB.fallback_font, position, tr(value), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 ## 1.2.7: room for text in the right panel, from its text column to the inner border.
 const RIGHT_PANEL_TEXT_ROOM := 316.0
@@ -579,7 +579,7 @@ const RIGHT_PANEL_TEXT_ROOM := 316.0
 func fit_font_size(value: String, font_size: int, room: float) -> int:
 	var font := ThemeDB.fallback_font
 	var fs := font_size
-	while fs > 9 and font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+	while fs > 9 and font.get_string_size(tr(value), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
 		fs -= 1
 	return fs
 
@@ -645,13 +645,13 @@ func _tab_v2(outer: float, inner_top: float, inner_bottom: float, y: float, h: f
 	var right_x := maxf(outer, maxf(inner_top, inner_bottom))
 	var tx := 0.0
 	if centred:
-		tx = (left_x + right_x) * 0.5 - font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x * 0.5
+		tx = (left_x + right_x) * 0.5 - font.get_string_size(tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x * 0.5
 	elif outer < inner_top:
 		tx = outer + 7.0 * k
 	else:
-		tx = outer - 7.0 * k - font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		tx = outer - 7.0 * k - font.get_string_size(tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	var ty := y + (h - font.get_height(fs)) * 0.5 + font.get_ascent(fs)
-	draw_string(font, Vector2(tx, ty), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, text_color)
+	draw_string(font, Vector2(tx, ty), tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, text_color)
 
 func _v2_panel_poly(o: Dictionary, k: float, left: bool) -> PackedVector2Array:
 	var gap := 10.0 * k
@@ -797,7 +797,7 @@ func _v2_panels(o: Dictionary, k: float) -> void:
 	draw_string(ThemeDB.fallback_font, hull_percent_baseline(), hull_percent_text(),
 		HORIZONTAL_ALIGNMENT_LEFT, -1, hull_percent_font_size(), TEXT)
 	var hfs := maxi(8, int(round(10.0 * k)))
-	draw_string(ThemeDB.fallback_font, Vector2(gx - 3.0 * k, gy0 - 5.0 * k), "HULL", HORIZONTAL_ALIGNMENT_LEFT, -1, hfs, Color8(255, 120, 130) if low else Color8(240, 170, 205))
+	draw_string(ThemeDB.fallback_font, Vector2(gx - 3.0 * k, gy0 - 5.0 * k), tr("HULL"), HORIZONTAL_ALIGNMENT_LEFT, -1, hfs, Color8(255, 120, 130) if low else Color8(240, 170, 205))
 	var mark := 0
 	while gy0 + mark * 8.0 * k < gy1:
 		var my := gy0 + mark * 8.0 * k
@@ -811,7 +811,7 @@ func _v2_panels(o: Dictionary, k: float) -> void:
 	var scale_label := "0   2   4   6   8   10"
 	if live_readouts:
 		lit = int(round(12.0 * clampf(battle.battery_percent() / 100.0, 0.0, 1.0)))
-		scale_label = "DEFENSE SHIELD  %d%%" % int(battle.battery_percent())
+		scale_label = tr("DEFENSE SHIELD  %d%%") % int(battle.battery_percent())
 	for seg in range(12):
 		draw_rect(Rect2(sx + 11.0 * seg * k, sy, 8.0 * k, 9.0 * k), panel_color if seg < lit else panel_dim_color)
 	_text(scale_label, Vector2(sx, sy - 14.0 * k + _ascent(k)), _panel_font_size(k), Color8(240, 170, 205) if live_readouts else panel_dim_color)
@@ -848,12 +848,12 @@ func alert_box_poly() -> PackedVector2Array:
 ## 1.2.9: PROTECT THE FLEET with SHIPS n OF m, ATTACK DRONES n LEFT and TIME m:ss.
 func protect_counter_rows() -> Array:
 	var left_s := maxi(0, ceili(battle.protect_time_left()))
-	var rows: Array = [["SHIPS", "%d OF %d" % [battle.civilians_left(), battle.protect_civilians_total], battle.civilian_color],
-		["DRONES", "%d LEFT" % battle.protect_drones_left(), Color(1.0, 0.36, 0.36)],
+	var rows: Array = [["SHIPS", tr("%d OF %d") % [battle.civilians_left(), battle.protect_civilians_total], battle.civilian_color],
+		["DRONES", tr("%d LEFT") % battle.protect_drones_left(), Color(1.0, 0.36, 0.36)],
 		["TIME", "%d:%02d" % [floori(left_s / 60.0), left_s % 60], Color8(230, 220, 228)]]
 	# 1.0.7: no time limit; the third row shows the Interceptors still in the fight.
 	if not battle.protect_timer_end:
-		rows[2] = ["INTERCEPTORS", "%d LEFT" % battle.protect_interceptors_left(), battle.friendly_color]
+		rows[2] = ["INTERCEPTORS", tr("%d LEFT") % battle.protect_interceptors_left(), battle.friendly_color]
 	# 1.0.7: a fourth row while the round has a Breacher.
 	if battle.protect_breachers_total > 0:
 		var state := "SOON"
@@ -870,7 +870,7 @@ func protect_counter_rows() -> Array:
 
 func _draw_protect_counter(x0: float, y0: float, fs: int, k: float) -> void:
 	var font := ThemeDB.fallback_font
-	draw_string(font, Vector2(x0, y0 + font.get_ascent(fs)), "PROTECT THE CONVOY", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color8(240, 170, 205))
+	draw_string(font, Vector2(x0, y0 + font.get_ascent(fs)), tr("PROTECT THE CONVOY"), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color8(240, 170, 205))
 	var line_h := font.get_height(fs) * 1.25
 	var value_fs := maxi(10, int(round(14.0 * k)))
 	var rows := protect_counter_rows()
@@ -881,12 +881,12 @@ func _draw_protect_counter(x0: float, y0: float, fs: int, k: float) -> void:
 	# 1.0.7: the values start after the widest label, so a label never runs into its value.
 	var value_x := 0.0
 	for row in rows:
-		value_x = maxf(value_x, font.get_string_size(row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+		value_x = maxf(value_x, font.get_string_size(tr(row[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
 	value_x = x0 + maxf(70.0 * k, value_x + 10.0 * k)
 	for row in rows:
 		y += line_h
-		draw_string(font, Vector2(x0, y), row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color8(200, 150, 180))
-		draw_string(font, Vector2(value_x, y), row[1], HORIZONTAL_ALIGNMENT_LEFT, -1, value_fs, row[2])
+		draw_string(font, Vector2(x0, y), tr(row[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color8(200, 150, 180))
+		draw_string(font, Vector2(value_x, y), tr(row[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, value_fs, row[2])
 
 func _v2_alert_box() -> void:
 	var k := _frame_scale()
@@ -906,7 +906,7 @@ func _v2_alert_box() -> void:
 		if battle.protect_round_counter and battle.protect_active():
 			_draw_protect_counter(x0, y0, fs, k)
 			return
-		draw_string(font, Vector2(x0, y0 + font.get_ascent(fs)), "ALERT STATUS", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color8(240, 170, 205))
+		draw_string(font, Vector2(x0, y0 + font.get_ascent(fs)), tr("ALERT STATUS"), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color8(240, 170, 205))
 		_draw_threat_list(box, battle.inbound_threats(), x0, y0 + font.get_height(fs), fs, k)
 		return
 	var blink: bool = int(battle.battle_time * 4.0) % 2 == 0
@@ -929,7 +929,7 @@ func _v2_alert_box() -> void:
 		var cur := ""
 		for w in words:
 			var trial: String = w if cur == "" else cur + " " + w
-			if font.get_string_size(trial, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x > box[2].x - x0 - 8.0 * k and cur != "":
+			if font.get_string_size(tr(trial), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x > box[2].x - x0 - 8.0 * k and cur != "":
 				lines.append(cur)
 				cur = w
 			else:
@@ -942,8 +942,8 @@ func _v2_alert_box() -> void:
 		var lx := x0
 		if state == "approach":
 			var bw := box[2].x - box[0].x
-			lx = box[0].x + (bw - font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x) * 0.5
-		draw_string(font, Vector2(lx, y + font.get_ascent(fs2)), line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, text_color)
+			lx = box[0].x + (bw - font.get_string_size(tr(line), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x) * 0.5
+		draw_string(font, Vector2(lx, y + font.get_ascent(fs2)), tr(line), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, text_color)
 		y += line_h
 
 ## 1.2.7: x of the box's slanted right edge at height y.
@@ -963,16 +963,16 @@ func threat_line_layout(box: PackedVector2Array, rows: Array, x0: float, y_start
 	for row in rows:
 		if y + line_h > box[3].y - 4.0 * k:
 			break
-		var label: String = row[1]
+		var label: String = tr(row[1])
 		var lx := x0 + 26.0 * k
 		var room := alert_box_right_x(box, y) - 6.0 * k - lx
 		var fs := font_size
-		while fs > 9 and font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		while fs > 9 and font.get_string_size(tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
 			fs -= 1
-		while label.length() > 1 and font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		while label.length() > 1 and font.get_string_size(tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
 			label = label.substr(0, label.length() - 1)
 		out.append({"count": str(row[0]), "label": label, "color": row[2], "y": y, "size": fs, "label_x": lx,
-			"count_right": x0 + 18.0 * k, "label_width": font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x,
+			"count_right": x0 + 18.0 * k, "label_width": font.get_string_size(tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x,
 			"room": room})
 		y += line_h
 	return out
@@ -982,9 +982,9 @@ func _draw_threat_list(box: PackedVector2Array, rows: Array, x0: float, y_start:
 	for line in threat_line_layout(box, rows, x0, y_start, font_size, k):
 		var fs: int = line.size
 		var ascent := font.get_ascent(fs)
-		var cw := font.get_string_size(line.count, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		draw_string(font, Vector2(line.count_right - cw, line.y + ascent), line.count, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, line.color)
-		draw_string(font, Vector2(line.label_x, line.y + ascent), line.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, line.color)
+		var cw := font.get_string_size(tr(line.count), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(font, Vector2(line.count_right - cw, line.y + ascent), tr(line.count), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, line.color)
+		draw_string(font, Vector2(line.label_x, line.y + ascent), tr(line.label), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, line.color)
 
 ## 1.2.6: the alert box outline. Where 1.2.5 drew it amber (a Breacher approaching,
 ## and the steady half of the hacking blink) it now uses the normal panel outline colour,
@@ -1010,14 +1010,14 @@ func new_nav_location() -> void:
 		rng.randomize()
 	var sector := "%s-%02d" % [NAV_NAMES[rng.randi_range(0, NAV_NAMES.size() - 1)], rng.randi_range(1, 99)]
 	var planets := rng.randi_range(0, 9)
-	var body := NAV_BODIES[rng.randi_range(0, NAV_BODIES.size() - 1)]
+	var body := tr(NAV_BODIES[rng.randi_range(0, NAV_BODIES.size() - 1)])
 	var note := NAV_NOTES[rng.randi_range(0, NAV_NOTES.size() - 1)]
 	nav_lines = [
-		"SECTOR  %s" % sector,
+		tr("SECTOR  %s") % sector,
 		"X %+06.1f  Y %+06.1f  Z %+05.1f" % [rng.randf_range(-999.0, 999.0), rng.randf_range(-999.0, 999.0), rng.randf_range(-99.0, 99.0)],
-		"STAR  %s  %.1f LY" % [NAV_STARS[rng.randi_range(0, NAV_STARS.size() - 1)], rng.randf_range(0.2, 9.9)],
-		("PLANETS  %d" % planets) if planets > 0 else "NO PLANETS",
-		("NEAREST  %s  %.1f AU" % [body, rng.randf_range(0.1, 6.0)]) if planets > 0 else "DEEP SPACE",
+		tr("STAR  %s  %.1f LY") % [tr(NAV_STARS[rng.randi_range(0, NAV_STARS.size() - 1)]), rng.randf_range(0.2, 9.9)],
+		(tr("PLANETS  %d") % planets) if planets > 0 else tr("NO PLANETS"),
+		(tr("NEAREST  %s  %.1f AU") % [body, rng.randf_range(0.1, 6.0)]) if planets > 0 else tr("DEEP SPACE"),
 		note,
 	]
 
@@ -1053,10 +1053,13 @@ func _v2_nav_box() -> void:
 	var fs2 := maxi(8, int(round(10.5 * k)))
 	var x0 := box[2].x + 8.0 * k
 	var y := box[2].y + 7.0 * k
-	draw_string(font, Vector2(x0, y + font.get_ascent(fs)), "NAV DATA  |  JUMP %d" % nav_jumps, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color8(240, 170, 205))
+	# 1.2.0: Spanish lines can be longer than the box; they shrink to stay inside it.
+	var room := box[0].x - x0 - 5.0 * k
+	var title := tr("NAV DATA  |  JUMP %d") % nav_jumps
+	draw_string(font, Vector2(x0, y + font.get_ascent(fs)), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_font_size(title, fs, room), Color8(240, 170, 205))
 	y += font.get_height(fs) + 2.0 * k
 	for line in nav_lines:
-		draw_string(font, Vector2(x0, y + font.get_ascent(fs2)), line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, Color8(205, 145, 180))
+		draw_string(font, Vector2(x0, y + font.get_ascent(fs2)), tr(line), HORIZONTAL_ALIGNMENT_LEFT, -1, fit_font_size(line, fs2, room), Color8(205, 145, 180))
 		y += font.get_height(fs2)
 
 ## 1.1.0: INTRUSION DETECTION in the NAV DATA window (same red and black
@@ -1089,11 +1092,11 @@ func _draw_nav_intrusion(box: PackedVector2Array, k: float, ship: Control) -> vo
 		var lh := font.get_height(fs)
 		var widest := 0.0
 		for line in lines:
-			widest = maxf(widest, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+			widest = maxf(widest, font.get_string_size(tr(line), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
 		var plate := Rect2(mid - Vector2(widest * 0.5 + 12.0 * k, lh + 8.0 * k), Vector2(widest + 24.0 * k, lh * 2.0 + 16.0 * k))
 		draw_rect(plate, Color(0, 0, 0, 0.82))
 		for i in lines.size():
-			var lw := font.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var lw := font.get_string_size(tr(lines[i]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			var at := Vector2(mid.x - lw * 0.5, mid.y - lh + font.get_ascent(fs) + lh * i)
-			draw_string_outline(font, at, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 3, Color.BLACK)
-			draw_string(font, at, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.92, 0.9))
+			draw_string_outline(font, at, tr(lines[i]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 3, Color.BLACK)
+			draw_string(font, at, tr(lines[i]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.92, 0.9))

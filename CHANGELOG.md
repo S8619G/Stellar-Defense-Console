@@ -1,5 +1,19 @@
 # Stellar Defense Console changelog
 
+## 1.2.0
+
+### Spanish
+
+- The game can be played in Spanish (Latin American). On a computer set to any kind of Spanish it starts in Spanish; on any other computer it starts in English.
+- New LANGUAGE row on the SYSTEM tab of Settings: AUTOMATIC (follows the computer), ENGLISH or ESPAÑOL. The change shows straight away and is remembered. Restoring the default settings does not change the language.
+- The game title, the names AEGIS, BREACHER, FIREWALL and EMP, star and sector names, controller button names and the small decorative console codes stay in English.
+- Session logs stay in English.
+
+### Screen text
+
+- Button text, navigation lines and target names shrink slightly when a longer phrase would not fit.
+- The help lines at the bottom of the controller page no longer touch the line below them.
+
 ## 1.1.2
 
 ### Splash screen

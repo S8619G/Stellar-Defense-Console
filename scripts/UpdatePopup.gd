@@ -132,13 +132,13 @@ func show_found(release: Dictionary, running: String, build: String, can_update:
 	mode = "found"
 	_hide_all()
 	title.text = "NEW VERSION AVAILABLE"
-	var bits := ["%s for %s" % [release.get("version", "?"), _build_words(build)]]
+	var bits := [tr("%s for %s") % [release.get("version", "?"), tr(_build_words(build))]]
 	if str(release.get("date", "")) != "":
-		bits.append("released %s" % release.date)
+		bits.append(tr("released %s") % release.date)
 	if int(release.get("size", 0)) > 0:
 		bits.append(_mb(int(release.size)))
 	sub.text = "   |   ".join(PackedStringArray(bits))
-	you.text = "You have %s" % running
+	you.text = tr("You have %s") % running
 	var lines: Array = release.get("notes", [])
 	news_head.text = "WHAT'S NEW"
 	_show([title, sub, you, line])
@@ -185,14 +185,14 @@ func _mb(bytes: int) -> String:
 func show_working(version: String, release: Dictionary, running: String, build: String) -> void:
 	mode = "working"
 	_hide_all()
-	title.text = "UPDATING TO %s" % version
-	var bits := ["%s for %s" % [version, _build_words(build)]]
+	title.text = tr("UPDATING TO %s") % version
+	var bits := [tr("%s for %s") % [version, tr(_build_words(build))]]
 	if str(release.get("date", "")) != "":
-		bits.append("released %s" % release.date)
+		bits.append(tr("released %s") % release.date)
 	if int(release.get("size", 0)) > 0:
 		bits.append(_mb(int(release.size)))
 	sub.text = "   |   ".join(PackedStringArray(bits))
-	you.text = "You have %s" % running
+	you.text = tr("You have %s") % running
 	_show([title, sub, you, line])
 	track.position = Vector2(36, 156)
 	fill.position = Vector2(36, 156)
@@ -200,7 +200,7 @@ func show_working(version: String, release: Dictionary, running: String, build: 
 	progress_text.position = Vector2(36, 180)
 	step_text.position = Vector2(36, 208)
 	progress_text.text = "STARTING THE DOWNLOAD"
-	step_text.text = "Next: check the download, swap in %s, reopen the game" % version
+	step_text.text = tr("Next: check the download, swap in %s, reopen the game") % version
 	_show([track, fill, progress_text, step_text])
 	cancel_button.position = Vector2(484, 252)
 	cancel_button.visible = true
@@ -212,7 +212,7 @@ func set_progress(done: int, total: int) -> void:
 		return
 	var fraction := clampf(float(done) / float(total), 0.0, 1.0) if total > 0 else 0.0
 	fill.size.x = BAR_WIDTH * fraction
-	progress_text.text = ("DOWNLOADING  %.1f OF %.1f MB" % [done / 1048576.0, total / 1048576.0]) if total > 0 else ("DOWNLOADING  %.1f MB" % (done / 1048576.0))
+	progress_text.text = (tr("DOWNLOADING  %.1f OF %.1f MB") % [done / 1048576.0, total / 1048576.0]) if total > 0 else (tr("DOWNLOADING  %.1f MB") % (done / 1048576.0))
 
 ## Steps after the download: CHECKING, UNPACKING, STARTING.
 func set_stage(stage: String, version: String) -> void:
@@ -222,14 +222,14 @@ func set_stage(stage: String, version: String) -> void:
 		"CHECKING":
 			fill.size.x = BAR_WIDTH
 			progress_text.text = "CHECKING THE DOWNLOAD"
-			step_text.text = "Next: swap in %s, reopen the game" % version
+			step_text.text = tr("Next: swap in %s, reopen the game") % version
 		"UNPACKING":
 			fill.size.x = BAR_WIDTH
 			progress_text.text = "UNPACKING"
-			step_text.text = "Next: swap in %s, reopen the game" % version
+			step_text.text = tr("Next: swap in %s, reopen the game") % version
 		"STARTING":
 			fill.size.x = BAR_WIDTH
-			progress_text.text = "STARTING %s" % version
+			progress_text.text = tr("STARTING %s") % version
 			step_text.text = "This copy closes once the new one has started."
 			cancel_button.disabled = true
 			if cancel_button.has_focus():
@@ -253,8 +253,8 @@ func show_message(heading: String, text: String) -> void:
 func show_confirm_go_back(version: String) -> void:
 	mode = "confirm"
 	_hide_all()
-	title.text = "GO BACK TO VERSION %s?" % version
-	note.text = "The game will close and reopen as version %s. Settings and high scores are kept." % version
+	title.text = tr("GO BACK TO VERSION %s?") % version
+	note.text = tr("The game will close and reopen as version %s. Settings and high scores are kept.") % version
 	note.add_theme_color_override("font_color", AMBER)
 	note.position = Vector2(36, 76)
 	note.size = Vector2(628, 64)

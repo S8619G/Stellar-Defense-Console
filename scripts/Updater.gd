@@ -22,7 +22,7 @@ signal install_failed(title: String, message: String)
 signal quit_for_update
 
 const REPO := "S8619G/Stellar-Defense-Console"
-## Update Test builds only (export feature "update_test"); Stephen 2026-10-26.
+## Update Test builds only (export feature "update_test"); 2026-10-26.
 const TEST_REPO := "S8619G/Stellar-Defense-Console-Update-Test"
 const CONFIRM_ARG := "--sdc-update-confirm="
 const TEST_API_ARG := "--sdc-update-test-api="
@@ -133,7 +133,7 @@ func status_line() -> Dictionary:
 	var when := int(state.get_value("updates", "last_check_unix", 0))
 	if when <= 0:
 		return {"text": "Not checked yet.", "good": false}
-	var text := "Last checked %s.  %s" % [UpdateCore.when_text(when), str(state.get_value("updates", "last_check_text", ""))]
+	var text := tr("Last checked %s.  %s") % [UpdateCore.when_text(when), tr(str(state.get_value("updates", "last_check_text", "")))]
 	return {"text": text, "good": bool(state.get_value("updates", "last_check_ok", false))}
 
 func _record_check(ok: bool, text: String) -> void:
@@ -275,7 +275,7 @@ func _finish_check(serial: int, result: Dictionary) -> void:
 	if bool(result.get("ok", false)):
 		var text := "Up to date."
 		if bool(result.get("newer", false)):
-			text = "Version %s is available." % result.version
+			text = tr("Version %s is available.") % result.version
 		_record_check(true, text)
 	else:
 		_record_check(false, "Could not make a secure connection to GitHub." if bool(result.get("secure", false)) else "Could not reach GitHub.")
@@ -894,8 +894,8 @@ func tidy_pending() -> void:
 	load_state()
 	var to := str(pending.get_value("pending", "to", running_version))
 	var from := str(pending.get_value("pending", "from", ""))
-	var note := ("Updated from %s %s." % [from, UpdateCore.when_text(int(Time.get_unix_time_from_system()))]) if kind == "update" \
-		else ("Went back from %s %s." % [from, UpdateCore.when_text(int(Time.get_unix_time_from_system()))])
+	var note := (tr("Updated from %s %s.") % [from, UpdateCore.when_text(int(Time.get_unix_time_from_system()))]) if kind == "update" \
+		else (tr("Went back from %s %s.") % [from, UpdateCore.when_text(int(Time.get_unix_time_from_system()))])
 	state.set_value("updates", "note", note)
 	state.set_value("updates", "note_version", to)
 	save_state()
@@ -997,7 +997,7 @@ func failure_text(reason: String, detail: String = "") -> Dictionary:
 		"swap":
 			return {"title": "GAME FILE COULD NOT BE REPLACED", "text": "The game file could not be swapped. The current version was kept and nothing else was changed."}
 		"no_start":
-			return {"title": "NEW VERSION DID NOT START", "text": "Version %s did not start, so version %s was put back. Nothing else was changed." % [detail, running_version]}
+			return {"title": "NEW VERSION DID NOT START", "text": tr("Version %s did not start, so version %s was put back. Nothing else was changed.") % [detail, running_version]}
 		"mac_translocated":
 			return {"title": "MOVE THE GAME FIRST", "text": "Move Stellar Defense Console to your Applications folder, open it from there and update again. Nothing was changed."}
 		"protected_refused":

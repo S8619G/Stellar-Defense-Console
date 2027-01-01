@@ -128,7 +128,7 @@ func open(current_pick: String, other_pick: String, after_set: bool) -> void:
 	if after_set:
 		message_label.text = "Set complete: keep your missile bonus or switch."
 	else:
-		message_label.text = "You just earned %s. You can only have one missile bonus." % full_name(other)
+		message_label.text = tr("You just earned %s. You can only have one missile bonus.") % tr(full_name(other))
 	card_tag_texts = ["YOU HAVE NOW", set_offer_tag if after_set else "JUST EARNED"]
 	_fill_card(0, current)
 	_fill_card(1, other)
@@ -186,7 +186,7 @@ func _update_timeout_text() -> void:
 	if waiting:
 		timeout_label.text = "Pick a bonus"
 	else:
-		timeout_label.text = "No pick in %d s: you keep %s" % [maxi(1, ceili(remaining)), full_name(current)]
+		timeout_label.text = tr("No pick in %d s: you keep %s") % [maxi(1, ceili(remaining)), tr(full_name(current))]
 
 ## Pick card 0 (keep the current bonus) or card 1 (take the other one).
 func pick_card(index: int) -> void:
@@ -219,12 +219,12 @@ func full_name(pick: String) -> String:
 func effect_text(pick: String) -> String:
 	# 1.0.9: a third line names what makes each pick different.
 	if pick == "RAPID":
-		var text := "Fires 1 missile\nevery %s seconds" % _seconds_text(rapid_seconds)
+		var text := tr("Fires 1 missile\nevery %s seconds") % _seconds_text(rapid_seconds)
 		var faster := roundi((rapid_speed_factor - 1.0) * 100.0)
 		if faster > 0:
-			text += "\nMissiles fly %d%% faster" % faster
+			text += tr("\nMissiles fly %d%% faster") % faster
 		return text
-	return "Fires a pair of missiles\nevery %s seconds\nCan hit two targets at once" % _seconds_text(double_seconds)
+	return tr("Fires a pair of missiles\nevery %s seconds\nCan hit two targets at once") % _seconds_text(double_seconds)
 
 func _fill_card(index: int, pick: String) -> void:
 	card_tags[index].text = card_tag_texts[index]

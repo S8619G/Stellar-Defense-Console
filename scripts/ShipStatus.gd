@@ -374,10 +374,10 @@ func _draw_intrusion(center: Vector2) -> void:
 		var mid := box.get_center()
 		for line in [["INTRUSION", -3.0], ["DETECTION", 17.0]]:
 			var size_px := 17
-			var width := font.get_string_size(line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
+			var width := font.get_string_size(tr(line[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
 			var at := mid + Vector2(-width * 0.5, line[1])
-			draw_string_outline(font, at, line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, 3, Color.BLACK)
-			draw_string(font, at, line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, Color(1.0, 0.92, 0.9))
+			draw_string_outline(font, at, tr(line[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, 3, Color.BLACK)
+			draw_string(font, at, tr(line[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, Color(1.0, 0.92, 0.9))
 
 func _draw_use_emp(center: Vector2) -> void:
 	# Electric-blue box with USE EMP and the charges held; pulses so it is noticed.
@@ -389,13 +389,13 @@ func _draw_use_emp(center: Vector2) -> void:
 	var font := ThemeDB.fallback_font
 	var mid := box.get_center()
 	var title := "USE EMP"
-	var w := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-	draw_string_outline(font, mid + Vector2(-w * 0.5, 2.0), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 3, Color.BLACK)
-	draw_string(font, mid + Vector2(-w * 0.5, 2.0), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.88, 0.97, 1.0))
+	var w := font.get_string_size(tr(title), HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+	draw_string_outline(font, mid + Vector2(-w * 0.5, 2.0), tr(title), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 3, Color.BLACK)
+	draw_string(font, mid + Vector2(-w * 0.5, 2.0), tr(title), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.88, 0.97, 1.0))
 	var charges: int = battle.emp_charges
-	var note := "%d CHARGE%s" % [charges, "" if charges == 1 else "S"]
-	var nw := font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
-	draw_string(font, mid + Vector2(-nw * 0.5, 21.0), note, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(emp_blue, 0.95))
+	var note := tr("%d CHARGE%s") % [charges, "" if charges == 1 else "S"]
+	var nw := font.get_string_size(tr(note), HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	draw_string(font, mid + Vector2(-nw * 0.5, 21.0), tr(note), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(emp_blue, 0.95))
 
 func stealth_pulse() -> float:
 	return 0.5 + 0.5 * cos(TAU * stealth_pulse_hz * battle.battle_time)
@@ -426,12 +426,12 @@ func _draw_stealth_button(rect: Rect2, k: float) -> void:
 		return
 	var label := stealth_label
 	var font_size := stealth_font_size
-	while font_size > 10 and font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > stealth_box.size.x - 16.0:
+	while font_size > 10 and font.get_string_size(tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > stealth_box.size.x - 16.0:
 		font_size -= 1
-	var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var w := font.get_string_size(tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var at := center + Vector2(-w * 0.5, font_size * 0.36)
-	draw_string_outline(font, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, Color(0, 0.05, 0.15, 0.9))
-	draw_string(font, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(1, 1, 1, 0.6 + 0.4 * pulse))
+	draw_string_outline(font, at, tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, Color(0, 0.05, 0.15, 0.9))
+	draw_string(font, at, tr(label), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(1, 1, 1, 0.6 + 0.4 * pulse))
 
 ## 1.1.0: two pill buttons inside the blue STEALTH WEAPON area.
 func _draw_weapon_pills(rect: Rect2, k: float, pulse: float) -> void:
@@ -477,17 +477,17 @@ func _draw_weapon_pills(rect: Rect2, k: float, pulse: float) -> void:
 					draw_style_box(fill, part)
 		var text: String = pill[1]
 		var font_size := stealth_font_size
-		while font_size > 9 and (font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > box.size.x - 10.0 or font_size > box.size.y * 0.72):
+		while font_size > 9 and (font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > box.size.x - 10.0 or font_size > box.size.y * 0.72):
 			font_size -= 1
-		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		var w := font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 		var at := box.get_center() + Vector2(-w * 0.5, font_size * 0.36)
 		if holding_pulse:
-			draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, Color(0.02, 0.08, 0.16))
-			draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.WHITE)
+			draw_string_outline(font, at, tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, Color(0.02, 0.08, 0.16))
+			draw_string(font, at, tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.WHITE)
 		else:
-			draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, pill[3])
+			draw_string(font, at, tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, pill[3])
 
 func _text(value: String, center: Vector2, font_size: int, color: Color) -> void:
 	var font := ThemeDB.fallback_font
-	var width := font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	draw_string(font, center - Vector2(width * 0.5, 0), value, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+	var width := font.get_string_size(tr(value), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	draw_string(font, center - Vector2(width * 0.5, 0), tr(value), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)

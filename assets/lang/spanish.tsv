@@ -1,0 +1,636 @@
+# Stellar Defense Console - Latin American Spanish
+# English<TAB>Spanish. Every new or changed phrase needs a Spanish line here.
+YOU CAN SWITCH TO	PUEDES CAMBIAR A
+PICK ONE MISSILE BONUS	ELIGE UNA BONIFICACIÓN DE MISIL
+BATTLE PAUSED	BATALLA EN PAUSA
+You can pick again after each set of five waves.	Puedes volver a elegir después de cada serie de cinco oleadas.
+Set complete: keep your missile bonus or switch.	Serie completa: conserva tu bonificación de misil o cámbiala.
+You just earned %s. You can only have one missile bonus.	Acabas de ganar %s. Solo puedes tener una bonificación de misil.
+YOU HAVE NOW	TIENES AHORA
+JUST EARNED	RECIÉN GANADA
+Pick a bonus	Elige una bonificación
+No pick in %d s: you keep %s	Sin elección en %d s: conservas %s
+RAPID MISSILE	MISIL RÁPIDO
+DOUBLE MISSILE	MISIL DOBLE
+Fires 1 missile\nevery %s seconds	Dispara 1 misil\ncada %s segundos
+\nMissiles fly %d%% faster	\nMisiles un %d%% más veloces
+Fires a pair of missiles\nevery %s seconds\nCan hit two targets at once	Dispara un par de misiles\ncada %s segundos\nAlcanza dos objetivos a la vez
+DEFENSE SHIELD	ESCUDO DEFENSIVO
+READY	LISTO
+FIRING	DISPARANDO
+EMPTY  RECHARGING	VACÍO  RECARGANDO
+RECHARGING	RECARGANDO
+RECHARGING  WAIT %d%%	RECARGANDO  ESPERA %d%%
+%d%% CHARGE	%d%% DE CARGA
+RAPID REPAIR	REPARACIÓN RÁPIDA
+%d CHARGE%s	%d CARGA%s
+REPAIRING  %.1fs	REPARANDO  %.1fs
+NO CHARGES	SIN CARGAS
++%d%% HULL PER CHARGE	+%d%% DE CASCO POR CARGA
+EARNING AT %d CHARGE%s	SE GANAN CON %d CARGA%s
+NEXT BONUS IN  %d PTS	PRÓXIMO BONO EN  %d PTS
+TARGET VALUES	VALOR DE OBJETIVOS
+TARGET VALUES  x%.2f	VALOR DE OBJETIVOS  x%.2f
+ATTACK DRONE	DRON DE ATAQUE
+BREACHER	BREACHER
+NUCLEAR	NUCLEAR
+ENEMY CARRIER	PORTANAVES ENEMIGO
+SIEGE SHIP	NAVE DE ASEDIO
+MISSILE	MISIL
+JUMP COST	COSTO DEL SALTO
+-%d POINTS	-%d PUNTOS
+THREAT WAVE  |  %s	OLEADA DE AMENAZA  |  %s
+EASY	FÁCIL
+NORMAL	NORMAL
+HARD	DIFÍCIL
+WAVE %d	OLEADA %d
+NEXT WAVE IN  %d:%02d	PRÓXIMA OLEADA EN  %d:%02d
+STRENGTH  %d%%	RESISTENCIA  %d%%
+FIRING BARRAGE	DISPARANDO ANDANADA
+NEXT BARRAGE  %ds	PRÓXIMA ANDANADA  %ds
+INTERCEPTORS	INTERCEPTORES
+GUNSHIP	CAÑONERA
+JUMP	SALTO
+DEFENSES	DEFENSAS
+HULL	CASCO
+DEFENSE SHIELD  %d%%	ESCUDO DEFENSIVO  %d%%
+SHIPS	NAVES
+%d OF %d	%d DE %d
+%d LEFT	QUEDAN %d
+TIME	TIEMPO
+SOON	PRONTO
+LATCHED	ADHERIDO
+INBOUND	EN CAMINO
+DOWN	DERRIBADOS
+PROTECT THE CONVOY	PROTEGE EL CONVOY
+ALERT STATUS	ESTADO DE ALERTA
+DRONES	DRONES
+M3 RED DWARF	M3 ENANA ROJA
+K2 ORANGE DWARF	K2 ENANA NARANJA
+G5 YELLOW STAR	G5 ESTRELLA AMARILLA
+F8 WHITE STAR	F8 ESTRELLA BLANCA
+BINARY K/M PAIR	PAR BINARIO K/M
+WHITE DWARF	ENANA BLANCA
+BROWN DWARF	ENANA MARRÓN
+B9 BLUE GIANT	B9 GIGANTE AZUL
+GAS GIANT	GIGANTE GASEOSO
+ICE GIANT	GIGANTE HELADO
+ROCKY WORLD	MUNDO ROCOSO
+ASTEROID BELT	ASTEROIDES
+OCEAN WORLD	MUNDO OCEÁNICO
+DEAD MOON	LUNA MUERTA
+HELIUM-3 FIELD	CAMPO DE HELIO-3
+NEBULA EDGE	BORDE DE NEBULOSA
+RADIATION LOW	RADIACIÓN BAJA
+RADIATION MODERATE	RADIACIÓN MODERADA
+ION STORM DISTANT	TORMENTA IÓNICA LEJANA
+DEBRIS FIELD NEAR	CAMPO DE RESTOS CERCANO
+NO SIGNALS	SIN SEÑALES
+COMMS RELAY QUIET	RELÉ DE COMUNICACIONES EN SILENCIO
+DUST CLOUD THIN	NUBE DE POLVO TENUE
+MAGNETIC FIELD WEAK	CAMPO MAGNÉTICO DÉBIL
+SECTOR  %s	SECTOR  %s
+STAR  %s  %.1f LY	ESTRELLA  %s  %.1f AL
+PLANETS  %d	PLANETAS  %d
+NO PLANETS	SIN PLANETAS
+NEAREST  %s  %.1f AU	CERCA  %s  %.1f UA
+DEEP SPACE	ESPACIO PROFUNDO
+NAV DATA  |  JUMP %d	NAVEGACIÓN  |  SALTO %d
+INTRUSION	INTRUSIÓN
+DETECTION	DETECCIÓN
+LAUNCH INTERCEPTORS	LANZAR INTERCEPTORES
+LAUNCH GUNSHIP	LANZAR CAÑONERA
+FIREWALL	FIREWALL
+LAUNCH STEALTH INTERCEPTOR	LANZAR INTERCEPTOR FURTIVO
+USE EMP	USAR EMP
+STEALTH INTERCEPTOR	INTERCEPTOR FURTIVO
+(not set)	(sin asignar)
+  (hold 1 s)	  (mantener 1 s)
+NO CONTROLLER CONNECTED	NINGÚN CONTROL CONECTADO
+CONTROLLER CONNECTED	CONTROL CONECTADO
+PLAYSTATION CONTROLLER	CONTROL PLAYSTATION
+XBOX CONTROLLER	CONTROL XBOX
+TEST BUTTONS: press any controller button. Its action lights up here.	PROBAR BOTONES: presiona cualquier botón del control. Su acción se ilumina aquí.
+CONTROLLER	CONTROL
+BUTTON	BOTÓN
+ACTION	ACCIÓN
+DEFAULTS	RESTABLECER
+TEST BUTTONS	PROBAR BOTONES
+CLOSE	CERRAR
+NO CONTROLLER  |  CONTROLLER SYSTEM DID NOT START	NINGÚN CONTROL  |  EL SISTEMA DE CONTROLES NO INICIÓ
+NO CONTROLLER FOUND	NO SE ENCONTRÓ NINGÚN CONTROL
+CONNECTED: %s	CONECTADO: %s
+%d CONTROLLERS	%d CONTROLES
+COMPATIBLE	COMPATIBLE
+NOT IN THE CONTROLLER LIST	NO ESTÁ EN LA LISTA DE CONTROLES
+D-PAD / STICK works: it moves the highlight.	D-PAD / STICK funciona: mueve la selección.
+%s works: it opens Settings.	%s funciona: abre los Ajustes.
+%s works. It has no battle action (use CHANGE to give it one).	%s funciona. No tiene acción de batalla (usa CAMBIAR para darle una).
+%s works: %s.	%s funciona: %s.
+SETTINGS / PAUSE	AJUSTES / PAUSA
+MOVE HIGHLIGHT	MOVER SELECCIÓN
+CHANGE	CAMBIAR
+FIXED	FIJO
+CONFIRM	CONFIRMAR
+STOP TEST	TERMINAR PRUEBA
+Press MENU (Options), Esc or STOP TEST to finish the test.	Presiona MENU (Options), Esc o TERMINAR PRUEBA para finalizar la prueba.
+Press CHANGE next to a button, then pick its action from the list. A (Cross) presses the highlighted button in menus; B (Circle) goes back.	Presiona CAMBIAR junto a un botón y elige su acción en la lista. A (Cross) presiona el botón seleccionado en los menús; B (Circle) regresa.
+In battle, the D-pad or left stick shows a highlight; A then presses it.	En batalla, el D-pad o el stick izquierdo muestra una selección; A la presiona.
+PlayStation names: A = Cross, B = Circle, X = Square, Y = Triangle, RB/LB = R1/L1, RT/LT = R2/L2, MENU = Options.	Nombres de PlayStation: A = Cross, B = Circle, X = Square, Y = Triangle, RB/LB = R1/L1, RT/LT = R2/L2, MENU = Options.
+CANCEL	CANCELAR
+CHOOSE AN ACTION FOR %s	ELIGE UNA ACCIÓN PARA %s
+Pick one. B (Circle), Esc or CANCEL closes the list without a change.	Elige una. B (Circle), Esc o CANCELAR cierra la lista sin cambios.
+CURRENT	ACTUAL
+%s already does %s. Nothing was changed.	%s ya hace %s. No se cambió nada.
+%s IS ALREADY ON %s	%s YA ESTÁ EN %s
+What would you like to do?	¿Qué te gustaría hacer?
+SWAP THE BUTTONS	INTERCAMBIAR BOTONES
+SWAP THE TWO BUTTONS	INTERCAMBIAR LOS DOS BOTONES
+%s gets %s.	%s recibe %s.
+%s becomes (not set).	%s queda (sin asignar).
+USE BOTH BUTTONS	USAR AMBOS BOTONES
+%s and %s will both do %s.	%s y %s harán %s.
+MOVE IT HERE	MOVERLA AQUÍ
+Nothing changes.	No cambia nada.
+Nothing was changed.	No se cambió nada.
+%s is now %s.	%s ahora es %s.
+%s does it too.	%s también lo hace.
+%s is now (not set).	%s ahora está (sin asignar).
+%s has no button now (the mouse and highlight still work).	%s ya no tiene botón (el mouse y la selección siguen funcionando).
+ AND 	 Y 
+Controller buttons are back to their defaults.	Los botones del control volvieron a sus valores predeterminados.
+Press CONFIRM to put every controller button back to its default. Other settings are not affected.	Presiona CONFIRMAR para devolver cada botón del control a su valor predeterminado. Los demás ajustes no cambian.
+SETTINGS	AJUSTES
+ (hold 1 s)	 (mantener 1 s)
+Copy controller check (for support)	Copiar revisión del control (para soporte)
+Controller check copied. Paste it into a message to share what the game sees.	Revisión del control copiada. Pégala en un mensaje para compartir lo que ve el juego.
+Controller check written to the session log (Settings > ! opens the folder).	Revisión del control guardada en el registro de la sesión (Ajustes > ! abre la carpeta).
+No controller found. Turn the controller on, then pair it in the computer's Bluetooth settings, plug it in with a USB cable, or use an Xbox Wireless Adapter.	No se encontró ningún control. Enciende el control y emparéjalo en los ajustes de Bluetooth de la computadora, conéctalo con un cable USB o usa un adaptador inalámbrico de Xbox.
+MAIN POWER	ENERGÍA PRINCIPAL
+AUXILIARY POWER	ENERGÍA AUXILIAR
+RADAR	RADAR
+TRACKING	SEGUIMIENTO
+TARGETING	APUNTADO
+JUMP DRIVE	MOTOR DE SALTO
+NAVIGATION	NAVEGACIÓN
+COMMUNICATIONS	COMUNICACIONES
+DATA LINK	ENLACE DE DATOS
+INTERCEPTOR LAUNCH BAY	HANGAR DE INTERCEPTORES
+GUNSHIP BAY	HANGAR DE CAÑONERAS
+DAMAGE CONTROL	CONTROL DE DAÑOS
+LIFE SUPPORT	SOPORTE VITAL
+OFFLINE	FUERA DE LÍNEA
+DESTROYED	DESTRUIDO
+DAMAGED	DAÑADO
+SYSTEMS OFFLINE	SISTEMAS FUERA DE LÍNEA
+HIGH SCORE FILE UNREADABLE | BACKED UP	ARCHIVO DE PUNTUACIONES ILEGIBLE | SE GUARDÓ UNA COPIA
+The splash screen opens at full size	La pantalla de inicio se abre a tamaño completo
+Gunships on the same target fly side by side	Las cañoneras con el mismo objetivo vuelan lado a lado
+Two or three Gunships together show one icon, GUNSHIPS x2 or x3	Dos o tres cañoneras juntas muestran un solo ícono, CAÑONERAS x2 o x3
+Gunships aim a little ahead of moving targets	Las cañoneras apuntan un poco por delante de los objetivos en movimiento
+Settings: volume, difficulty, auto options and Quit	Ajustes: volumen, dificultad, opciones automáticas y Salir
+BATTLE OVER	BATALLA TERMINADA
+STARTING	INICIANDO
+ALL DEPLOYED	TODOS EN VUELO
+%d READY	LISTOS: %d
+READY IN %ds	LISTOS EN %ds
+AUTO 	AUTO 
+LAUNCH INTERCEPTORS\n%s%s	LANZAR INTERCEPTORES\n%s%s
+Each press launches up to %d Interceptors. Ready in the hangar: %d | Out: %d / %d	Cada pulsación lanza hasta %d interceptores. Listos en el hangar: %d | Fuera: %d / %d
+JUMP\n%sOFFLINE	SALTO\n%sFUERA DE LÍNEA
+JUMP\n%s-%d POINTS	SALTO\n%s-%d PUNTOS
+JUMP\n%sCHARGING %ds	SALTO\n%sCARGANDO %ds
+JUMP\nHELD | PROTECT THE CONVOY	SALTO\nRETENIDO | PROTEGE EL CONVOY
+DEFENSE SHIELD\n%sFIRING %d%%	ESCUDO DEFENSIVO\n%sDISPARANDO %d%%
+DEFENSE SHIELD\n%sREADY 100%%	ESCUDO DEFENSIVO\n%sLISTO 100%%
+DEFENSE SHIELD\n%sRECHARGING %d%%	ESCUDO DEFENSIVO\n%sRECARGANDO %d%%
+DEFENSE SHIELD\nOFF | INTERCEPTORS ONLY	ESCUDO DEFENSIVO\nNO | SOLO INTERCEPTORES
+Toggle firing on/off. Charge drains quickly while firing and recharges slowly when stopped. Standard missiles only; cannot hurt Breachers or nukes.	Activa o detiene el disparo. La carga se agota rápido al disparar y se recarga lentamente al detenerse. Solo misiles estándar; no daña a los Breachers ni a las nucleares.
+FIREWALL\n%sACTIVE %d%%	FIREWALL\n%sACTIVO %d%%
+FIREWALL\n%sRECHARGING %d%%	FIREWALL\n%sRECARGANDO %d%%
+FIREWALL\n%sREADY 100%%	FIREWALL\n%sLISTO 100%%
+FIREWALL\n%sSTANDBY	FIREWALL\n%sEN ESPERA
+Slows a Breacher hack while deployed. Usable once a Breacher starts hacking; used up in %d seconds, recharges in %d.	Frena el hackeo de un Breacher mientras está activo. Se puede usar cuando un Breacher empieza a hackear; se agota en %d segundos y se recarga en %d.
+LAUNCH GUNSHIP\n%s%s	LANZAR CAÑONERA\n%s%s
+LAUNCH GUNSHIP\nOFF | INTERCEPTORS ONLY	LANZAR CAÑONERA\nNO | SOLO INTERCEPTORES
+Launch one Gunship. Prioritizes nukes, then Breachers, then attacks Enemy Carriers with light missiles.	Lanza una cañonera. Prioriza las nucleares, luego los Breachers, y después ataca a los portanaves enemigos con misiles ligeros.
+RAPID REPAIR\n%sREPAIRING %.1fs	REPARACIÓN RÁPIDA\n%sREPARANDO %.1fs
+RAPID REPAIR\n%sNO CHARGES	REPARACIÓN RÁPIDA\n%sSIN CARGAS
+RAPID REPAIR\n%s+%d%% / %d CHARGE%s	REPARACIÓN RÁPIDA\n%s+%d%% / %d CARGA%s
+BEST %d	MEJOR %d
+   |   SAFE %ds	   |   SEGURO %ds
+NUCLEAR MISSILE INBOUND (%d) | GUNSHIP OR JUMP	MISIL NUCLEAR EN CAMINO (%d) | CAÑONERA O SALTO
+\nNO BATTLE STATS (SAVED BEFORE 1.08)	\nSIN ESTADÍSTICAS DE BATALLA (GUARDADO ANTES DE 1.08)
+\nENEMIES DESTROYED  %d\nATTACK DRONES %d   BREACHERS %d\nMISSILES %d   NUKES %d\nENEMY CARRIERS %d   SIEGE SHIPS %d	\nENEMIGOS DESTRUIDOS  %d\nDRONES DE ATAQUE %d   BREACHERS %d\nMISILES %d   NUCLEARES %d\nPORTANAVES ENEMIGOS %d   NAVES DE ASEDIO %d
+\nWAVES CLEARED %d   SETS COMPLETED %d	\nOLEADAS SUPERADAS %d   SERIES COMPLETADAS %d
+%s  %d  |  WAVE %d  |  %s	%s  %d  |  OLEADA %d  |  %s
+HIGH SCORE COULD NOT BE SAVED	NO SE PUDO GUARDAR LA PUNTUACIÓN
+NEW HIGH SCORE  |  ENTER YOUR INITIALS	NUEVA PUNTUACIÓN ALTA  |  ESCRIBE TUS INICIALES
+SAVED  |  RANK %d	GUARDADA  |  PUESTO %d
+SCORE DID NOT REACH THE TOP %d	LA PUNTUACIÓN NO ENTRÓ EN LAS %d MEJORES
+Overloads every hacking Breacher: they stop hacking and fly back to their Enemy Carrier for repairs. Uses one EMP charge.	Sobrecarga a cada Breacher que hackea: dejan de hackear y regresan a su portanaves enemigo para reparaciones. Usa una carga de EMP.
+EMP\n%d CHARGE%s	EMP\n%d CARGA%s
+FIREWALL\n%d%%	FIREWALL\n%d%%
+EMP CHARGES  %d	CARGAS DE EMP  %d
+PULSE BOMB  %d	BOMBA DE PULSO  %d
+Steam keeps this copy up to date.	Steam mantiene esta copia actualizada.
+CHECKING FOR UPDATES	BUSCANDO ACTUALIZACIONES
+COULD NOT CHECK FOR UPDATES	NO SE PUDO BUSCAR ACTUALIZACIONES
+A secure connection to GitHub could not be made. Security software may be blocking it. Press CHECK NOW to try again later.	No se pudo establecer una conexión segura con GitHub. Puede que un programa de seguridad la esté bloqueando. Presiona BUSCAR AHORA para intentarlo más tarde.
+The GitHub releases page could not be reached. Check the internet connection and press CHECK NOW again.	No se pudo acceder a la página de versiones de GitHub. Revisa la conexión a internet y presiona BUSCAR AHORA otra vez.
+UPDATE FILE NOT READY	EL ARCHIVO DE ACTUALIZACIÓN NO ESTÁ LISTO
+Version %s is on the GitHub releases page, but the file for this computer is not there yet. Try again later.	La versión %s está en la página de versiones de GitHub, pero el archivo para esta computadora aún no está. Inténtalo más tarde.
+version %s available	versión %s disponible
+up to date	actualizado
+ (with the game's list of trusted certificates)	 (con la lista de certificados de confianza del juego)
+FINISH THE BATTLE FIRST	TERMINA LA BATALLA PRIMERO
+GO BACK works when the battle is over (Game Over screen), or right after the game starts.	VOLVER ATRÁS funciona cuando la batalla terminó (pantalla de Fin del juego) o justo después de iniciar el juego.
+GOING BACK TO %s	VOLVIENDO A %s
+Game Over	Fin del juego
+GAME OVER	FIN DEL JUEGO
+FINAL SCORE  0	PUNTUACIÓN FINAL  0
+FINAL SCORE  %d	PUNTUACIÓN FINAL  %d
+Next letter	Letra siguiente
+Previous letter	Letra anterior
+ENTER	ACEPTAR
+TOP 10 HIGH SCORES	10 MEJORES PUNTUACIONES
+TOP %d HIGH SCORES	%d MEJORES PUNTUACIONES
+TACTICAL DEFENSE CONSOLE	CONSOLA DE DEFENSA TÁCTICA
+ENEMY FIGHTERS	CAZAS ENEMIGOS
+INTERCEPTORS ACTIVE	INTERCEPTORES ACTIVOS
+GUNSHIPS	CAÑONERAS
+ENEMY CARRIERS	PORTANAVES ENEMIGOS
+SCORE	PUNTOS
+INCOMING MISSILES 0	MISILES ENTRANTES 0
+INCOMING MISSILES %d	MISILES ENTRANTES %d
+DEFEND THE AEGIS	DEFIENDE LA AEGIS
+NUCLEAR MISSILE INBOUND	MISIL NUCLEAR EN CAMINO
+PROBE	SONDEO
+STRIKE	ATAQUE
+ASSAULT	ASALTO
+PRESSURE	PRESIÓN
+MAJOR ENGAGEMENT	GRAN COMBATE
+Protect the convoy	Protege el convoy
+Bonus sweep	Barrido extra
+REPAIR	REPARACIÓN
+EMP	EMP
+SPEED	VELOCIDAD
+AUTO SHIELD	ESCUDO AUTO
+RAPID FIRE	FUEGO RÁPIDO
+STEALTH	FURTIVO
+%s MISSILE EARNED | PICK YOUR BONUS AFTER THIS ROUND	%s GANADO | ELIGE TU BONIFICACIÓN DESPUÉS DE ESTA RONDA
+DEFEND THE AEGIS | LAUNCH INTERCEPTORS WHEN ATTACK DRONES APPEAR	DEFIENDE LA AEGIS | LANZA INTERCEPTORES CUANDO APAREZCAN DRONES DE ATAQUE
+DEFEND THE AEGIS | INTERCEPTORS ENGAGE ATTACK DRONES AND MISSILES	DEFIENDE LA AEGIS | LOS INTERCEPTORES ATACAN DRONES DE ATAQUE Y MISILES
+INTERCEPTOR LOST ON RETURN | ATTACK DRONES HUNTING RETURNING FLIGHTS	INTERCEPTOR PERDIDO AL REGRESAR | LOS DRONES DE ATAQUE CAZAN A LOS VUELOS QUE REGRESAN
+ATTACK DRONE FIRE	FUEGO DE DRON DE ATAQUE
+DEFENSE SHIELD: MISSILE DESTROYED	ESCUDO DEFENSIVO: MISIL DESTRUIDO
+MISSILE HIT	IMPACTO DE MISIL
+COMPUTER HACK: HULL DRAIN	HACKEO INFORMÁTICO: DRENAJE DEL CASCO
+ | HULL %d / %d	 | CASCO %d / %d
+SHIP LOST | GAME OVER	NAVE PERDIDA | FIN DEL JUEGO
+DEFENSE SHIELD FIRING | STANDARD MISSILES ONLY	ESCUDO DEFENSIVO DISPARANDO | SOLO MISILES ESTÁNDAR
+HACK BREACH | JUMP OFFLINE | EMP OR DESTROY THE BREACHER	BRECHA DE HACKEO | SALTO FUERA DE LÍNEA | USA EMP O DESTRUYE AL BREACHER
+JUMP BACK ONLINE | RECHARGING	SALTO EN LÍNEA OTRA VEZ | RECARGANDO
+JUMP COMPLETE | -%d POINTS | DAMAGE RETAINED	SALTO COMPLETO | -%d PUNTOS | EL DAÑO SE MANTIENE
+DEFEND THE AEGIS | JUMP IS YOUR ESCAPE	DEFIENDE LA AEGIS | EL SALTO ES TU ESCAPE
+INTERCEPTOR RECOVERED | SORTIE COMPLETE, NOT DESTROYED	INTERCEPTOR RECUPERADO | SALIDA COMPLETA, NO DESTRUIDO
+IDENTIFYING	IDENTIFICANDO
+ENEMY CARRIER %d%%	PORTANAVES ENEMIGO %d%%
+SIEGE SHIP %d%%	NAVE DE ASEDIO %d%%
+HULL DRAIN	DRENAJE DEL CASCO
+HACKING %ds	HACKEANDO %ds
+EMP OVERLOAD	SOBRECARGA EMP
+ RTB	 REGRESA
+REPAIR TENDER %d%%	NAVE DE REPARACIÓN %d%%
+REPAIR TENDER	NAVE DE REPARACIÓN
+INTERCEPTOR	INTERCEPTOR
+CONTACT	CONTACTO
+SIEGE SHIP 100%	NAVE DE ASEDIO 100%
+ENEMY CARRIER 100%	PORTANAVES ENEMIGO 100%
+SUPPORT %d%%	APOYO %d%%
+HOSTILE ENEMY CARRIER IDENTIFIED | AUTOMATIC MISSILES ARMED	PORTANAVES ENEMIGO HOSTIL IDENTIFICADO | MISILES AUTOMÁTICOS ARMADOS
+SHIP MISSILE HIT NUCLEAR MISSILE | %d MORE TO DESTROY	MISIL DE LA NAVE ALCANZÓ UN MISIL NUCLEAR | FALTAN %d PARA DESTRUIRLO
+SHIP MISSILE DESTROYED NUCLEAR MISSILE	MISIL DE LA NAVE DESTRUYÓ UN MISIL NUCLEAR
+ENEMY CARRIER DESTROYED | REMAINING ATTACK DRONES STILL ACTIVE	PORTANAVES ENEMIGO DESTRUIDO | LOS DRONES DE ATAQUE RESTANTES SIGUEN ACTIVOS
+DEFENSE SHIELD FULLY CHARGED	ESCUDO DEFENSIVO CARGADO POR COMPLETO
+DEFENSE SHIELD EMPTY | RECHARGING	ESCUDO DEFENSIVO VACÍO | RECARGANDO
+DEFENSE SHIELD STOPPED | RECHARGING FROM %d%%	ESCUDO DEFENSIVO DETENIDO | RECARGANDO DESDE %d%%
+NUCLEAR LAUNCH DETECTED | LAUNCH GUNSHIP OR JUMP	LANZAMIENTO NUCLEAR DETECTADO | LANZA UNA CAÑONERA O SALTA
+GUNSHIP LAUNCHED | NUCLEAR INTERCEPTION PRIORITY	CAÑONERA LANZADA | PRIORIDAD: INTERCEPTAR NUCLEARES
+GUNSHIP RECOVERED | SORTIE COMPLETE	CAÑONERA RECUPERADA | SALIDA COMPLETA
+GUNSHIP HIT NUCLEAR MISSILE | %d MORE TO DESTROY	CAÑONERA ALCANZÓ UN MISIL NUCLEAR | FALTAN %d PARA DESTRUIRLO
+GUNSHIP DESTROYED NUCLEAR MISSILE	CAÑONERA DESTRUYÓ UN MISIL NUCLEAR
+GUNSHIPS x%d	CAÑONERAS x%d
+NUCLEAR IMPACT | HULL SEVERELY DAMAGED	IMPACTO NUCLEAR | CASCO GRAVEMENTE DAÑADO
+GUNSHIP EVADED ENEMY CARRIER FIRE	CAÑONERA EVADIÓ EL FUEGO DEL PORTANAVES ENEMIGO
+ENEMY CARRIER FIRE	FUEGO DEL PORTANAVES ENEMIGO
+RAPID MISSILE BONUS ACTIVE	BONIFICACIÓN DE MISIL RÁPIDO ACTIVA
+%s MISSILE BONUS ACTIVE	BONIFICACIÓN DE %s ACTIVA
+DOUBLE MISSILE BONUS	BONIFICACIÓN DE MISIL DOBLE
+RAPID MISSILE BONUS	BONIFICACIÓN DE MISIL RÁPIDO
+DOUBLE MISSILE BONUS ACTIVE	BONIFICACIÓN DE MISIL DOBLE ACTIVA
+DEFENSE SHIELD: NUKE DESTROYED | SPLASH DAMAGE	ESCUDO DEFENSIVO: NUCLEAR DESTRUIDA | DAÑO EN ÁREA
+AUTO RAPID REPAIR | HULL AT %d%% | %d CHARGE%s LEFT	REPARACIÓN RÁPIDA AUTO | CASCO AL %d%% | QUEDAN %d CARGA%s
+AUTO JUMP | HULL BELOW %d%% | -%d POINTS	SALTO AUTO | CASCO BAJO %d%% | -%d PUNTOS
+INTERCEPTORS x%d	INTERCEPTORES x%d
+INTERCEPTOR SQUADRON x%d	ESCUADRÓN DE INTERCEPTORES x%d
+BREACHER HACKING | SHIP MISSILES, INTERCEPTORS OR GUNSHIPS	BREACHER HACKEANDO | MISILES DE LA NAVE, INTERCEPTORES O CAÑONERAS
+BREACHER APPROACHING\nPREPARE FIREWALL DEFENSE	BREACHER ACERCÁNDOSE\nPREPARA LA DEFENSA FIREWALL
+COMPUTERS BREACHED	COMPUTADORAS VULNERADAS
+HULL DRAIN %.1f%% / SEC	DRENAJE DEL CASCO %.1f%% / SEG
+BREACHER%s HACKING SHIP	BREACHER%s HACKEANDO LA NAVE
+FIREWALL UP | HACK SLOWED	FIREWALL ACTIVO | HACKEO FRENADO
+PENETRATING DEFENSES	PENETRANDO DEFENSAS
+BREACH IN %.1f s	BRECHA EN %.1f s
+NEXT BREACH IN %.1f s	PRÓXIMA BRECHA EN %.1f s
+FIREWALL UP | DRAIN SLOWED	FIREWALL ACTIVO | DRENAJE FRENADO
+SHIP MISSILES / INTERCEPTORS / GUNSHIPS	MISILES DE LA NAVE / INTERCEPTORES / CAÑONERAS
+BREACHER DESTROYED | HACKING LINK TERMINATED	BREACHER DESTRUIDO | ENLACE DE HACKEO CORTADO
+RAPID REPAIR ENGAGED | %d CHARGE%s LEFT	REPARACIÓN RÁPIDA ACTIVADA | QUEDAN %d CARGA%s
+EMP CHARGE READY | %d HELD	CARGA DE EMP LISTA | %d EN RESERVA
+EMP DISCHARGED | %d BREACHER%s OVERLOADED, RETURNING FOR REPAIRS	EMP DESCARGADO | %d BREACHER%s SOBRECARGADOS, REGRESAN PARA REPARACIONES
+WAVE %d | ENEMY ACTIVITY INCREASING	OLEADA %d | AUMENTA LA ACTIVIDAD ENEMIGA
+BONUS RAPID REPAIR +%d | %d CHARGE%s	REPARACIÓN RÁPIDA EXTRA +%d | %d CARGA%s
+ | EARNING AT %d CHARGE%s	 | SE GANAN CON %d CARGA%s
+SIEGE SHIP CROSSING %s | MISSILE BARRAGES | INTERCEPTORS, GUNSHIPS, SHIP MISSILES	NAVE DE ASEDIO CRUZANDO %s | ANDANADAS DE MISILES | INTERCEPTORES, CAÑONERAS, MISILES DE LA NAVE
+LEFT TO RIGHT	DE IZQUIERDA A DERECHA
+RIGHT TO LEFT	DE DERECHA A IZQUIERDA
+MISSILE BARRAGE x%d | SIEGE SHIP | FIRE DEFENSE SHIELD	ANDANADA DE MISILES x%d | NAVE DE ASEDIO | DISPARA EL ESCUDO DEFENSIVO
+SIEGE SHIP LEFT THE SCOPE	LA NAVE DE ASEDIO SALIÓ DEL RADAR
+SIEGE SHIP DESTROYED | +%d POINTS	NAVE DE ASEDIO DESTRUIDA | +%d PUNTOS
+WAVE	OLEADA
+FIREWALL UP | BREACHER HACK SLOWED	FIREWALL ACTIVO | HACKEO DEL BREACHER FRENADO
+FIREWALL SPENT | RECHARGING	FIREWALL AGOTADO | RECARGANDO
+FIREWALL DOWN | RECHARGING FROM %d%%	FIREWALL CAÍDO | RECARGANDO DESDE %d%%
+%s LOST TO %s	%s PERDIDO POR %s
+%s HIT BY %s | %d%% LEFT	%s ALCANZADO POR %s | QUEDA %d%%
+%s | -%d POINTS	%s | -%d PUNTOS
+PULSE	PULSO
+NUKES	NUCLEARES
+STEALTH INTERCEPTOR LAUNCHED | PULSE BOMB STRIKE ON ENEMY CARRIERS	INTERCEPTOR FURTIVO LANZADO | ATAQUE CON BOMBA DE PULSO A LOS PORTANAVES ENEMIGOS
+STEALTH INTERCEPTOR LAUNCHED | NUCLEAR STRIKE ON CAPITAL SHIPS	INTERCEPTOR FURTIVO LANZADO | ATAQUE NUCLEAR A LAS NAVES CAPITALES
+STEALTH INTERCEPTOR NUKE AWAY | %s TARGETED	INTERCEPTOR FURTIVO LANZÓ UNA NUCLEAR | OBJETIVO: %s
+STEALTH INTERCEPTOR LOST TO ATTACK DRONE FIRE	INTERCEPTOR FURTIVO DERRIBADO POR FUEGO DE DRON DE ATAQUE
+ATTACK DRONE SWARM	ENJAMBRE DE DRONES DE ATAQUE
+MISSILE BARRAGE	ANDANADA DE MISILES
+NUCLEAR STRIKE	ATAQUE NUCLEAR
+HEAVY ASSAULT	ASALTO PESADO
+ESCORT	ESCOLTA
+MORE ATTACK DRONES, FEWER MISSILES	MÁS DRONES DE ATAQUE, MENOS MISILES
+MISSILES LAUNCH MORE OFTEN	LOS MISILES SE LANZAN MÁS SEGUIDO
+ENEMY CARRIERS LAUNCH NUKES EARLY	LOS PORTANAVES ENEMIGOS LANZAN NUCLEARES ANTES
+BREACHERS LAUNCH MORE OFTEN	LOS BREACHERS SALEN MÁS SEGUIDO
+ENEMY CARRIERS ARRIVE CLOSE TOGETHER	LOS PORTANAVES ENEMIGOS LLEGAN MUY SEGUIDOS
+QUICKER LAUNCHES	LANZAMIENTOS MÁS RÁPIDOS
+HARDENED ENEMY CARRIERS	PORTANAVES ENEMIGOS REFORZADOS
+FASTER HACKING	HACKEO MÁS RÁPIDO
+FASTER WARHEADS	OJIVAS MÁS RÁPIDAS
+EXTRA RAPID REPAIR	REPARACIÓN RÁPIDA EXTRA
+EXTRA EMP CHARGE	CARGA DE EMP EXTRA
+EXTRA INTERCEPTOR SQUADRON	ESCUADRÓN DE INTERCEPTORES EXTRA
+EXTRA GUNSHIP	CAÑONERA EXTRA
+FIGHTER SPEED +15%	VELOCIDAD DE CAZAS +15%
+FREE AUTO SHIELD	ESCUDO AUTO GRATIS
+STEALTH INTERCEPTOR READY	INTERCEPTOR FURTIVO LISTO
+BONUS: +2 INTERCEPTORS	BONIFICACIÓN: +2 INTERCEPTORES
+BONUS: +1 GUNSHIP	BONIFICACIÓN: +1 CAÑONERA
+BONUS: FIGHTER SPEED	BONIFICACIÓN: VELOCIDAD DE CAZAS
+BONUS: FREE AUTO SHIELD	BONIFICACIÓN: ESCUDO AUTO GRATIS
+BONUS: RAPID FIRE	BONIFICACIÓN: FUEGO RÁPIDO
+PROTECT THE CONVOY INBOUND | SUPPORT SHIPS UNDER ATTACK DRONE ATTACK | INTERCEPTORS ONLY	PROTEGE EL CONVOY EN CAMINO | NAVES DE APOYO ATACADAS POR DRONES DE ATAQUE | SOLO INTERCEPTORES
+BONUS SWEEP INBOUND | ATTACK DRONES CROSSING | NO MISSILES	BARRIDO EXTRA EN CAMINO | DRONES DE ATAQUE CRUZANDO | SIN MISILES
+WAVE %d INBOUND | %s	OLEADA %d EN CAMINO | %s
+ | NEW ENEMY TACTIC: %s | SCORE x%.2f	 | NUEVA TÁCTICA ENEMIGA: %s | PUNTOS x%.2f
+WAVE %d CLEARED | +%d	OLEADA %d SUPERADA | +%d
+ | SYSTEMS BONUS: 	 | BONIFICACIÓN DE SISTEMAS: 
+WAVE %d | %s | %d ENEMY CARRIERS	OLEADA %d | %s | %d PORTANAVES ENEMIGOS
+ + SIEGE SHIP	 + NAVE DE ASEDIO
+JUMP DURING REST | NO COST | +%d | %s	SALTO EN DESCANSO | SIN COSTO | +%d | %s
+JUMP COMPLETE | -%d POINTS | WAVE %d STARTS AGAIN	SALTO COMPLETO | -%d PUNTOS | LA OLEADA %d EMPIEZA DE NUEVO
+BONUS SWEEP | ATTACK DRONES CROSSING | DESTROY THEM ALL FOR A PERFECT BONUS	BARRIDO EXTRA | DRONES DE ATAQUE CRUZANDO | DESTRÚYELOS A TODOS PARA UNA BONIFICACIÓN PERFECTA
+%d OF %d%s	%d DE %d%s
+  PERFECT +%d	  PERFECTO +%d
+BONUS SWEEP COMPLETE | %s	BARRIDO EXTRA COMPLETO | %s
+BONUS SWEEP	BARRIDO EXTRA
+PROTECT THE CONVOY | %d SUPPORT SHIPS | %d ATTACK DRONES | INTERCEPTORS ONLY	PROTEGE EL CONVOY | %d NAVES DE APOYO | %d DRONES DE ATAQUE | SOLO INTERCEPTORES
+SUPPORT FLEET LOST	FLOTA DE APOYO PERDIDA
+ATTACK DRONES DESTROYED	DRONES DE ATAQUE DESTRUIDOS
+INTERCEPTORS LOST	INTERCEPTORES PERDIDOS
+INTERCEPTOR LOST TO ATTACK DRONE RETURN FIRE	INTERCEPTOR DERRIBADO POR EL FUEGO DE RESPUESTA DE UN DRON DE ATAQUE
+SUPPORT SHIP LOST | %d OF %d LEFT	NAVE DE APOYO PERDIDA | QUEDAN %d DE %d
+ALL INTERCEPTORS LOST | SUPPORT FLEET LOST | NO CONVOY BONUS	TODOS LOS INTERCEPTORES PERDIDOS | FLOTA DE APOYO PERDIDA | SIN BONIFICACIÓN DE CONVOY
+PROTECT THE CONVOY COMPLETE | %d OF %d SAVED | +%d	PROTEGE EL CONVOY COMPLETO | %d DE %d A SALVO | +%d
+REPAIR TENDER LAUNCHED | FIXING DAMAGED SHIPS	NAVE DE REPARACIÓN LANZADA | REPARANDO NAVES DAÑADAS
+REPAIR TENDER LOST | NO MORE REPAIRS THIS ROUND	NAVE DE REPARACIÓN PERDIDA | NO HAY MÁS REPARACIONES EN ESTA RONDA
+REPAIR TENDER RECOVERED	NAVE DE REPARACIÓN RECUPERADA
+INTERCEPTOR LOST IN DOGFIGHT	INTERCEPTOR PERDIDO EN COMBATE AÉREO
+ALL INTERCEPTORS LOST	TODOS LOS INTERCEPTORES PERDIDOS
+SUPPORT FLEET SAVED	FLOTA DE APOYO A SALVO
+%d OF %d SHIPS SAVED	%d DE %d NAVES A SALVO
+SET %d  |  REST %ds	SERIE %d  |  DESCANSO %ds
+BONUS SWEEP  |  %d LEFT	BARRIDO EXTRA  |  QUEDAN %d
+ATTACK DRONES LEFT %d  |  INTERCEPTORS %d	DRONES DE ATAQUE RESTANTES %d  |  INTERCEPTORES %d
+ATTACK DRONES LEFT %d  |  %ds	DRONES DE ATAQUE RESTANTES %d  |  %ds
+SET %d  |  ENEMY CARRIERS LEFT %d	SERIE %d  |  PORTANAVES ENEMIGOS RESTANTES %d
+NEXT  	SIGUE  
+SUPPORT SHIPS %d / %d	NAVES DE APOYO %d / %d
+SCORE MULTIPLIER  x%.2f	MULTIPLICADOR DE PUNTOS  x%.2f
+SUPPORT FLEET LOST  |  ATTACK DRONES DOWN %d OF %d	FLOTA DE APOYO PERDIDA  |  DRONES DE ATAQUE DERRIBADOS %d DE %d
+SUPPORT HULL %d%%  |  ATTACK DRONES DOWN %d OF %d	CASCO DE APOYO %d%%  |  DRONES DE ATAQUE DERRIBADOS %d DE %d
+CONVOY BONUS%s	BONIFICACIÓN DE CONVOY%s
+  |  FULL CONVOY	  |  CONVOY COMPLETO
+ENEMY KILLS +%d  |  NO CONVOY BONUS	ENEMIGOS DERRIBADOS +%d  |  SIN BONIFICACIÓN DE CONVOY
+NO CONVOY BONUS	SIN BONIFICACIÓN DE CONVOY
+BONUS SWEEP  %s	BARRIDO EXTRA  %s
+SYSTEMS BONUS  	BONIFICACIÓN DE SISTEMAS  
+WAVE %d CLEARED  +%d	OLEADA %d SUPERADA  +%d
+NO SYSTEMS BONUS	SIN BONIFICACIÓN DE SISTEMAS
+SET %d COMPLETE  |  SCORE x%.2f	SERIE %d COMPLETA  |  PUNTOS x%.2f
+NEXT  %s  IN %d	SIGUE  %s  EN %d
+NEXT  WAVE %d %s	SIGUE  OLEADA %d %s
+  IN %d	  EN %d
+INTERCEPTOR LOST TO ATTACK DRONE FIRE	INTERCEPTOR DERRIBADO POR FUEGO DE DRON DE ATAQUE
+BREACHER INBOUND | IT WILL LATCH ON A SUPPORT SHIP | INTERCEPTORS ENGAGE	BREACHER EN CAMINO | SE ADHERIRÁ A UNA NAVE DE APOYO | LOS INTERCEPTORES ATACAN
+BREACHER LATCHED ON A SUPPORT SHIP | HULL DRAINING | SEND INTERCEPTORS	BREACHER ADHERIDO A UNA NAVE DE APOYO | CASCO DRENÁNDOSE | ENVÍA INTERCEPTORES
+BREACHER DESTROYED | SUPPORT SHIP FREED	BREACHER DESTRUIDO | NAVE DE APOYO LIBERADA
+STEALTH INTERCEPTOR | PULSE BOMB AWAY	INTERCEPTOR FURTIVO | BOMBA DE PULSO LANZADA
+ | %d BREACHER%s SENT HOME	 | %d BREACHER%s ENVIADOS DE REGRESO
+PULSE BOMB EARNED | READY ON THE STEALTH WEAPON BUTTON	BOMBA DE PULSO GANADA | LISTA EN EL BOTÓN DE ARMA FURTIVA
+PULSE BOMB ALREADY HELD | ONLY 1 CAN BE CARRIED	YA TIENES UNA BOMBA DE PULSO | SOLO SE PUEDE LLEVAR 1
+PULSE BOMB FREEZE ENDED	TERMINÓ EL CONGELAMIENTO DE LA BOMBA DE PULSO
+Test finished. 1 button press seen.	Prueba terminada. Se detectó 1 pulsación.
+Test finished. %d button presses seen.	Prueba terminada. Se detectaron %d pulsaciones.
+   |   1 AUTO OPTION  -%d%%	   |   1 OPCIÓN AUTOMÁTICA  -%d%%
+   |   %d AUTO OPTIONS  -%d%%	   |   %d OPCIONES AUTOMÁTICAS  -%d%%
+PULSE BOMB | %s AND %s FROZEN FOR %d S	BOMBA DE PULSO | %s Y %s CONGELADOS POR %d S
+1 LARGE SHIP	1 NAVE GRANDE
+%d LARGE SHIPS	%d NAVES GRANDES
+1 FIGHTER	1 CAZA
+%d FIGHTERS	%d CAZAS
+GAME	JUEGO
+SYSTEM	SISTEMA
+ABOUT	ACERCA DE
+DIFFICULTY	DIFICULTAD
+Enemy toughness, attacks and speed	Fuerza, ataques y rapidez enemiga
+AUTO DEFENSE SHIELD	ESCUDO DEFENSIVO AUTO
+Fires by itself as missiles near the flak arc	Dispara solo cuando los misiles se acercan al arco antiaéreo
+OFF	NO
+ON	SÍ
+AUTO FIREWALL	FIREWALL AUTO
+Raised by itself when a Breacher starts hacking	Se activa solo cuando un Breacher empieza a hackear
+AUTO LAUNCH	LANZAMIENTO AUTO
+Fighters / nukes and carriers	Cazas / nucleares y portanaves
+INTERCEPTORS OFF	INTERCEPT.: NO
+GUNSHIPS OFF	CAÑONERAS: NO
+INTERCEPTORS ON	INTERCEPT.: SÍ
+GUNSHIPS ON	CAÑONERAS: SÍ
+Automatically launch Interceptors against enemy fighters	Lanza interceptores automáticamente contra los cazas enemigos
+Automatically launch Gunships against nukes and Enemy Carriers	Lanza cañoneras automáticamente contra las nucleares y los portanaves enemigos
+AUTO RAPID REPAIR	REPARACIÓN RÁPIDA AUTO
+Uses a repair charge by itself when the hull is at 50% or less	Usa una carga de reparación sola cuando el casco está al 50% o menos
+AUTO JUMP	SALTO AUTO
+Jumps by itself when the hull drops below 10% (usual JUMP cost)	Salta solo cuando el casco baja del 10% (costo normal del SALTO)
+EFFECTS VOLUME	VOLUMEN DE EFECTOS
+Alerts, weapons and battle sounds	Alertas, armas y sonidos de batalla
+MUTE	SILENCIAR
+MUTED	SILENCIADO
+RADAR VOLUME	VOLUMEN DEL RADAR
+Background radar sweep	Barrido del radar de fondo
+SCREEN EFFECTS	EFECTOS DE PANTALLA
+Screen scramble when a nuke hits or the ship is destroyed	Interferencia al impactar una nuclear o al destruirse la nave
+OFF: no screen scramble or flicker. The red SYSTEMS OFFLINE screen still shows.	NO: sin interferencia ni parpadeo. La pantalla roja de SISTEMAS FUERA DE LÍNEA sigue apareciendo.
+FRAME RATE	FOTOGRAMAS
+SMOOTH matches the screen, but uses more power	FLUIDO se ajusta a la pantalla, pero usa más energía
+STANDARD	ESTÁNDAR
+SMOOTH	FLUIDO
+STANDARD: at most 60 frames a second, for quieter fans and longer battery life. SMOOTH: matches the screen's refresh rate, for example 144 on a 144 Hz screen.	ESTÁNDAR: hasta 60 fotogramas por segundo, para ventiladores más silenciosos y más batería. FLUIDO: usa la frecuencia de la pantalla, por ejemplo 144 en una pantalla de 144 Hz.
+See and change what each controller button does	Ver y cambiar la función de cada botón del control
+OPEN	ABRIR
+Controller buttons: see and change what each button does	Botones del control: ver y cambiar la función de cada botón
+REMEMBER SETTINGS	RECORDAR AJUSTES
+OFF: next start uses NORMAL, autos off	NO: el próximo inicio usa NORMAL, sin automáticos
+Put every setting back to its default (press twice to confirm). High scores are not affected.	Devuelve cada ajuste a su valor predeterminado (presiona dos veces para confirmar). Las puntuaciones y el idioma no cambian.
+LANGUAGE	IDIOMA
+AUTOMATIC	AUTOMÁTICO
+AUTOMATIC follows this computer	AUTOMÁTICO sigue a esta computadora
+Use the computer's language: Spanish if it is set to Spanish, English otherwise	Usa el idioma de la computadora: español si está en español, inglés en otro caso
+STELLAR DEFENSE CONSOLE	STELLAR DEFENSE CONSOLE
+VERSION	VERSIÓN
+VERSION %s	VERSIÓN %s
+GO BACK	VOLVER ATRÁS
+Swap back to the version kept from before the last update (asks first)	Vuelve a la versión guardada de antes de la última actualización (pregunta primero)
+Asks the GitHub releases page for a newer version	Consulta la página de versiones de GitHub por una versión más nueva
+CHECK NOW	BUSCAR AHORA
+Look for a newer version on the GitHub releases page now	Busca ahora una versión más nueva en la página de versiones de GitHub
+CHECK AT STARTUP	BUSCAR AL INICIAR
+Looks quietly each time the game starts	Busca en silencio cada vez que inicia el juego
+ON: look for a newer version each time the game starts (only offers it; nothing changes without UPDATE NOW)	SÍ: busca una versión más nueva cada vez que inicia el juego (solo la ofrece; nada cambia sin ACTUALIZAR AHORA)
+WHAT'S NEW	NOVEDADES
+WHAT'S NEW IN %s	NOVEDADES DE %s
+LINKS	ENLACES
+Project page and the folder with settings, scores and logs	Página del proyecto y carpeta de datos y registros
+GITHUB PAGE	PÁGINA GITHUB
+Open the project's GitHub page in the browser	Abre la página del proyecto en GitHub en el navegador
+DATA FOLDER	CARPETA DATOS
+Open the app data folder (settings, high scores and session logs)	Abre la carpeta de datos del juego (ajustes, puntuaciones y registros de sesión)
+QUIT	SALIR
+Close Stellar Defense Console (press twice to confirm)	Cierra Stellar Defense Console (presiona dos veces para confirmar)
+NEW BATTLE	NUEVA BATALLA
+RELEASED %s	PUBLICADA %s
+CHECKING	BUSCANDO
+to version %s	a la versión %s
+CONFIRM QUIT	CONFIRMAR SALIDA
+%s STARTS WITH THE NEXT BATTLE	%s EMPIEZA CON LA PRÓXIMA BATALLA
+%s x%.2f	%s x%.2f
+STEALTH WEAPON	ARMA FURTIVA
+LATER	MÁS TARDE
+SKIP THIS VERSION	OMITIR ESTA VERSIÓN
+UPDATE NOW	ACTUALIZAR AHORA
+OK	ACEPTAR
+NEW VERSION AVAILABLE	NUEVA VERSIÓN DISPONIBLE
+%s for %s	%s para %s
+released %s	publicada %s
+You have %s	Tienes %s
+new in	novedades de
+today at 	hoy a las 
+on %04d-%02d-%02d at %s	el %04d-%02d-%02d a las %s
+UPDATE NOW downloads the new version, checks it, swaps it in and reopens the game. Settings and high scores are kept.	ACTUALIZAR AHORA descarga la nueva versión, la revisa, la instala y vuelve a abrir el juego. Se conservan los ajustes y las puntuaciones.
+Finish or end the battle first. UPDATE NOW works when the battle is over (Game Over screen).	Termina la batalla primero. ACTUALIZAR AHORA funciona cuando la batalla terminó (pantalla de Fin del juego).
+UPDATING TO %s	ACTUALIZANDO A %s
+STARTING THE DOWNLOAD	INICIANDO LA DESCARGA
+Next: check the download, swap in %s, reopen the game	Después: revisar la descarga, instalar %s y volver a abrir el juego
+DOWNLOADING  %.1f OF %.1f MB	DESCARGANDO  %.1f DE %.1f MB
+DOWNLOADING  %.1f MB	DESCARGANDO  %.1f MB
+DOWNLOADING	DESCARGANDO
+CHECKING THE DOWNLOAD	REVISANDO LA DESCARGA
+Next: swap in %s, reopen the game	Después: instalar %s y volver a abrir el juego
+UNPACKING	DESCOMPRIMIENDO
+STARTING %s	INICIANDO %s
+This copy closes once the new one has started.	Esta copia se cierra cuando la nueva haya iniciado.
+GO BACK TO VERSION %s?	¿VOLVER A LA VERSIÓN %s?
+The game will close and reopen as version %s. Settings and high scores are kept.	El juego se cerrará y se abrirá de nuevo como la versión %s. Se conservan los ajustes y las puntuaciones.
+Not checked yet.	Aún no se ha buscado.
+Last checked %s.  %s	Última búsqueda %s.  %s
+Up to date.	Actualizado.
+Version %s is available.	La versión %s está disponible.
+Updated from %s %s.	Actualizado desde %s %s.
+Went back from %s %s.	Se volvió desde %s %s.
+UPDATE CANCELLED	ACTUALIZACIÓN CANCELADA
+DOWNLOAD DID NOT FINISH	LA DESCARGA NO TERMINÓ
+The download stopped and could not be resumed. Nothing was changed. Check the internet connection and try again.	La descarga se detuvo y no se pudo reanudar. No se cambió nada. Revisa la conexión a internet e inténtalo otra vez.
+DOWNLOAD DID NOT CHECK OUT	LA DESCARGA NO PASÓ LA REVISIÓN
+The downloaded file did not match the checksum list, so it was not used. Nothing was changed.	El archivo descargado no coincidió con la lista de sumas de verificación, así que no se usó. No se cambió nada.
+UPDATE COULD NOT BE UNPACKED	NO SE PUDO DESCOMPRIMIR LA ACTUALIZACIÓN
+The downloaded file could not be unpacked. Nothing was changed.	No se pudo descomprimir el archivo descargado. No se cambió nada.
+GAME FILE COULD NOT BE REPLACED	NO SE PUDO REEMPLAZAR EL ARCHIVO DEL JUEGO
+The game file could not be swapped. The current version was kept and nothing else was changed.	No se pudo reemplazar el archivo del juego. Se conservó la versión actual y no se cambió nada más.
+NEW VERSION DID NOT START	LA NUEVA VERSIÓN NO INICIÓ
+Version %s did not start, so version %s was put back. Nothing else was changed.	La versión %s no inició, así que se restauró la versión %s. No se cambió nada más.
+MOVE THE GAME FIRST	MUEVE EL JUEGO PRIMERO
+Move Stellar Defense Console to your Applications folder, open it from there and update again. Nothing was changed.	Mueve Stellar Defense Console a tu carpeta Aplicaciones, ábrelo desde ahí y actualiza otra vez. No se cambió nada.
+PERMISSION NOT GIVEN	NO SE DIO PERMISO
+The game's folder is protected and permission to change it was not given. Nothing was changed.	La carpeta del juego está protegida y no se dio permiso para cambiarla. No se cambió nada.
+FOLDER IS PROTECTED	LA CARPETA ESTÁ PROTEGIDA
+This folder is protected. Move the game to a folder you own, or update it manually. Nothing was changed.	Esta carpeta está protegida. Mueve el juego a una carpeta tuya o actualízalo a mano. No se cambió nada.
+NO EARLIER VERSION KEPT	NO HAY UNA VERSIÓN ANTERIOR GUARDADA
+There is no earlier version to go back to.	No hay una versión anterior a la que volver.
+UPDATES COME FROM STEAM	LAS ACTUALIZACIONES LLEGAN POR STEAM
+NOT IN THE EDITOR	NO EN EL EDITOR
+Updates work only in an exported game.	Las actualizaciones solo funcionan en un juego exportado.
+UPDATE DID NOT RUN	LA ACTUALIZACIÓN NO SE EJECUTÓ
+Spanish language (Latin American)	Idioma español (latinoamericano)
+The game follows the computer's language	El juego sigue el idioma de la computadora
+Change it in Settings, SYSTEM, LANGUAGE	Cámbialo en Ajustes, SISTEMA, IDIOMA
+ATTACK DRONES DESTROYED  %d\nBREACHERS DESTROYED  %d\nMISSILES DESTROYED  %d\nNUKES DESTROYED  %d\nENEMY CARRIERS DESTROYED  %d\nSIEGE SHIPS DESTROYED  %d\nINTERCEPTORS LOST  %d\nGUNSHIPS LOST  %d\nSTEALTH INTERCEPTORS LOST  %d	DRONES DESTRUIDOS  %d\nBREACHERS DESTRUIDOS  %d\nMISILES DESTRUIDOS  %d\nNUCLEARES DESTRUIDAS  %d\nPORTANAVES DESTRUIDOS  %d\nNAVES DE ASEDIO DESTRUIDAS  %d\nINTERCEPTORES PERDIDOS  %d\nCAÑONERAS PERDIDAS  %d\nFURTIVOS PERDIDOS  %d
+Escape for %d points: %d or %d%% of the score, whichever is bigger (score cannot go below zero). Free between waves. Damage and remaining defense reserve are retained.	Escapa por %d puntos: %d o el %d%% de la puntuación, lo que sea mayor (la puntuación no baja de cero). Gratis entre oleadas. Se conservan el daño y la reserva de defensa restante.
+Restore up to %d%% of maximum hull over %.1f seconds per charge. Bonus charges at %d, %d and %d earned points, then every %d more; JUMP penalties do not reduce progress. At most %d charges are held; at the limit, earning starts again when %d is left.	Restaura hasta el %d%% del casco máximo en %.1f segundos por carga. Cargas extra a los %d, %d y %d puntos ganados, y luego cada %d más; las penalizaciones del SALTO no reducen el avance. Se guardan como máximo %d cargas; en el límite, se vuelven a ganar cuando queda %d.
+NUKE INBOUND	NUCLEAR EN CAMINO
+NUKES INBOUND	NUCLEARES EN CAMINO
+MISSILE INBOUND	MISIL EN CAMINO
+MISSILES INBOUND	MISILES EN CAMINO
+BREACHER INBOUND	BREACHER EN CAMINO
+BREACHERS INBOUND	BREACHERS EN CAMINO
+SOON	PRONTO
+LATCHED	ACOPLADO
+INBOUND	EN CAMINO
+DOWN	DERRIBADO
+ON 	EN 
+M3 RED DWARF	ENANA ROJA M3
+K2 ORANGE DWARF	ENANA NARANJA K2
+G5 YELLOW STAR	ESTRELLA AMARILLA G5
+F8 WHITE STAR	ESTRELLA BLANCA F8
+BINARY K/M PAIR	PAR BINARIO K/M
+WHITE DWARF	ENANA BLANCA
+BROWN DWARF	ENANA MARRÓN
+B9 BLUE GIANT	GIGANTE AZUL B9
+GAS GIANT	GIGANTE GASEOSO
+ICE GIANT	GIGANTE HELADO
+ROCKY WORLD	MUNDO ROCOSO
+ASTEROID BELT	ASTEROIDES
+OCEAN WORLD	MUNDO OCEÁNICO
+DEAD MOON	LUNA MUERTA
+HELIUM-3 FIELD	CAMPO DE HELIO-3
+NEBULA EDGE	BORDE DE NEBULOSA
+Quit	Salir
+Retry	Reintentar
+No controller found. Turn the controller on, then pair it in the computer's Bluetooth settings, plug it in with a USB cable, or use an Xbox Wireless Adapter. This line updates by itself within a second.	No se encontró ningún control. Enciende el control y emparéjalo en los ajustes de Bluetooth de la computadora, conéctalo con un cable USB o usa un adaptador inalámbrico de Xbox. Este texto se actualiza solo en un segundo.

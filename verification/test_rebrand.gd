@@ -14,7 +14,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	check(ProjectSettings.get_setting("application/config/name") == "Stellar Defense Console", "Original working title")
-	check(ProjectSettings.get_setting("application/config/version") == "1.1.2", "Pre-release version")
+	check(ProjectSettings.get_setting("application/config/version") == "1.2.0", "Pre-release version")
 	check(OS.get_user_data_dir().ends_with("Stellar Defense Console"), "Independent save directory")
 	check(not DirAccess.dir_exists_absolute("res://references"), "No reference directory")
 	var console: Control = load("res://scenes/RadarConsole.tscn").instantiate()
@@ -26,7 +26,7 @@ func _run() -> void:
 	c.auto_spawn = false
 	root.add_child(console)
 	await process_frame
-	check(console.version_text() == "STELLAR DEFENSE CONSOLE 1.1.2", "Product name in settings")
+	check(console.version_text() == "STELLAR DEFENSE CONSOLE 1.2.0", "Product name in settings")
 	# 1.1.1: GITHUB PAGE (ABOUT tab) opens the game's own public page, nothing older.
 	check(console.github_url == "https://github.com/S8619G/Stellar-Defense-Console" and not console.settings_panel.github_button.disabled, "GITHUB PAGE opens the game's own public page")
 	check(console.get_node("TopChrome").text == "RADAR", "Simple RADAR display label")
