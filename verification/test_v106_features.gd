@@ -109,14 +109,14 @@ func _run() -> void:
 	clean()
 
 	# --- Full build naming ---
-	check(ProjectSettings.get_setting("application/config/version") == "1.2.0", "Project version is 1.06")
+	check(ProjectSettings.get_setting("application/config/version") == "1.2.1", "Project version is 1.06")
 	check(not console.test_build, "Test Build is off by default (full build)")
-	check(console.version_text() == "STELLAR DEFENSE CONSOLE 1.2.0", "Version text reads STELLAR DEFENSE CONSOLE 1.06 (no TEST)")
+	check(console.version_text() == "STELLAR DEFENSE CONSOLE 1.2.1", "Version text reads STELLAR DEFENSE CONSOLE 1.06 (no TEST)")
 	var presets := ConfigFile.new()
 	presets.load("res://export_presets.cfg")
 	check(String(presets.get_value("preset.0", "export_path", "")).ends_with("Stellar_Defense_Console_Windows_x64.exe")
-		and String(presets.get_value("preset.1", "export_path", "")).ends_with("Stellar_Defense_Console_1.2.0_Mac.zip")
-		and presets.get_value("preset.1.options", "application/version", "") == "1.2.0", "Export presets name 1.06 files (no Test)")
+		and String(presets.get_value("preset.1", "export_path", "")).ends_with("Stellar_Defense_Console_1.2.1_Mac.zip")
+		and presets.get_value("preset.1.options", "application/version", "") == "1.2.1", "Export presets name 1.06 files (no Test)")
 
 	# --- Hover tooltips off by default ---
 	await frames(2)
@@ -157,7 +157,7 @@ func _run() -> void:
 	check(panel.PANEL_SIZE == Vector2(860, 800), "Panel is 860 x 800 with tabs (1.1.1 Settings redesign)")
 	panel.show_tab(2)
 	await frames(1)
-	check(panel.about_version.text == "VERSION 1.2.0" and panel.about_name.text == "STELLAR DEFENSE CONSOLE", "ABOUT tab shows STELLAR DEFENSE CONSOLE, VERSION 1.2.0")
+	check(panel.about_version.text == "VERSION 1.2.1" and panel.about_name.text == "STELLAR DEFENSE CONSOLE", "ABOUT tab shows STELLAR DEFENSE CONSOLE, VERSION 1.2.1")
 	var opens: int = console.log_folder_opens
 	panel.data_button.pressed.emit()
 	check(console.log_folder_opens == opens + 1, "DATA FOLDER opens the log folder (dry run in tests)")

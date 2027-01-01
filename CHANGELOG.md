@@ -1,5 +1,30 @@
 # Stellar Defense Console changelog
 
+## 1.2.1
+
+### Gunships passing each other
+
+- When one Gunship going out passes one coming back, each keeps its own icon and label and keeps moving. Before, the two were briefly shown as one GUNSHIPS x2 icon that seemed to stop for about 2.5 seconds.
+- Gunships flying together toward the same target still show as GUNSHIPS x2 or x3.
+- As two Gunships cross, their two GUNSHIP labels can overlap for a moment.
+
+### Spanish
+
+- Every alert and message now shows in Spanish when the game is in Spanish. Before, some joined or wrapped lines stayed in English: the hacking alert box, BREACHER APPROACHING, MISSILE HIT and COMPUTER HACK messages, the missile bonus lines, the wave trait and description lines, the SYSTEMS BONUS line and the between-waves box.
+- The box shown during a computer hack reads INTRUSIÓN / DETECTADA (before: INTRUSIÓN / DETECCIÓN).
+- The missile bonus message reads MISIL RÁPIDO GANADO or MISIL DOBLE GANADO.
+
+### Shorter radar labels
+
+- Enemy Carrier radar labels: PORTANAVES 100% in Spanish (before: PORTANAVES ENEMIGO 100%). In English ENEMY CARRIER 100% is one text size smaller. Carriers close together no longer have overlapping labels.
+- Attack Drone radar labels: DRON in Spanish and DRONE in English. The full name stays in the score list, the counters and the target values.
+- A Breacher draining the hull is labelled DRENAJE in Spanish.
+- Spanish right panel: SERIE 1 | PORTANAVES: 2 during an assault, and DRONES: 4 | INTERCEPTORES: 2 during Protect the fleet. The English right panel is unchanged.
+
+### Unchanged
+
+- Battles, scores, waves and settings work the same as in 1.2.0.
+
 ## 1.2.0
 
 ### Spanish

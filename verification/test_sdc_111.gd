@@ -224,6 +224,8 @@ func console_checks() -> void:
 	root.add_child(console)
 	await frames(3)
 	var u: Node = console.updater
+	# 1.2.1: the stand-in offers 1.2.1, this game's own version, so the check pretends to be 1.2.0.
+	u.running_version = "1.2.0"
 	u.work_dir = tmp.path_join("console/updates")
 	u.backup_dir = tmp.path_join("console/backup")
 	u.state_file = tmp.path_join("console/updates/update_state.cfg")
@@ -258,8 +260,8 @@ func console_checks() -> void:
 	check(p.tab_index == 2, "Controller LB: previous tab (wraps to ABOUT)")
 	p.show_tab(2)
 	await frames(1)
-	check(p.about_version.text == "VERSION 1.2.0" and p.about_build.text.begins_with("LINUX X86_64") and p.about_build.text.contains("RELEASED " + str(ProjectSettings.get_setting("application/config/release_date", ""))), "ABOUT shows version, build type and release date")
-	check(p.news_head.text == "WHAT'S NEW IN 1.2.0" and p.news_lines[0].visible and not p.news_lines[0].text.contains("!"), "ABOUT shows WHAT'S NEW IN 1.2.0")
+	check(p.about_version.text == "VERSION 1.2.1" and p.about_build.text.begins_with("LINUX X86_64") and p.about_build.text.contains("RELEASED " + str(ProjectSettings.get_setting("application/config/release_date", ""))), "ABOUT shows version, build type and release date")
+	check(p.news_head.text == "WHAT'S NEW IN 1.2.1" and p.news_lines[0].visible and not p.news_lines[0].text.contains("!"), "ABOUT shows WHAT'S NEW IN 1.2.1")
 	check(not p.go_back_button.visible, "GO BACK hidden while no earlier version is kept")
 	check(p.startup_button.text == "ON" and console.updater.check_at_startup(), "CHECK AT STARTUP is on at first")
 	p.startup_button.button_pressed = false
@@ -356,7 +358,7 @@ func network_checks() -> void:
 			break
 		await wait(0.1)
 	check(got.size() == 1 and got[0].ok and got[0].newer and got[0].version == "1.2.1" and got[0].asset_name == UpdateCore.asset_name("1.2.1", "Linux"), "Check finds 1.2.1 on the stand-in")
-	check(server_log().contains("ua=StellarDefenseConsole/1.2.0"), "The check names the game (User-Agent)")
+	check(server_log().contains("ua=StellarDefenseConsole/1.2.1"), "The check names the game (User-Agent)")
 	var rel: Dictionary = got[0]
 	# Slow answer: gives up at the time limit.
 	got.clear()
@@ -476,6 +478,9 @@ func startup_console(name: String) -> Control:
 	k.get_node("CenterContainer/Dome/Contacts").auto_spawn = false
 	root.add_child(k)
 	var u: Node = k.updater
+	# 1.2.1: the stand-in GitHub offers 1.2.1, which is now this game's own version, so
+	# these start-up checks pretend the game is still 1.2.0 (the User-Agent keeps 1.2.1).
+	u.running_version = "1.2.0"
 	u.work_dir = tmp.path_join(name + "/updates")
 	u.backup_dir = tmp.path_join(name + "/backup")
 	u.state_file = tmp.path_join(name + "/updates/update_state.cfg")
@@ -625,5 +630,5 @@ func naming_checks() -> void:
 	check(names.get("Windows Desktop", "") == "Stellar_Defense_Console_Windows_x64.exe", "Windows x64 game file: Stellar_Defense_Console_Windows_x64.exe (no version)")
 	check(names.get("Windows Desktop ARM64", "") == "Stellar_Defense_Console_Windows_arm64.exe", "Windows ARM64 game file: Stellar_Defense_Console_Windows_arm64.exe (no version)")
 	check(names.get("Linux x86_64", "") == "Stellar_Defense_Console_Linux.x86_64", "Linux game file: Stellar_Defense_Console_Linux.x86_64 (no version)")
-	check(names.get("macOS", "") == "Stellar_Defense_Console_1.2.0_Mac.zip", "Mac download keeps the version; the app inside is Stellar Defense Console.app")
+	check(names.get("macOS", "") == "Stellar_Defense_Console_1.2.1_Mac.zip", "Mac download keeps the version; the app inside is Stellar Defense Console.app")
 	check(UpdateCore.asset_name("1.2.1", "Windows_arm64") == "Stellar_Defense_Console_1.2.1_Windows_arm64.exe.zip", "Download names on GitHub still carry the version")

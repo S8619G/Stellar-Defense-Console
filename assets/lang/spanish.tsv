@@ -97,7 +97,7 @@ NEAREST  %s  %.1f AU	CERCA  %s  %.1f UA
 DEEP SPACE	ESPACIO PROFUNDO
 NAV DATA  |  JUMP %d	NAVEGACIÓN  |  SALTO %d
 INTRUSION	INTRUSIÓN
-DETECTION	DETECCIÓN
+DETECTION	DETECTADA
 LAUNCH INTERCEPTORS	LANZAR INTERCEPTORES
 LAUNCH GUNSHIP	LANZAR CAÑONERA
 FIREWALL	FIREWALL
@@ -278,7 +278,7 @@ SPEED	VELOCIDAD
 AUTO SHIELD	ESCUDO AUTO
 RAPID FIRE	FUEGO RÁPIDO
 STEALTH	FURTIVO
-%s MISSILE EARNED | PICK YOUR BONUS AFTER THIS ROUND	%s GANADO | ELIGE TU BONIFICACIÓN DESPUÉS DE ESTA RONDA
+%s MISSILE EARNED | PICK YOUR BONUS AFTER THIS ROUND	MISIL %s GANADO | ELIGE TU BONIFICACIÓN DESPUÉS DE ESTA RONDA
 DEFEND THE AEGIS | LAUNCH INTERCEPTORS WHEN ATTACK DRONES APPEAR	DEFIENDE LA AEGIS | LANZA INTERCEPTORES CUANDO APAREZCAN DRONES DE ATAQUE
 DEFEND THE AEGIS | INTERCEPTORS ENGAGE ATTACK DRONES AND MISSILES	DEFIENDE LA AEGIS | LOS INTERCEPTORES ATACAN DRONES DE ATAQUE Y MISILES
 INTERCEPTOR LOST ON RETURN | ATTACK DRONES HUNTING RETURNING FLIGHTS	INTERCEPTOR PERDIDO AL REGRESAR | LOS DRONES DE ATAQUE CAZAN A LOS VUELOS QUE REGRESAN
@@ -429,9 +429,9 @@ SUPPORT FLEET SAVED	FLOTA DE APOYO A SALVO
 %d OF %d SHIPS SAVED	%d DE %d NAVES A SALVO
 SET %d  |  REST %ds	SERIE %d  |  DESCANSO %ds
 BONUS SWEEP  |  %d LEFT	BARRIDO EXTRA  |  QUEDAN %d
-ATTACK DRONES LEFT %d  |  INTERCEPTORS %d	DRONES DE ATAQUE RESTANTES %d  |  INTERCEPTORES %d
-ATTACK DRONES LEFT %d  |  %ds	DRONES DE ATAQUE RESTANTES %d  |  %ds
-SET %d  |  ENEMY CARRIERS LEFT %d	SERIE %d  |  PORTANAVES ENEMIGOS RESTANTES %d
+ATTACK DRONES LEFT %d  |  INTERCEPTORS %d	DRONES: %d  |  INTERCEPTORES: %d
+ATTACK DRONES LEFT %d  |  %ds	DRONES: %d  |  %ds
+SET %d  |  ENEMY CARRIERS LEFT %d	SERIE %d  |  PORTANAVES: %d
 NEXT  	SIGUE  
 SUPPORT SHIPS %d / %d	NAVES DE APOYO %d / %d
 SCORE MULTIPLIER  x%.2f	MULTIPLICADOR DE PUNTOS  x%.2f
@@ -634,3 +634,15 @@ NEBULA EDGE	BORDE DE NEBULOSA
 Quit	Salir
 Retry	Reintentar
 No controller found. Turn the controller on, then pair it in the computer's Bluetooth settings, plug it in with a USB cable, or use an Xbox Wireless Adapter. This line updates by itself within a second.	No se encontró ningún control. Enciende el control y emparéjalo en los ajustes de Bluetooth de la computadora, conéctalo con un cable USB o usa un adaptador inalámbrico de Xbox. Este texto se actualiza solo en un segundo.
+# 1.2.1: the two missile bonus names on their own (filled into "%s MISSILE EARNED").
+RAPID	RÁPIDO
+DOUBLE	DOBLE
+# 1.2.1: shorter radar labels. "@radar:" marks a phrase used only for a radar label;
+# the same English elsewhere keeps its full Spanish.
+@radar:ENEMY CARRIER %d%%	PORTANAVES %d%%
+@radar:HULL DRAIN	DRENAJE
+DRONE	DRON
+# 1.2.1: What's new on the ABOUT tab.
+Gunships passing each other no longer seem to pause	Las cañoneras que se cruzan ya no parecen detenerse
+Every alert and message now shows in Spanish	Todas las alertas y mensajes ahora se muestran en español
+Shorter radar labels; Enemy Carrier labels no longer overlap	Etiquetas de radar más cortas; las de los portanaves ya no se superponen

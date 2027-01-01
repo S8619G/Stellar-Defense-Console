@@ -36,9 +36,9 @@ const Updater = preload("res://scripts/Updater.gd")
 const UpdatePopup = preload("res://scripts/UpdatePopup.gd")
 ## What's new in this version (ABOUT tab). Short, plain lines.
 const WHATS_NEW: Array[String] = [
-	"Spanish language (Latin American)",
-	"The game follows the computer's language",
-	"Change it in Settings, SYSTEM, LANGUAGE",
+	"Gunships passing each other no longer seem to pause",
+	"Every alert and message now shows in Spanish",
+	"Shorter radar labels; Enemy Carrier labels no longer overlap",
 ]
 
 @export_group("Audio Mix")

@@ -1976,7 +1976,7 @@ func apply_damage(amount: float, missile_impact: bool = true) -> void:
 	repair_delay_remaining = repair_delay_seconds
 	repair_elapsed = 0.0
 	ship_damaged.emit(amount, hull)
-	_set_status(("MISSILE HIT" if missile_impact else "COMPUTER HACK: HULL DRAIN") + tr(" | HULL %d / %d") % [ceili(hull), ceili(max_hull)], 3.0)
+	_set_status(tr("MISSILE HIT" if missile_impact else "COMPUTER HACK: HULL DRAIN") + tr(" | HULL %d / %d") % [ceili(hull), ceili(max_hull)], 3.0)
 	if is_defeated():
 		pending.clear()
 		arrival_player.stop()
@@ -2717,7 +2717,8 @@ func contact_tag(contact: Dictionary) -> String:
 	elif contact.kind == "unknown":
 		text = "IDENTIFYING"
 	elif contact.kind == "carrier":
-		text = tr("ENEMY CARRIER %d%%") % ceili(100.0 * contact.hits_remaining / contact.max_hits)
+		# 1.2.1: Spanish radar label PORTANAVES (the full name is kept everywhere else).
+		text = tr("ENEMY CARRIER %d%%", "radar") % ceili(100.0 * contact.hits_remaining / contact.max_hits)
 	elif contact.kind == "siege_ship":
 		text = tr("SIEGE SHIP %d%%") % ceili(100.0 * contact.hits_remaining / contact.max_hits)
 	elif contact.kind == "nuke":
@@ -2725,21 +2726,22 @@ func contact_tag(contact: Dictionary) -> String:
 		if contact.has("nuke_hits") and contact.nuke_hits < contact.nuke_max_hits:
 			text += " %d%%" % ceili(100.0 * contact.nuke_hits / contact.nuke_max_hits)
 	elif contact.kind == "convoy_breacher":
-		text = "HULL DRAIN" if contact.get("breach_state", "") == "latched" else "BREACHER"
+		text = tr("HULL DRAIN", "radar") if contact.get("breach_state", "") == "latched" else "BREACHER"
 	elif contact.kind == "breacher":
 		text = "BREACHER"
 		if contact.phase == "hacking":
 			text = tr("HACKING %ds") % ceili(contact.hack_remaining)
 		elif contact.phase == "draining":
-			text = "HULL DRAIN"
+			# 1.2.1: Spanish radar label DRENAJE.
+			text = tr("HULL DRAIN", "radar")
 		elif contact.phase == "emp":
 			text = "EMP OVERLOAD"
 	elif contact.kind in ["interceptor", "drone", "gunship"] and not show_full_tags:
-		text = public_craft_name(contact)
+		text = radar_craft_name(contact)
 	elif contact.kind in ["missile", "own_missile", "gunship_missile"] and not show_full_tags:
 		text = ""
 	elif contact.kind in ["interceptor", "drone", "gunship"]:
-		text = public_craft_name(contact) + " " + contact.id
+		text = radar_craft_name(contact) + " " + contact.id
 		if contact.get("phase", "") == "return":
 			text += " RTB"
 		# Damaged Interceptors and Gunships show their remaining strength.
@@ -2750,6 +2752,12 @@ func contact_tag(contact: Dictionary) -> String:
 	elif contact.kind == "stealth_interceptor":
 		text = "STEALTH"
 	return text
+
+## 1.2.1: the name on a radar label: Attack Drones show DRONE (Spanish DRON) to save room.
+func radar_craft_name(contact: Dictionary) -> String:
+	if contact.kind == "drone":
+		return "DRONE"
+	return public_craft_name(contact)
 
 func public_craft_name(contact: Dictionary) -> String:
 	if is_tender(contact):
@@ -2763,10 +2771,14 @@ func contact_font_size(kind: String) -> int:
 	var result := label_font_size + (2 if kind in ["carrier", "siege_ship", "unknown"] else 0)
 	if kind in ["carrier", "siege_ship", "unknown"]:
 		# Fit the longer original names in the unchanged capital-label footprint.
-		var text := (tr("SIEGE SHIP %d%%") if kind == "siege_ship" else tr("ENEMY CARRIER %d%%")) % 100
+		var text := (tr("SIEGE SHIP %d%%") if kind == "siege_ship" else tr("ENEMY CARRIER %d%%", "radar" if kind == "carrier" else "")) % 100
 		var legacy_key := LegacyNames.footprint_text(kind)
 		var room := ThemeDB.fallback_font.get_string_size(legacy_key + " 100%", HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size + 2).x
 		while result > 14 and ThemeDB.fallback_font.get_string_size(tr(text), HORIZONTAL_ALIGNMENT_LEFT, -1, result).x > room:
+			result -= 1
+		# 1.2.1: English ENEMY CARRIER is one size smaller, so two carriers' labels
+		# do not touch (Spanish uses the shorter PORTANAVES instead).
+		if kind == "carrier" and not TranslationServer.get_locale().begins_with("es"):
 			result -= 1
 	return result
 
@@ -3396,6 +3408,7 @@ func _gunship_target(gunship: Dictionary, removed: Array[String]) -> Dictionary:
 	return chosen
 
 func _update_gunships(delta: float) -> void:
+	_mark_gunships_apart()
 	_update_tender_return(delta)
 	var removed: Array[String] = []
 	for gunship in contacts.duplicate():
@@ -3540,12 +3553,49 @@ func gunship_display_group(gunship: Dictionary) -> Array:
 		for other in contacts:
 			if other.kind != "gunship" or is_tender(other) or other.id in ids:
 				continue
-			if other.position.distance_to(group[index].position) < gunship_group_join_distance:
+			if other.position.distance_to(group[index].position) < gunship_group_join_distance and gunships_fly_together(other, group[index]):
 				group.append(other)
 				ids.append(other.id)
 		index += 1
 	group.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a.id) < String(b.id))
 	return group
+
+## Pairs drawn as separate icons until this battle time (see _mark_gunships_apart).
+var gunships_apart_until := {}
+
+## True when two Gunships may share one icon.
+func gunships_fly_together(a: Dictionary, b: Dictionary) -> bool:
+	if float(gunships_apart_until.get(_gunship_pair(a, b), -1.0)) > battle_time:
+		return false
+	return _gunships_same_way(a, b)
+
+func _gunship_pair(a: Dictionary, b: Dictionary) -> String:
+	return a.id + "|" + b.id if a.id < b.id else b.id + "|" + a.id
+
+## Gunships that were apart or going different ways stay separate icons for one more second.
+func _mark_gunships_apart() -> void:
+	var ships: Array = []
+	for contact in contacts:
+		if contact.kind == "gunship" and not is_tender(contact):
+			ships.append(contact)
+	var marks := {}
+	for i in range(ships.size()):
+		for j in range(i + 1, ships.size()):
+			var key := _gunship_pair(ships[i], ships[j])
+			var until := float(gunships_apart_until.get(key, -1.0))
+			if ships[i].position.distance_to(ships[j].position) >= gunship_group_join_distance or not _gunships_same_way(ships[i], ships[j]):
+				marks[key] = battle_time + 1.0
+			elif until > battle_time and until <= battle_time + 1.0:
+				marks[key] = until
+	gunships_apart_until = marks
+
+## Going the same way: not one returning while the other is out, and not heading in opposite directions.
+func _gunships_same_way(a: Dictionary, b: Dictionary) -> bool:
+	if (a.get("phase", "") == "return") != (b.get("phase", "") == "return"):
+		return false
+	var va: Vector3 = a.get("velocity", Vector3.ZERO)
+	var vb: Vector3 = b.get("velocity", Vector3.ZERO)
+	return va.length() < 0.02 or vb.length() < 0.02 or va.dot(vb) >= 0.0
 
 func _draw_gunship_group(members: Array, font: Font) -> void:
 	var centre := Vector3.ZERO
@@ -3763,7 +3813,7 @@ func _offer_missile_bonus(current: String, set_offer: bool) -> void:
 		# Mid-fight: keep the current bonus and ask once the round is over.
 		missile_bonus_offer_waiting = true
 		missile_bonus_waits += 1
-		var line := (missile_bonus_wait_line % other) if missile_bonus_wait_line.contains("%s") else missile_bonus_wait_line
+		var line := (tr(missile_bonus_wait_line) % tr(other)) if missile_bonus_wait_line.contains("%s") else tr(missile_bonus_wait_line)
 		_set_status(line, 4.0)
 		call_deferred("_set_status", line, 4.0)
 		battle_event.emit("missile bonus pick held for the end of the round | has %s, earned %s" % [current, other])
@@ -4482,23 +4532,23 @@ func hacking_warning() -> String:
 	if state == "":
 		return ""
 	if state == "approach":
-		return "BREACHER APPROACHING\nPREPARE FIREWALL DEFENSE"
+		return tr("BREACHER APPROACHING\nPREPARE FIREWALL DEFENSE")
 	var lines: Array[String] = []
 	var active := active_hackers()
 	if active > 0:
-		lines.append("COMPUTERS BREACHED")
+		lines.append(tr("COMPUTERS BREACHED"))
 		lines.append(tr("HULL DRAIN %.1f%% / SEC") % (hack_drain_percent_per_second * hack_speed() * active))
 	var hacking := hacking_count()
 	if hacking > 0:
 		if active == 0:
 			lines.append(tr("BREACHER%s HACKING SHIP") % ("S" if hacking > 1 else ""))
-			lines.append("FIREWALL UP | HACK SLOWED" if firewall_active else "PENETRATING DEFENSES")
+			lines.append(tr("FIREWALL UP | HACK SLOWED" if firewall_active else "PENETRATING DEFENSES"))
 			lines.append(tr("BREACH IN %.1f s") % hack_breach_seconds())
 		else:
 			lines.append(tr("NEXT BREACH IN %.1f s") % hack_breach_seconds())
 	if firewall_active and active > 0:
-		lines.append("FIREWALL UP | DRAIN SLOWED")
-	lines.append("SHIP MISSILES / INTERCEPTORS / GUNSHIPS")
+		lines.append(tr("FIREWALL UP | DRAIN SLOWED"))
+	lines.append(tr("SHIP MISSILES / INTERCEPTORS / GUNSHIPS"))
 	return "\n".join(lines)
 
 func _hit_breacher(heavy: Dictionary) -> void:
@@ -5831,7 +5881,7 @@ func _clear_wave() -> void:
 	_begin_rest()
 	var line := tr("WAVE %d CLEARED | +%d") % [wave, last_wave_bonus]
 	if not last_bonus_label.is_empty():
-		line += " | SYSTEMS BONUS: " + last_bonus_label
+		line += tr(" | SYSTEMS BONUS: ") + tr(last_bonus_label)
 	_set_status(line, maxf(2.0, wave_rest_remaining - inbound_seconds))
 	_play_wave_cue(all_clear_player)
 	all_clear_count += 1
@@ -5895,9 +5945,9 @@ func _start_wave(number: int) -> void:
 	wave_countdown = 0.0
 	var line := tr("WAVE %d | %s | %d ENEMY CARRIERS") % [wave, tr(wave_name()), wave_force_quota()]
 	if is_major_wave() and major_siege and siege_enabled:
-		line += " + SIEGE SHIP"
+		line += tr(" + SIEGE SHIP")
 	if not wave_trait.is_empty():
-		line += " | %s: %s" % [wave_trait, TRAIT_LINES.get(wave_trait, "")]
+		line += " | %s: %s" % [tr(wave_trait), tr(TRAIT_LINES.get(wave_trait, ""))]
 	_set_status(line, 5.0)
 	battle_event.emit("wave %d start (%s, set %d) | force %d | trait %s | score x%.2f" % [
 		wave, wave_name(), wave_set_number(), wave_force_quota(), wave_trait if not wave_trait.is_empty() else "none", set_score_multiplier()])
@@ -7087,11 +7137,11 @@ func wave_detail_line() -> String:
 		return ""
 	var parts: Array[String] = []
 	if wave_phase == "assault":
-		parts.append(wave_name())
+		parts.append(tr(wave_name()))
 		if not wave_trait.is_empty():
-			parts.append(wave_trait)
+			parts.append(tr(wave_trait))
 	elif wave_phase == "rest":
-		parts.append("NEXT  " + next_round_name())
+		parts.append(tr("NEXT  ") + tr(next_round_name()))
 	elif wave_phase == "protect":
 		parts.append(tr("SUPPORT SHIPS %d / %d") % [civilians_left(), protect_civilians_total])
 	return "  |  ".join(parts)
@@ -7125,11 +7175,11 @@ func rest_tally_lines() -> Array[String]:
 	elif rest_after_sweep:
 		lines.append(tr("BONUS SWEEP  %s") % last_sweep_result)
 		if not last_bonus_label.is_empty():
-			lines.append("SYSTEMS BONUS  " + last_bonus_label)
+			lines.append(tr("SYSTEMS BONUS  ") + tr(last_bonus_label))
 	else:
 		lines.append(tr("WAVE %d CLEARED  +%d") % [last_cleared_wave, last_wave_bonus])
 		if not last_bonus_label.is_empty():
-			lines.append("SYSTEMS BONUS  " + last_bonus_label)
+			lines.append(tr("SYSTEMS BONUS  ") + tr(last_bonus_label))
 		elif systems_bonus_enabled and show_no_systems_bonus:
 			lines.append("NO SYSTEMS BONUS")
 	if wave_next_phase in ["sweep", "protect"]:
@@ -7138,7 +7188,7 @@ func rest_tally_lines() -> Array[String]:
 	else:
 		var next_line := tr("NEXT  WAVE %d %s") % [wave + 1, tr(wave_name(wave + 1))]
 		if not upcoming_trait.is_empty():
-			next_line += "  |  " + upcoming_trait
+			next_line += "  |  " + tr(upcoming_trait)
 		lines.append(next_line + tr("  IN %d") % ceili(wave_rest_remaining))
 	return lines
 

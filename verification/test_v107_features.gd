@@ -90,13 +90,13 @@ func _run() -> void:
 	clean()
 
 	# --- Full build 1.07 ---
-	check(ProjectSettings.get_setting("application/config/version") == "1.2.0", "Project version is 1.08")
-	check(not console.test_build and console.version_text() == "STELLAR DEFENSE CONSOLE 1.2.0", "Version text reads STELLAR DEFENSE CONSOLE 1.2.0")
+	check(ProjectSettings.get_setting("application/config/version") == "1.2.1", "Project version is 1.08")
+	check(not console.test_build and console.version_text() == "STELLAR DEFENSE CONSOLE 1.2.1", "Version text reads STELLAR DEFENSE CONSOLE 1.2.1")
 	var presets := ConfigFile.new()
 	presets.load("res://export_presets.cfg")
 	check(String(presets.get_value("preset.0", "export_path", "")).ends_with("Stellar_Defense_Console_Windows_x64.exe")
-		and String(presets.get_value("preset.1", "export_path", "")).ends_with("Stellar_Defense_Console_1.2.0_Mac.zip")
-		and presets.get_value("preset.1.options", "application/version", "") == "1.2.0", "Export presets name 1.08 files")
+		and String(presets.get_value("preset.1", "export_path", "")).ends_with("Stellar_Defense_Console_1.2.1_Mac.zip")
+		and presets.get_value("preset.1.options", "application/version", "") == "1.2.1", "Export presets name 1.08 files")
 
 	# --- 1. Enemy missiles pulse, never vanish ---
 	var b := base()
@@ -272,7 +272,7 @@ func _run() -> void:
 	vp.health = 1
 	vp.max_health = 3
 	var rp: Dictionary = c.find_contact(c._spawn_gunship())
-	check(c.contact_tag(rd) == "ATTACK DRONE", "Attack Drone tag: ATTACK DRONE (%s)" % c.contact_tag(rd))
+	check(c.contact_tag(rd) == "DRONE", "Attack Drone radar tag (1.2.1: shorter DRONE): %s" % c.contact_tag(rd))
 	check(c.contact_tag(vp) == "INTERCEPTOR", "Damaged Interceptor tag: INTERCEPTOR, no ID or percent")
 	vp.phase = "return"
 	check(c.contact_tag(vp) == "INTERCEPTOR", "Returning Interceptor tag: INTERCEPTOR, no RTB")
@@ -284,7 +284,7 @@ func _run() -> void:
 	var hv := {"id": "H-1", "kind": "breacher", "phase": "hacking", "hack_remaining": 5.2}
 	check(c.contact_tag(hv) == "HACKING 6s", "Breacher threat tags are kept")
 	c.show_full_tags = true
-	check(c.contact_tag(rd) == "ATTACK DRONE " + rd.id and c.contact_tag(vp).contains(vp.id), "Show Full Tags brings back IDs for testing")
+	check(c.contact_tag(rd) == "DRONE " + rd.id and c.contact_tag(vp).contains(vp.id), "Show Full Tags brings back IDs for testing")
 	c.show_full_tags = false
 	var draw_src := contacts_src.substr(contacts_src.find("func _draw_interceptor_squadrons("), 1600)
 	check(draw_src.contains("tr(\"INTERCEPTORS x%d\") % members.size()"), "Squadron tag reads INTERCEPTORS x2, INTERCEPTORS x3")

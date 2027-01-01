@@ -7,8 +7,10 @@ extends RefCounted
 ##
 ## The Spanish phrases live in assets/lang/spanish.tsv: one phrase per line, the English
 ## text, a tab, then the Spanish text. "\n" stands for a line break. A phrase with no
-## Spanish falls back to English. English text is the key, so saved settings, high scores
-## and controller buttons never store translated words.
+## Spanish falls back to English. A line whose English starts with "@radar:" is a
+## phrase used only on the radar labels (1.2.1), so it can be shorter there. English
+## text is the key, so saved settings, high scores and controller buttons never store
+## translated words.
 
 const CHOICES := ["auto", "en", "es"]
 const SPANISH_FILE := "res://assets/lang/spanish.tsv"
@@ -63,7 +65,14 @@ static func spanish_translation() -> Translation:
 		_spanish.locale = "es"
 		var phrases := read_phrases()
 		for english in phrases:
-			_spanish.add_message(english, phrases[english])
+			# 1.2.1: "@radar:TEXT" is TEXT used only in one place (the radar labels), so
+			# it can have its own, shorter Spanish. Code asks for it with tr(TEXT, "radar").
+			var context := ""
+			var key: String = english
+			if key.begins_with("@") and key.find(":") > 1:
+				context = key.substr(1, key.find(":") - 1)
+				key = key.substr(key.find(":") + 1)
+			_spanish.add_message(key, phrases[english], context)
 		TranslationServer.add_translation(_spanish)
 	return _spanish
 
